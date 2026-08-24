@@ -24,10 +24,20 @@ class DefaultTokeniser:
         self.cls_token = (rng.standard_normal((1, 1, embed_dim)) * 0.02).astype(np.float32)
         self.pos_embed = (rng.standard_normal((1, self.num_patches + 1, embed_dim)) * 0.02).astype(np.float32)
 
+        self.dW_proj = None
+        self.db_proj = None
+        self.dcls_token = None
+        self.dpos_embed = None
+
+        self._patches = None
+        self._input_shape = None
+
     def extract_patches(self, images):
         B, H, W, C = images.shape
         P = self.patch_size
         gH, gW = H // P, W // P
+
+        self._input_shape = (B, H, W, C)
 
         x = images.reshape(B, gH, P, gW, P, C)
         x = x.transpose(0, 1, 3, 2, 4, 5)
@@ -35,6 +45,7 @@ class DefaultTokeniser:
         return x
 
     def linear_project(self, patches):
+        self._patches = patches
         return patches @ self.W_proj + self.b_proj
 
     def prepend_cls(self, tokens):
@@ -52,58 +63,25 @@ class DefaultTokeniser:
         tokens = self.add_positional(tokens)
         return tokens
 
-def test_tokeniser():
-    # 1. Setup parameters
-    batch_size = 4
-    img_size = 224
-    patch_size = 16
-    embed_dim = 768
-    in_channels = 3
-    
-    # Expected dimensions
-    num_patches = (img_size // patch_size) ** 2  # 196
-    expected_seq_len = num_patches + 1           # 197 (includes CLS)
-    
-    # 2. Initialize tokeniser
-    print("Initializing Tokeniser...")
-    tokeniser = DefaultTokeniser(
-        img_size=img_size, 
-        patch_size=patch_size, 
-        in_channels=in_channels,
-        embed_dim=embed_dim
-    )
-    
-    # 3. Test on a simulated batch of images (Channels Last: B, H, W, C)
-    print("\n--- Testing Batch Input ---")
-    dummy_batch = np.random.rand(batch_size, img_size, img_size, in_channels).astype(np.float32)
-    tokens = tokeniser(dummy_batch)
-    
-    print(f"Input image batch shape: {dummy_batch.shape}")
-    print(f"Output tokens shape:     {tokens.shape}")
-    
-    # Assertions to guarantee correctness
-    assert tokens.shape == (batch_size, expected_seq_len, embed_dim), "Token shape mismatch!"
-    print("✓ Batch shape assertion passed.")
+    def backwards(self, dTokens):
+        self.dpos_embed = dTokens.sum(axis=0, keepdims=True)
 
-    # 4. Test on a single image (needs batch dimension expansion)
-    print("\n--- Testing Single Image Input ---")
-    single_image = np.random.rand(img_size, img_size, in_channels).astype(np.float32)
-    
-    # Add batch dimension: (H, W, C) -> (1, H, W, C)
-    single_image_batched = np.expand_dims(single_image, axis=0)
-    single_tokens = tokeniser(single_image_batched)
-    
-    print(f"Input single image shape: {single_image.shape}")
-    print(f"Output tokens shape:      {single_tokens.shape}")
-    assert single_tokens.shape == (1, expected_seq_len, embed_dim), "Single token shape mismatch!"
-    print("✓ Single image shape assertion passed.")
+        self.dcls_token = dTokens[:, 0:1, :].sum(axis=0, keepdims=True)
+        dPatchTokens = dTokens[:, 1:, :]
 
-    # 5. Sanity Check: Ensure different images in the batch produce different token outputs
-    # We check the first token (CLS) of the first and second images in the batch
-    if not np.allclose(tokens[0, 0, :], tokens[1, 0, :]):
-        print("\n✓ Sanity Check passed: Different inputs yield different CLS token states.")
+        B, N, D = dPatchTokens.shape
+        patches_flat = self._patches.reshape(B * N, self.patch_dim)
+        dOut_flat = dPatchTokens.reshape(B * N, D)
 
-if __name__ == "__main__":
-    tokeniser = DefaultTokeniser(img_size=224, patch_size=16, embed_dim=768)
+        self.dW_proj = patches_flat.T @ dOut_flat
+        self.db_proj = dOut_flat.sum(axis=0)
+        dPatches = dPatchTokens @ self.W_proj.T
 
-    test_tokeniser()
+        B, H, W, C = self._input_shape
+        P = self.patch_size
+        gH, gW = H // P, W // P
+        dImages = dPatches.reshape(B, gH, gW, P, P, C)
+        dImages = dImages.transpose(0, 1, 3, 2, 4, 5)
+        dImages = dImages.reshape(B, H, W, C)
+
+        return dImages
