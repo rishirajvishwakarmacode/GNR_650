@@ -1,7 +1,7 @@
 import numpy as np
 import cv2
 
-from cuda.matmul import matmul
+from cuda_ops.matmul import matmul
 
 
 class DefaultTokeniser:
