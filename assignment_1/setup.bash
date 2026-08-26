@@ -18,4 +18,5 @@ source assignment_1_env/bin/activate
 echo "===============================Installing required packages====================================="
 
 echo "Installing required packages"
+python -m pip install -U setuptools pip
 pip install -r requirements.txt

@@ -37,7 +37,7 @@ from typing import List, Tuple, Dict, Optional
 import numpy as np
 from PIL import Image
 
-VALID_EXTENSIONS = (".png",)
+VALID_EXTENSIONS = (".png", ".jpg", ".jpeg", ".bmp", ".tiff")
 
 
 class ImageFolderDataset:
