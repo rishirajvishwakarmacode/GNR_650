@@ -1,6 +1,8 @@
 import numpy as np
 import cv2
 
+from cuda_ops.matmul import matmul
+
 
 class DefaultTokeniser:
     def __init__(self, img_size=224, patch_size=16, in_channels=3, embed_dim=768, seed=0):
@@ -46,7 +48,7 @@ class DefaultTokeniser:
 
     def linear_project(self, patches):
         self._patches = patches
-        return patches @ self.W_proj + self.b_proj
+        return matmul(patches, self.W_proj) + self.b_proj
 
     def prepend_cls(self, tokens):
         B = tokens.shape[0]
@@ -73,9 +75,9 @@ class DefaultTokeniser:
         patches_flat = self._patches.reshape(B * N, self.patch_dim)
         dOut_flat = dPatchTokens.reshape(B * N, D)
 
-        self.dW_proj = patches_flat.T @ dOut_flat
+        self.dW_proj = matmul(patches_flat.T, dOut_flat)
         self.db_proj = dOut_flat.sum(axis=0)
-        dPatches = dPatchTokens @ self.W_proj.T
+        dPatches = matmul(dPatchTokens, self.W_proj.T)
 
         B, H, W, C = self._input_shape
         P = self.patch_size
