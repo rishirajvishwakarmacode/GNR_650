@@ -47,7 +47,7 @@ class ImageFolderDataset:
     for a big dataset.
     """
 
-    def __init__(self, root, image_size=32, extensions=VALID_EXTENSIONS,
+    def __init__(self, root, image_size=224, extensions=VALID_EXTENSIONS,
                  class_to_idx=None, mean=None, std=None):
         self.root = root
         self.image_size = image_size
@@ -118,17 +118,21 @@ class ImageFolderDataset:
             img = (img - self.mean) / self.std
         return img, label
 
-    def compute_mean_std(self, max_samples=2000, seed=0):
+    def compute_mean_std(self, max_samples=2000, seed=0, indices=None):
         """
         Estimate per-channel mean/std from a subsample of this dataset.
         Only call this on the training split - then pass the result into
         the val/test dataset constructors so nothing leaks.
         """
         rng = random.Random(seed)
-        n = len(self.samples)
-        idxs = list(range(n))
-        if n > max_samples:
-            idxs = rng.sample(idxs, max_samples)
+        if indices is None:
+            candidates = list(range(len(self.samples)))
+        else:
+            candidates = list(indices)
+        if len(candidates) > max_samples:
+            idxs = rng.sample(candidates, max_samples)
+        else:
+            idxs = candidates
 
         sum_ = np.zeros(3, dtype=np.float64)
         sum_sq = np.zeros(3, dtype=np.float64)
@@ -181,6 +185,48 @@ class ImageFolderDataset:
 
         else:
             raise ValueError(f"Unknown mode '{mode}', expected 'uniform' or 'random'")
+
+
+def train_val_test_split(dataset, train_frac=0.8, val_frac=0.1, test_frac=0.1,
+                         stratified=True, seed=42):
+    total = train_frac + val_frac + test_frac
+    if abs(total - 1.0) > 1e-6:
+        raise ValueError(f"Fractions must sum to 1.0, got {total}")
+    if not (0.0 < train_frac < 1.0 and 0.0 <= val_frac < 1.0 and 0.0 <= test_frac < 1.0):
+        raise ValueError("Each fraction must be in [0, 1) and train_frac must be > 0")
+
+    rng = random.Random(seed)
+
+    if stratified:
+        by_class = {}
+        for idx, (_, label) in enumerate(dataset.samples):
+            by_class.setdefault(label, []).append(idx)
+
+        train_idx, val_idx, test_idx = [], [], []
+        for label in sorted(by_class.keys()):
+            idxs = list(by_class[label])
+            rng.shuffle(idxs)
+            n = len(idxs)
+            n_train = int(n * train_frac)
+            n_val = int(n * val_frac)
+            train_idx.extend(idxs[:n_train])
+            val_idx.extend(idxs[n_train:n_train + n_val])
+            test_idx.extend(idxs[n_train + n_val:])
+    else:
+        idxs = list(range(len(dataset)))
+        rng.shuffle(idxs)
+        n = len(idxs)
+        n_train = int(n * train_frac)
+        n_val = int(n * val_frac)
+        train_idx = idxs[:n_train]
+        val_idx = idxs[n_train:n_train + n_val]
+        test_idx = idxs[n_train + n_val:]
+
+    rng.shuffle(train_idx)
+    rng.shuffle(val_idx)
+    rng.shuffle(test_idx)
+
+    return train_idx, val_idx, test_idx
 
 
 class DataLoader:

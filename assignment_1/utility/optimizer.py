@@ -12,6 +12,17 @@ def _iter_params(module):
             yield name, value, f"d{name}", grad
 
 
+def _iter_all_params(module):
+    for name, value in vars(module).items():
+        if name.startswith("_"):
+            continue
+        if not hasattr(value, "shape"):
+            continue
+        if not hasattr(module, f"d{name}"):
+            continue
+        yield name, value
+
+
 def _walk(obj, seen, result):
     if obj is None or id(obj) in seen:
         return
