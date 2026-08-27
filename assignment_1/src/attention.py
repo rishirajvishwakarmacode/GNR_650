@@ -1,8 +1,6 @@
 import numpy as np
-import cv2
-from cuda_ops.matmul import matmul
 
-import default_tokeniser as tokeniser
+from cuda_ops.matmul import matmul, to_device
 from utility.softmax import Softmax
 
 class Attention:
@@ -18,15 +16,15 @@ class Attention:
         limit_qkv = np.sqrt(6.0 / (embed_dim + D_exp))
         limit_o = np.sqrt(6.0 / (D_exp + embed_dim))
 
-        self.W_q = np.random.uniform(-limit_qkv, limit_qkv, (embed_dim, D_exp)).astype(np.float32)
-        self.W_k = np.random.uniform(-limit_qkv, limit_qkv, (embed_dim, D_exp)).astype(np.float32)
-        self.W_v = np.random.uniform(-limit_qkv, limit_qkv, (embed_dim, D_exp)).astype(np.float32)
-        self.W_o = np.random.uniform(-limit_o, limit_o, (D_exp, embed_dim)).astype(np.float32)
+        self.W_q = to_device(np.random.uniform(-limit_qkv, limit_qkv, (embed_dim, D_exp)).astype(np.float32))
+        self.W_k = to_device(np.random.uniform(-limit_qkv, limit_qkv, (embed_dim, D_exp)).astype(np.float32))
+        self.W_v = to_device(np.random.uniform(-limit_qkv, limit_qkv, (embed_dim, D_exp)).astype(np.float32))
+        self.W_o = to_device(np.random.uniform(-limit_o, limit_o, (D_exp, embed_dim)).astype(np.float32))
 
-        self.b_q = np.zeros((self.expansion_factor*embed_dim,), dtype=np.float32)
-        self.b_k = np.zeros((self.expansion_factor*embed_dim,), dtype=np.float32)
-        self.b_v = np.zeros((self.expansion_factor*embed_dim,), dtype=np.float32)
-        self.b_o = np.zeros((embed_dim,), dtype=np.float32)
+        self.b_q = to_device(np.zeros((self.expansion_factor*embed_dim,), dtype=np.float32))
+        self.b_k = to_device(np.zeros((self.expansion_factor*embed_dim,), dtype=np.float32))
+        self.b_v = to_device(np.zeros((self.expansion_factor*embed_dim,), dtype=np.float32))
+        self.b_o = to_device(np.zeros((embed_dim,), dtype=np.float32))
 
         self.softmax = Softmax(axis=-1)
 
@@ -61,7 +59,7 @@ class Attention:
 
         # computing attention scores
         self.attention_scores = matmul(self.Q, self.K.transpose(0,1,3,2)) / np.sqrt(self.head_dim) #B, num_heads, N, N
-        self.attention_weights = self.softmax(self.attention_scores)
+        self.attention_weights = self.softmax.forward(self.attention_scores)
 
         context = matmul(self.attention_weights, self.V) # B, num_heads, N, head_dim
         context = context.transpose(0, 2, 1, 3).reshape(B, N, self.expansion_factor*self.embed_dim) # B, N, expansion_factor*embed_dim
@@ -87,7 +85,7 @@ class Attention:
         dAttention_weights = matmul(dContext, self.V.transpose(0, 1, 3, 2))
         dV = matmul(self.attention_weights.transpose(0, 1, 3, 2), dContext)
 
-        dAttention_scores = self.softmax.backwards(dAttention_weights)
+        dAttention_scores = self.softmax.backward(dAttention_weights)
 
         dScores = dAttention_scores / np.sqrt(dh)
         dQ = matmul(dScores, self.K)

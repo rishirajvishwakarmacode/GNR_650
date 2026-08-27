@@ -19,7 +19,7 @@ class Softmax:
         self.axis = axis
         self._out = None
 
-    def __call__(self, x):
+    def forward(self, x):
         xp = _xp(x)
         x_shifted = x - x.max(axis=self.axis, keepdims=True)
         exp_x = xp.exp(x_shifted)
@@ -27,9 +27,9 @@ class Softmax:
         self._out = out
         return out
 
-    def backwards(self, dY):
+    def backward(self, dY):
         s = self._out
         if s is None:
-            raise RuntimeError("Softmax.backwards called before __call__")
+            raise RuntimeError("Softmax.backward called before forward")
         dot = (s * dY).sum(axis=self.axis, keepdims=True)
         return s * (dY - dot)

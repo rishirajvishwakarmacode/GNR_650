@@ -1,7 +1,6 @@
 import numpy as np
-import cv2
 
-from cuda_ops.matmul import matmul
+from cuda_ops.matmul import matmul, xp_of, to_device
 
 
 class DefaultTokeniser:
@@ -20,11 +19,11 @@ class DefaultTokeniser:
         rng = np.random.default_rng(seed)
 
         limit = np.sqrt(6.0 / (self.patch_dim + embed_dim))
-        self.W_proj = rng.uniform(-limit, limit, (self.patch_dim, embed_dim)).astype(np.float32)
-        self.b_proj = np.zeros((embed_dim,), dtype=np.float32)
+        self.W_proj = to_device(rng.uniform(-limit, limit, (self.patch_dim, embed_dim)).astype(np.float32))
+        self.b_proj = to_device(np.zeros((embed_dim,), dtype=np.float32))
 
-        self.cls_token = (rng.standard_normal((1, 1, embed_dim)) * 0.02).astype(np.float32)
-        self.pos_embed = (rng.standard_normal((1, self.num_patches + 1, embed_dim)) * 0.02).astype(np.float32)
+        self.cls_token = to_device((rng.standard_normal((1, 1, embed_dim)) * 0.02).astype(np.float32))
+        self.pos_embed = to_device((rng.standard_normal((1, self.num_patches + 1, embed_dim)) * 0.02).astype(np.float32))
 
         self.dW_proj = None
         self.db_proj = None
@@ -51,21 +50,23 @@ class DefaultTokeniser:
         return matmul(patches, self.W_proj) + self.b_proj
 
     def prepend_cls(self, tokens):
+        xp = xp_of(tokens)
         B = tokens.shape[0]
-        cls = np.broadcast_to(self.cls_token, (B, 1, self.embed_dim))
-        return np.concatenate([cls, tokens], axis=1)
+        cls = xp.broadcast_to(self.cls_token, (B, 1, self.embed_dim))
+        return xp.concatenate([cls, tokens], axis=1)
 
     def add_positional(self, tokens):
         return tokens + self.pos_embed
 
-    def __call__(self, images):
+    def forward(self, images):
+        images = to_device(images)
         patches = self.extract_patches(images)
         tokens = self.linear_project(patches)
         tokens = self.prepend_cls(tokens)
         tokens = self.add_positional(tokens)
         return tokens
 
-    def backwards(self, dTokens):
+    def backward(self, dTokens):
         self.dpos_embed = dTokens.sum(axis=0, keepdims=True)
 
         self.dcls_token = dTokens[:, 0:1, :].sum(axis=0, keepdims=True)
