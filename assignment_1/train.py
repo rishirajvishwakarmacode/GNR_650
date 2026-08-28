@@ -25,33 +25,6 @@ from utility.model_stats import count_parameters
 from utility.optimizer import Adam, collect_modules, _iter_all_params
 
 
-<<<<<<< HEAD
-def parse_args():
-    p = argparse.ArgumentParser(description="Train ViT from scratch (numpy/cupy).")
-    p.add_argument("--data-path", required=True, help="path to an ImageFolder-style dataset root")
-    p.add_argument("--train-frac", type=float, default=0.8)
-    p.add_argument("--val-frac", type=float, default=0.1)
-    p.add_argument("--test-frac", type=float, default=0.1)
-    p.add_argument("--split-seed", type=int, default=42)
-    p.add_argument("--image-size", type=int, default=224)
-    p.add_argument("--patch-size", type=int, default=16)
-    p.add_argument("--embed-dim", type=int, default=768)
-    p.add_argument("--num-layers", type=int, default=4)
-    p.add_argument("--num-heads", type=int, default=3)
-    p.add_argument("--mlp-ratio", type=int, default=4)
-    p.add_argument("--batch-size", type=int, default=32)
-    p.add_argument("--epochs", type=int, default=100)
-    p.add_argument("--lr", type=float, default=3e-4)
-    p.add_argument("--warmup-steps", type=int, default=500)
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--ckpt-dir", default="checkpoints")
-    p.add_argument("--ckpt-every", type=int, default=5)
-    p.add_argument("--log-every", type=int, default=20)
-    p.add_argument("--resume", default=None)
-    p.add_argument("--augment", action="store_true", default=True)
-    p.add_argument("--no-augment", dest="augment", action="store_false")
-    return p.parse_args()
-=======
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Train ViT from scratch (NumPy/CuPy).")
     parser.add_argument("--data-path", required=True)
@@ -86,7 +59,6 @@ def parse_args(argv=None):
     parser.add_argument("--augment", action="store_true", default=True)
     parser.add_argument("--no-augment", dest="augment", action="store_false")
     return parser.parse_args(argv)
->>>>>>> 6207eeb45dfa5d9ccc24239d23223d01f3b131c1
 
 
 def evaluate(model, loader, loss_fn):
