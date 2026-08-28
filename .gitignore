@@ -1,3 +1,5 @@
 *.env
 Datasets/*
 __pycache__
+.venv/
+outputs

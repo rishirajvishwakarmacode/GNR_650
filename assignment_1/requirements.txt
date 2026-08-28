@@ -1,2 +1,5 @@
 numpy
 pillow
+matplotlib
+pandas
+seaborn

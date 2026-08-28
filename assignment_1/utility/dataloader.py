@@ -188,7 +188,7 @@ class ImageFolderDataset:
 
 
 def train_val_test_split(dataset, train_frac=0.8, val_frac=0.1, test_frac=0.1,
-                         stratified=True, seed=42):
+                         stratified=True, seed=42, indices=None):
     total = train_frac + val_frac + test_frac
     if abs(total - 1.0) > 1e-6:
         raise ValueError(f"Fractions must sum to 1.0, got {total}")
@@ -196,10 +196,12 @@ def train_val_test_split(dataset, train_frac=0.8, val_frac=0.1, test_frac=0.1,
         raise ValueError("Each fraction must be in [0, 1) and train_frac must be > 0")
 
     rng = random.Random(seed)
+    candidates = list(indices) if indices is not None else list(range(len(dataset)))
 
     if stratified:
         by_class = {}
-        for idx, (_, label) in enumerate(dataset.samples):
+        for idx in candidates:
+            _, label = dataset.samples[idx]
             by_class.setdefault(label, []).append(idx)
 
         train_idx, val_idx, test_idx = [], [], []
@@ -213,7 +215,7 @@ def train_val_test_split(dataset, train_frac=0.8, val_frac=0.1, test_frac=0.1,
             val_idx.extend(idxs[n_train:n_train + n_val])
             test_idx.extend(idxs[n_train + n_val:])
     else:
-        idxs = list(range(len(dataset)))
+        idxs = candidates
         rng.shuffle(idxs)
         n = len(idxs)
         n_train = int(n * train_frac)
