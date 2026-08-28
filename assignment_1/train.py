@@ -31,7 +31,7 @@ def parse_args():
     p.add_argument("--num-layers", type=int, default=4)
     p.add_argument("--num-heads", type=int, default=3)
     p.add_argument("--mlp-ratio", type=int, default=4)
-    p.add_argument("--batch-size", type=int, default=64)
+    p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--lr", type=float, default=3e-4)
     p.add_argument("--warmup-steps", type=int, default=500)
