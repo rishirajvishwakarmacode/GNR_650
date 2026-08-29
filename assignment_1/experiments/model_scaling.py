@@ -25,6 +25,7 @@ def parse_args(argv=None):
         description="Run ViT model-scaling experiments from one JSON config."
     )
     parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--data-path", required=True, help="Path to the dataset root (overrides dataset.path in the config)")
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--sweeps", nargs="+", default=None)
     parser.add_argument("--seeds", nargs="+", type=int, default=None)
@@ -115,6 +116,7 @@ def _summary_entry(result):
 def main(argv=None):
     args = parse_args(argv)
     source_config = load_experiment_config(args.config)
+    source_config.setdefault("dataset", {})["path"] = args.data_path
     experiment_options = source_config.get("experiment", {})
     logging_options = source_config.get("logging", {})
     sweep_options = source_config.get("sweep", {})
