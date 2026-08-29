@@ -98,7 +98,36 @@ def build_run_configs(model_configs, source_config, output_dir):
 
 
 def run_experiments(configs):
-    return [train(config) for config in configs]
+    results = []
+    total = len(configs)
+    for index, config in enumerate(configs, start=1):
+        run_id = (
+            config.get("experiment", {}).get("run_id")
+            if isinstance(config.get("experiment"), dict)
+            else config.get("run_id")
+        ) or f"run_{index}"
+
+        print("\n" + "=" * 88)
+        print(f"[experiment {index}/{total}] {run_id}")
+        print(json.dumps(config, indent=2, default=str))
+        print("=" * 88)
+
+        try:
+            results.append(train(config))
+        except Exception as error:
+            print(
+                f"[experiment {index}/{total}] {run_id} FAILED: "
+                f"{type(error).__name__}: {error}"
+            )
+            results.append(
+                {
+                    "run_id": run_id,
+                    "status": "failed",
+                    "error_type": type(error).__name__,
+                    "error": str(error),
+                }
+            )
+    return results
 
 
 def _summary_entry(result):
@@ -141,7 +170,7 @@ def main(argv=None):
             for field in ("num_layers", "embed_dim", "num_heads", "mlp_ratio")
         }
 
-        sweep_definitions = sweep_options.get("parameters", DEFAULT_SWEEPS)
+        sweep_definitions = DEFAULT_SWEEPS
         selected_sweeps = args.sweeps or list(sweep_definitions)
         seeds = args.seeds or sweep_options.get("seeds", [flat_defaults.get("seed", 0)])
 

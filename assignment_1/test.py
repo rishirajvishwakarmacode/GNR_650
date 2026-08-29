@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(_here, "src"))
 
 import numpy as np
 
-from vit import ViT
+from src.vit import ViT
 from utility.checkpoint import load_checkpoint
 from utility.config import flatten_training_config
 from utility.dataloader import ImageFolderDataset, DataLoader

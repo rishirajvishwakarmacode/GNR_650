@@ -1,61 +1,49 @@
 {
   "experiment": {
-    "name": "model_scaling_smoke",
-    "description": "Small end-to-end ViT model-scaling smoke test",
-    "output_dir": "assignment_1/experiments/outputs/model_scaling_smoke"
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling"
   },
   "dataset": {
-    "path": "Datasets/train/train",
-    "fraction": 0.008,
+    "path": null,
+    "fraction": 0.5,
     "sampling_mode": "uniform",
-    "train_fraction": 0.5,
-    "validation_fraction": 0.25,
-    "test_fraction": 0.25,
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
     "split_seed": 42,
-    "image_size": 32,
-    "augment": false
+    "image_size": 224,
+    "augment": true
   },
   "model": {
-    "class_name": "src.vit.ViT",
-    "patch_size": 8,
-    "embed_dim": 24,
-    "num_layers": 1,
-    "num_heads": 3,
-    "mlp_ratio": 2
+    "patch_size": 16,
+    "embed_dim": 768,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 4
   },
   "optimizer": {
-    "class_name": "utility.optimizer.Adam",
     "learning_rate": 0.0003,
     "beta1": 0.9,
     "beta2": 0.999,
-    "epsilon": 1e-08
+    "epsilon": 1e-8
   },
   "scheduler": {
-    "class_name": "utility.lr_scheduler.WarmupCosineSchedule",
-    "warmup_steps": 1,
+    "warmup_steps": 200,
     "minimum_learning_rate": 0.0
   },
   "training": {
     "batch_size": 64,
-    "epochs": 1,
+    "epochs": 5,
     "seed": 0
   },
   "checkpoint": {
-    "directory": "checkpoints",
-    "every_epochs": 1,
-    "resume": null
+    "every_epochs": 10
   },
   "logging": {
-    "experiment_log": "experiment.log",
-    "run_log": "train.log",
-    "step_every": 1,
-    "metrics_file": "metrics.jsonl",
-    "result_file": "result.json"
+    "step_every": 20
   },
   "sweep": {
-    "parameters": {
-      "mlp_ratio": [1, 2, 4, 8]
-    },
     "seeds": [0]
   }
 }
