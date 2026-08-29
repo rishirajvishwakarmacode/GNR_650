@@ -6,22 +6,22 @@
   },
   "dataset": {
     "path": "Datasets/train/train",
-    "fraction": 0.008,
+    "fraction": 0.5,
     "sampling_mode": "uniform",
-    "train_fraction": 0.5,
-    "validation_fraction": 0.25,
-    "test_fraction": 0.25,
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
     "split_seed": 42,
-    "image_size": 32,
+    "image_size": 224,
     "augment": false
   },
   "model": {
     "class_name": "src.vit.ViT",
-    "patch_size": 8,
-    "embed_dim": 24,
-    "num_layers": 1,
-    "num_heads": 3,
-    "mlp_ratio": 2
+    "patch_size": 16,
+    "embed_dim": 768,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 4
   },
   "optimizer": {
     "class_name": "utility.optimizer.Adam",
@@ -37,7 +37,7 @@
   },
   "training": {
     "batch_size": 64,
-    "epochs": 1,
+    "epochs": 5,
     "seed": 0
   },
   "checkpoint": {
@@ -48,7 +48,7 @@
   "logging": {
     "experiment_log": "experiment.log",
     "run_log": "train.log",
-    "step_every": 1,
+    "step_every": 10,
     "metrics_file": "metrics.jsonl",
     "result_file": "result.json"
   },
