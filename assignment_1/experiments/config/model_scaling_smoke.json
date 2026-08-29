@@ -1,11 +1,11 @@
 {
   "experiment": {
-    "name": "model_scaling_smoke",
+    "name": "model_scaling_Experiment",
     "description": "Small end-to-end ViT model-scaling smoke test",
-    "output_dir": "assignment_1/experiments/outputs/model_scaling_smoke"
+    "output_dir": "assignment_1/experiments/outputs/model_scaling"
   },
   "dataset": {
-    "path": "Datasets/train/train",
+    "path": null,
     "fraction": 0.5,
     "sampling_mode": "uniform",
     "train_fraction": 0.8,
