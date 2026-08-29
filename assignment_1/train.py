@@ -23,6 +23,7 @@ from utility.lr_scheduler import WarmupCosineSchedule
 from utility.metrics import accuracy_count
 from utility.model_stats import count_parameters
 from utility.optimizer import Adam, collect_modules, _iter_all_params
+from utility.profile import profile_model, format_profile
 
 
 def parse_args(argv=None):
@@ -240,6 +241,7 @@ def _train(args, structured_config=None):
         seed=args.seed,
     )
     parameter_count = count_parameters(model)
+    compute_profile = profile_model(model, batch_size=args.batch_size)
     model_info = {
         "class_name": "src.vit.ViT",
         "image_size": args.image_size,
@@ -251,6 +253,11 @@ def _train(args, structured_config=None):
         "num_classes": ds.num_classes,
         "trainable_parameters": parameter_count,
         "parameter_memory_bytes": _parameter_bytes(model),
+        "sequence_length": compute_profile["sequence_length"],
+        "macs_per_sample": compute_profile["macs_per_sample"],
+        "flops_per_sample": compute_profile["flops_per_sample"],
+        "macs_per_batch": compute_profile["macs"],
+        "flops_per_batch": compute_profile["flops"],
     }
     print(
         f"[model] ViT image={args.image_size} patch={args.patch_size} "
@@ -261,6 +268,9 @@ def _train(args, structured_config=None):
         f"[model] trainable_parameters={parameter_count:,} "
         f"parameter_memory={model_info['parameter_memory_bytes'] / (1024 ** 2):.3f} MiB"
     )
+    print("[profile]")
+    for line in format_profile(compute_profile).splitlines():
+        print(f"  {line}")
 
     loss_fn = CrossEntropyLoss()
     optimizer = Adam(

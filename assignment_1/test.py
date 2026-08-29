@@ -1,6 +1,9 @@
 import argparse
+import json
 import os
 import sys
+import time
+from pathlib import Path
 
 _here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _here)
@@ -9,122 +12,134 @@ sys.path.insert(0, os.path.join(_here, "src"))
 import numpy as np
 
 from vit import ViT
-from utility.loss import CrossEntropyLoss
-from utility.optimizer import _iter_params, collect_modules
-from cuda_ops.matmul import to_host, to_device
+from utility.checkpoint import load_checkpoint
+from utility.config import flatten_training_config
+from utility.dataloader import ImageFolderDataset, DataLoader
+from utility.metrics import accuracy_count
+from utility.optimizer import Adam, collect_modules
+from utility.profile import profile_model, format_profile
 
 
-def _compute_loss(model, loss_fn, images, labels):
-    logits = model.forward(images)
-    return float(loss_fn.forward(logits, labels))
+def load_training_metadata(checkpoint_path, config_override=None, result_override=None):
+    ckpt_dir = Path(checkpoint_path).parent
+
+    config_path = Path(config_override) if config_override else (ckpt_dir / "test_config.json")
+    result_path = Path(result_override) if result_override else (ckpt_dir / "test_result.json")
+
+    if not config_path.exists():
+        raise FileNotFoundError(
+            f"Missing training config at {config_path}. "
+            f"Provide --config <path> pointing to the config.json saved during training."
+        )
+    with open(config_path, "r", encoding="utf-8") as f:
+        raw_config = json.load(f)
+    flat = flatten_training_config(raw_config)
+
+    mean = None
+    std = None
+    class_to_idx = None
+    if result_path.exists():
+        with open(result_path, "r", encoding="utf-8") as f:
+            result = json.load(f)
+        ds_info = result.get("dataset", {})
+        if "channel_mean" in ds_info and "channel_std" in ds_info:
+            mean = np.array(ds_info["channel_mean"], dtype=np.float32)
+            std = np.array(ds_info["channel_std"], dtype=np.float32)
+        if "class_names" in ds_info:
+            class_to_idx = {name: idx for idx, name in enumerate(ds_info["class_names"])}
+
+    return flat, mean, std, class_to_idx
 
 
-def gradient_check(model, loss_fn, images, labels, epsilon=1e-3, num_checks=3, tol=5e-3):
-    logits = model.forward(images)
-    loss_fn.forward(logits, labels)
-    model.backward(loss_fn.backward())
-
-    modules = collect_modules(model)
-    rng = np.random.default_rng(0)
-
-    max_relerr = 0.0
-    total_checks = 0
-    failed = 0
-
-    for module in modules:
-        params_to_check = list(_iter_params(module))
-        for name, _, _, grad in params_to_check:
-            grad_host = to_host(grad).copy()
-            param_host_original = to_host(getattr(module, name)).copy()
-
-            flat_size = param_host_original.size
-            k = min(num_checks, flat_size)
-            check_indices = rng.integers(0, flat_size, size=k)
-
-            for flat_idx in check_indices:
-                multi_idx = np.unravel_index(int(flat_idx), param_host_original.shape)
-                original_value = param_host_original[multi_idx]
-
-                perturbed = param_host_original.copy()
-                perturbed[multi_idx] = original_value + epsilon
-                setattr(module, name, to_device(perturbed.astype(np.float32)))
-                loss_plus = _compute_loss(model, loss_fn, images, labels)
-
-                perturbed[multi_idx] = original_value - epsilon
-                setattr(module, name, to_device(perturbed.astype(np.float32)))
-                loss_minus = _compute_loss(model, loss_fn, images, labels)
-
-                setattr(module, name, to_device(param_host_original.astype(np.float32)))
-
-                numerical = (loss_plus - loss_minus) / (2 * epsilon)
-                analytical = float(grad_host[multi_idx])
-
-                denom = max(abs(numerical), abs(analytical), 1e-8)
-                relerr = abs(numerical - analytical) / denom
-
-                total_checks += 1
-                if relerr > tol:
-                    failed += 1
-                    marker = "FAIL"
-                else:
-                    marker = "OK"
-
-                print(f"  [{marker}] {type(module).__name__:22s}.{name:12s} idx={multi_idx} "
-                      f"num={numerical:+.6e} ana={analytical:+.6e} relerr={relerr:.2e}")
-                max_relerr = max(max_relerr, relerr)
-
-    print(f"\nchecks: {total_checks} total, {failed} failed")
-    print(f"max relative error: {max_relerr:.2e}")
-    return failed == 0
+def build_model(flat_config, num_classes):
+    return ViT(
+        img_size=flat_config["image_size"],
+        patch_size=flat_config["patch_size"],
+        embed_dim=flat_config["embed_dim"],
+        num_layers=flat_config["num_layers"],
+        num_heads=flat_config["num_heads"],
+        mlp_ratio=flat_config["mlp_ratio"],
+        num_classes=num_classes,
+        seed=flat_config.get("seed", 0),
+    )
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="Numerical gradient check for ViT.")
-    p.add_argument("--image-size", type=int, default=8)
-    p.add_argument("--patch-size", type=int, default=4)
-    p.add_argument("--embed-dim", type=int, default=8)
-    p.add_argument("--num-layers", type=int, default=2)
-    p.add_argument("--num-heads", type=int, default=2)
-    p.add_argument("--mlp-ratio", type=int, default=2)
-    p.add_argument("--num-classes", type=int, default=3)
-    p.add_argument("--batch-size", type=int, default=2)
-    p.add_argument("--epsilon", type=float, default=1e-3)
-    p.add_argument("--num-checks", type=int, default=3)
-    p.add_argument("--tol", type=float, default=5e-3)
-    p.add_argument("--seed", type=int, default=0)
-    return p.parse_args()
+    parser = argparse.ArgumentParser(description="Evaluate a trained ViT checkpoint on a test dataset.")
+    parser.add_argument("--test-path", required=True, help="Path to the test dataset (ImageFolder layout)")
+    parser.add_argument("--checkpoint", default="checkpoints/best.npz", help="Path to a trained checkpoint .npz")
+    parser.add_argument("--config", default=None, help="Path to training config.json (defaults to <ckpt_dir>/config.json)")
+    parser.add_argument("--result-file", default=None, help="Path to training result.json (defaults to <ckpt_dir>/result.json)")
+    parser.add_argument("--batch-size", type=int, default=128)
+    return parser.parse_args()
 
 
 def main():
     args = parse_args()
 
-    np.random.seed(args.seed)
-
-    model = ViT(
-        img_size=args.image_size, patch_size=args.patch_size,
-        embed_dim=args.embed_dim, num_layers=args.num_layers,
-        num_heads=args.num_heads, mlp_ratio=args.mlp_ratio,
-        num_classes=args.num_classes, seed=args.seed,
+    print(f"[eval] loading training metadata alongside checkpoint")
+    flat_config, mean, std, class_to_idx = load_training_metadata(
+        args.checkpoint, args.config, args.result_file,
     )
-    loss_fn = CrossEntropyLoss()
+    if mean is None or std is None:
+        raise RuntimeError(
+            "Missing normalization stats (channel_mean/channel_std) in result.json. "
+            "Test evaluation requires normalization to match training exactly."
+        )
+    print(
+        f"[eval] image_size={flat_config['image_size']} "
+        f"channel_mean={mean.tolist()} channel_std={std.tolist()}"
+    )
 
-    rng = np.random.default_rng(args.seed)
-    images = rng.uniform(-1, 1, (args.batch_size, args.image_size, args.image_size, 3)).astype(np.float32)
-    labels = rng.integers(0, args.num_classes, (args.batch_size,)).astype(np.int64)
+    print(f"[eval] indexing test dataset from {args.test_path}")
+    ds = ImageFolderDataset(
+        args.test_path,
+        image_size=flat_config["image_size"],
+        class_to_idx=class_to_idx,
+        mean=mean,
+        std=std,
+    )
+    num_classes = len(ds.class_to_idx)
+    print(f"[eval] test: {len(ds)} images, {num_classes} classes")
 
-    print(f"Model: img={args.image_size} patch={args.patch_size} embed={args.embed_dim} "
-          f"layers={args.num_layers} heads={args.num_heads} classes={args.num_classes}")
-    print(f"Batch: B={args.batch_size} epsilon={args.epsilon} tol={args.tol}\n")
+    model = build_model(flat_config, num_classes)
 
-    passed = gradient_check(model, loss_fn, images, labels,
-                            epsilon=args.epsilon, num_checks=args.num_checks, tol=args.tol)
+    optimizer = Adam(collect_modules(model), lr=0.0)
+    print(f"[eval] loading checkpoint {args.checkpoint}")
+    epoch, step, best_val_acc = load_checkpoint(args.checkpoint, model, optimizer)
+    print(f"[eval] loaded epoch={epoch} step={step} best_val_acc={best_val_acc}")
 
-    if passed:
-        print("\nPASS")
-        sys.exit(0)
-    else:
-        print("\nFAIL")
-        sys.exit(1)
+    profile = profile_model(model, batch_size=args.batch_size)
+    print("[profile]")
+    for line in format_profile(profile).splitlines():
+        print(f"  {line}")
+
+    loader = DataLoader(ds, batch_size=args.batch_size, shuffle=False, augment=False)
+
+    print(f"[eval] running inference on {len(ds)} samples with batch_size={args.batch_size}")
+    start = time.time()
+    total_correct = 0
+    total_seen = 0
+    for images, labels in loader:
+        logits = model.forward(images)
+        total_correct += accuracy_count(logits, labels)
+        total_seen += labels.shape[0]
+    elapsed = time.time() - start
+
+    accuracy = total_correct / total_seen
+    throughput = total_seen / elapsed
+
+    print()
+    print("=" * 72)
+    print(f"test_accuracy:            {accuracy:.6f}")
+    print(f"total_inference_time:     {elapsed:.3f} seconds")
+    print(f"inference_throughput:     {throughput:.2f} samples/sec")
+    print(f"trainable_parameters:     {profile['parameters']:,}")
+    print(f"MACs per sample:          {profile['macs_per_sample']:,}")
+    print(f"FLOPs per sample:         {profile['flops_per_sample']:,}")
+    print(f"MACs per batch (B={args.batch_size}): {profile['macs']:,}")
+    print(f"FLOPs per batch (B={args.batch_size}): {profile['flops']:,}")
+    print("=" * 72)
 
 
 if __name__ == "__main__":
