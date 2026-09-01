@@ -1,0 +1,54 @@
+{
+    "experiment": {
+        "name": "model_scaling",
+        "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+        "output_dir": "assignment_1/experiments/outputs/model_scaling",
+        "run_id": "L4-D384-H4-R4-seed0"
+    },
+    "dataset": {
+        "path": "/janaki/common/rishiraj/train",
+        "fraction": 0.5,
+        "sampling_mode": "uniform",
+        "train_fraction": 0.8,
+        "validation_fraction": 0.1,
+        "test_fraction": 0.1,
+        "split_seed": 42,
+        "image_size": 224,
+        "augment": true
+    },
+    "model": {
+        "patch_size": 16,
+        "embed_dim": 384,
+        "num_layers": 4,
+        "num_heads": 4,
+        "mlp_ratio": 4
+    },
+    "optimizer": {
+        "learning_rate": 0.0003,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08
+    },
+    "scheduler": {
+        "warmup_steps": 200,
+        "minimum_learning_rate": 0.0
+    },
+    "training": {
+        "batch_size": 64,
+        "epochs": 5,
+        "seed": 0
+    },
+    "checkpoint": {
+        "every_epochs": 10,
+        "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0",
+        "resume": null
+    },
+    "logging": {
+        "step_every": 20
+    },
+    "sweep": {
+        "seeds": [
+            0
+        ]
+    }
+}

@@ -1,0 +1,107 @@
+{
+    "experiment": "model_scaling",
+    "started_from_config": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/config/model_scaling_smoke.json",
+    "completed_at": "2026-08-30T01:50:24.132257+00:00",
+    "number_of_runs": 11,
+    "runs": [
+        {
+            "run_id": "L2-D384-H4-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.25165,
+            "best_validation_accuracy": 0.228,
+            "test_accuracy": 0.2332,
+            "total_training_time_seconds": 1818.5532524585724,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0"
+        },
+        {
+            "run_id": "L3-D384-H4-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.26935,
+            "best_validation_accuracy": 0.2364,
+            "test_accuracy": 0.2336,
+            "total_training_time_seconds": 2057.844138622284,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0"
+        },
+        {
+            "run_id": "L4-D384-H4-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.2744,
+            "best_validation_accuracy": 0.232,
+            "test_accuracy": 0.2388,
+            "total_training_time_seconds": 1996.2602405548096,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0"
+        },
+        {
+            "run_id": "L6-D384-H4-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.2803,
+            "best_validation_accuracy": 0.2468,
+            "test_accuracy": 0.2504,
+            "total_training_time_seconds": 2448.881974220276,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0"
+        },
+        {
+            "run_id": "L2-D96-H4-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.1736,
+            "best_validation_accuracy": 0.162,
+            "test_accuracy": 0.1512,
+            "total_training_time_seconds": 1015.5957000255585,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0"
+        },
+        {
+            "run_id": "L2-D192-H4-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.22315,
+            "best_validation_accuracy": 0.2,
+            "test_accuracy": 0.2024,
+            "total_training_time_seconds": 1111.8129813671112,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0"
+        },
+        {
+            "run_id": "L2-D384-H3-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.24205,
+            "best_validation_accuracy": 0.22,
+            "test_accuracy": 0.2156,
+            "total_training_time_seconds": 1442.3614857196808,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0"
+        },
+        {
+            "run_id": "L2-D384-H6-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.2616,
+            "best_validation_accuracy": 0.2372,
+            "test_accuracy": 0.2288,
+            "total_training_time_seconds": 1442.2216892242432,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0"
+        },
+        {
+            "run_id": "L2-D384-H12-R4-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.27475,
+            "best_validation_accuracy": 0.2476,
+            "test_accuracy": 0.2424,
+            "total_training_time_seconds": 1462.4355981349945,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0"
+        },
+        {
+            "run_id": "L2-D384-H4-R2-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.2412,
+            "best_validation_accuracy": 0.2136,
+            "test_accuracy": 0.2252,
+            "total_training_time_seconds": 1337.0127987861633,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0"
+        },
+        {
+            "run_id": "L2-D384-H4-R8-seed0",
+            "best_epoch": 5,
+            "best_train_accuracy": 0.24965,
+            "best_validation_accuracy": 0.2352,
+            "test_accuracy": 0.2116,
+            "total_training_time_seconds": 1758.216964483261,
+            "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0"
+        }
+    ]
+}

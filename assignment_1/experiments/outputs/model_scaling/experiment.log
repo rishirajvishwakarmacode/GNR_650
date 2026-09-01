@@ -1,0 +1,2243 @@
+Experiment started:       2026-08-29T20:10:21.412791+00:00
+Source config:            /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/config/model_scaling_smoke.json
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling
+
+Experiment options:
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+
+Selected sweeps:          num_layers, embed_dim, num_heads, mlp_ratio
+Seeds:                    [0]
+Generated runs:           11
+Saved source config:      /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/source_config.json
+Saved generated configs:  /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/generated_configs.json
+  - L2-D384-H4-R4-seed0
+  - L3-D384-H4-R4-seed0
+  - L4-D384-H4-R4-seed0
+  - L6-D384-H4-R4-seed0
+  - L2-D96-H4-R4-seed0
+  - L2-D192-H4-R4-seed0
+  - L2-D384-H3-R4-seed0
+  - L2-D384-H6-R4-seed0
+  - L2-D384-H12-R4-seed0
+  - L2-D384-H4-R2-seed0
+  - L2-D384-H4-R8-seed0
+
+========================================================================================
+[experiment 1/11] L2-D384-H4-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D384-H4-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D384-H4-R4-seed0
+Started:                  2026-08-29T20:10:21.435477+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=2 heads=4 mlp_ratio=4
+[model] trainable_parameters=3,959,524 parameter_memory=15.104 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        3,959,524 (3.960M)
+  MACs (total):      52,135,919,616 (52.136G)
+  FLOPs (total):     104,938,128,640 (104.938G)
+  MACs per sample:   814,623,744 (814.624M)
+  FLOPs per sample:  1,639,658,260 (1.640G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=48.434G FLOPs=97.525G (2 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 4.956546 accuracy 0.0156 lr 1.500e-06 sec/step 2.797 samples/sec 22.9
+step 21     epoch 1/5 batch 21/313 loss 5.112673 accuracy 0.0134 lr 3.150e-05 sec/step 0.329 samples/sec 194.6
+step 41     epoch 1/5 batch 41/313 loss 4.892536 accuracy 0.0271 lr 6.150e-05 sec/step 0.329 samples/sec 194.2
+step 61     epoch 1/5 batch 61/313 loss 4.739670 accuracy 0.0330 lr 9.150e-05 sec/step 0.330 samples/sec 194.2
+step 81     epoch 1/5 batch 81/313 loss 4.657224 accuracy 0.0363 lr 1.215e-04 sec/step 0.330 samples/sec 194.2
+step 101    epoch 1/5 batch 101/313 loss 4.616312 accuracy 0.0382 lr 1.515e-04 sec/step 0.329 samples/sec 194.3
+step 121    epoch 1/5 batch 121/313 loss 4.575304 accuracy 0.0412 lr 1.815e-04 sec/step 0.329 samples/sec 194.4
+step 141    epoch 1/5 batch 141/313 loss 4.539027 accuracy 0.0450 lr 2.115e-04 sec/step 0.331 samples/sec 193.5
+step 161    epoch 1/5 batch 161/313 loss 4.502130 accuracy 0.0491 lr 2.415e-04 sec/step 0.329 samples/sec 194.3
+step 181    epoch 1/5 batch 181/313 loss 4.482581 accuracy 0.0503 lr 2.715e-04 sec/step 0.329 samples/sec 194.3
+step 201    epoch 1/5 batch 201/313 loss 4.456052 accuracy 0.0540 lr 3.000e-04 sec/step 0.329 samples/sec 194.5
+step 221    epoch 1/5 batch 221/313 loss 4.435172 accuracy 0.0563 lr 2.998e-04 sec/step 0.330 samples/sec 194.2
+step 241    epoch 1/5 batch 241/313 loss 4.417357 accuracy 0.0579 lr 2.993e-04 sec/step 0.329 samples/sec 194.4
+step 261    epoch 1/5 batch 261/313 loss 4.397838 accuracy 0.0603 lr 2.985e-04 sec/step 0.329 samples/sec 194.6
+step 281    epoch 1/5 batch 281/313 loss 4.377512 accuracy 0.0618 lr 2.974e-04 sec/step 0.329 samples/sec 194.6
+step 301    epoch 1/5 batch 301/313 loss 4.359654 accuracy 0.0641 lr 2.960e-04 sec/step 0.329 samples/sec 194.6
+[validation] epoch=1 loss=3.960750 accuracy=0.0988 seconds=79.838
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/best.npz (47545812 bytes)
+[epoch] 1/5 train_loss=4.349192 train_accuracy=0.0651 seconds=654.067 samples/sec=30.6
+step 314    epoch 2/5 batch 1/313 loss 3.886624 accuracy 0.1094 lr 2.949e-04 sec/step 0.329 samples/sec 194.7
+step 334    epoch 2/5 batch 21/313 loss 3.951761 accuracy 0.1131 lr 2.929e-04 sec/step 0.325 samples/sec 197.0
+step 354    epoch 2/5 batch 41/313 loss 3.938399 accuracy 0.1094 lr 2.907e-04 sec/step 0.325 samples/sec 197.1
+step 374    epoch 2/5 batch 61/313 loss 3.918396 accuracy 0.1112 lr 2.881e-04 sec/step 0.325 samples/sec 197.0
+step 394    epoch 2/5 batch 81/313 loss 3.911309 accuracy 0.1150 lr 2.853e-04 sec/step 0.325 samples/sec 197.0
+step 414    epoch 2/5 batch 101/313 loss 3.910614 accuracy 0.1143 lr 2.822e-04 sec/step 0.325 samples/sec 197.0
+step 434    epoch 2/5 batch 121/313 loss 3.912141 accuracy 0.1138 lr 2.788e-04 sec/step 0.325 samples/sec 197.1
+step 454    epoch 2/5 batch 141/313 loss 3.904623 accuracy 0.1159 lr 2.751e-04 sec/step 0.325 samples/sec 196.9
+step 474    epoch 2/5 batch 161/313 loss 3.896758 accuracy 0.1168 lr 2.711e-04 sec/step 0.325 samples/sec 197.1
+step 494    epoch 2/5 batch 181/313 loss 3.888363 accuracy 0.1183 lr 2.670e-04 sec/step 0.325 samples/sec 197.1
+step 514    epoch 2/5 batch 201/313 loss 3.880693 accuracy 0.1199 lr 2.625e-04 sec/step 0.329 samples/sec 194.8
+step 534    epoch 2/5 batch 221/313 loss 3.872419 accuracy 0.1208 lr 2.578e-04 sec/step 0.325 samples/sec 197.0
+step 554    epoch 2/5 batch 241/313 loss 3.865740 accuracy 0.1207 lr 2.529e-04 sec/step 0.325 samples/sec 197.0
+step 574    epoch 2/5 batch 261/313 loss 3.851908 accuracy 0.1238 lr 2.478e-04 sec/step 0.325 samples/sec 197.1
+step 594    epoch 2/5 batch 281/313 loss 3.840441 accuracy 0.1267 lr 2.424e-04 sec/step 0.325 samples/sec 197.0
+step 614    epoch 2/5 batch 301/313 loss 3.830304 accuracy 0.1278 lr 2.369e-04 sec/step 0.325 samples/sec 196.9
+[validation] epoch=2 loss=3.699328 accuracy=0.1420 seconds=26.628
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/best.npz (47545812 bytes)
+[epoch] 2/5 train_loss=3.823738 train_accuracy=0.1291 seconds=286.853 samples/sec=69.7
+step 627    epoch 3/5 batch 1/313 loss 3.610468 accuracy 0.2031 lr 2.332e-04 sec/step 0.329 samples/sec 194.8
+step 647    epoch 3/5 batch 21/313 loss 3.594063 accuracy 0.1585 lr 2.274e-04 sec/step 0.325 samples/sec 197.0
+step 667    epoch 3/5 batch 41/313 loss 3.606312 accuracy 0.1589 lr 2.214e-04 sec/step 0.325 samples/sec 197.1
+step 687    epoch 3/5 batch 61/313 loss 3.603523 accuracy 0.1606 lr 2.152e-04 sec/step 0.325 samples/sec 197.0
+step 707    epoch 3/5 batch 81/313 loss 3.598372 accuracy 0.1574 lr 2.090e-04 sec/step 0.325 samples/sec 197.0
+step 727    epoch 3/5 batch 101/313 loss 3.577058 accuracy 0.1618 lr 2.025e-04 sec/step 0.325 samples/sec 197.0
+step 747    epoch 3/5 batch 121/313 loss 3.565277 accuracy 0.1652 lr 1.960e-04 sec/step 0.325 samples/sec 197.0
+step 767    epoch 3/5 batch 141/313 loss 3.555950 accuracy 0.1681 lr 1.894e-04 sec/step 0.325 samples/sec 197.1
+step 787    epoch 3/5 batch 161/313 loss 3.554905 accuracy 0.1689 lr 1.827e-04 sec/step 0.325 samples/sec 196.9
+step 807    epoch 3/5 batch 181/313 loss 3.558667 accuracy 0.1689 lr 1.759e-04 sec/step 0.325 samples/sec 197.0
+step 827    epoch 3/5 batch 201/313 loss 3.552530 accuracy 0.1699 lr 1.691e-04 sec/step 0.325 samples/sec 197.0
+step 847    epoch 3/5 batch 221/313 loss 3.545252 accuracy 0.1712 lr 1.622e-04 sec/step 0.325 samples/sec 197.0
+step 867    epoch 3/5 batch 241/313 loss 3.536943 accuracy 0.1728 lr 1.553e-04 sec/step 0.325 samples/sec 197.0
+step 887    epoch 3/5 batch 261/313 loss 3.532393 accuracy 0.1737 lr 1.484e-04 sec/step 0.325 samples/sec 197.0
+step 907    epoch 3/5 batch 281/313 loss 3.530748 accuracy 0.1737 lr 1.415e-04 sec/step 0.325 samples/sec 197.0
+step 927    epoch 3/5 batch 301/313 loss 3.523039 accuracy 0.1746 lr 1.347e-04 sec/step 0.325 samples/sec 197.1
+[validation] epoch=3 loss=3.464173 accuracy=0.1904 seconds=26.512
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/best.npz (47545812 bytes)
+[epoch] 3/5 train_loss=3.521537 train_accuracy=0.1749 seconds=286.696 samples/sec=69.8
+step 940    epoch 4/5 batch 1/313 loss 3.157197 accuracy 0.2500 lr 1.302e-04 sec/step 0.329 samples/sec 194.8
+step 960    epoch 4/5 batch 21/313 loss 3.365536 accuracy 0.2016 lr 1.234e-04 sec/step 0.325 samples/sec 197.0
+step 980    epoch 4/5 batch 41/313 loss 3.345176 accuracy 0.2081 lr 1.166e-04 sec/step 0.325 samples/sec 197.1
+step 1000   epoch 4/5 batch 61/313 loss 3.323107 accuracy 0.2054 lr 1.099e-04 sec/step 0.325 samples/sec 197.1
+step 1020   epoch 4/5 batch 81/313 loss 3.325483 accuracy 0.2101 lr 1.033e-04 sec/step 0.325 samples/sec 197.1
+step 1040   epoch 4/5 batch 101/313 loss 3.325059 accuracy 0.2071 lr 9.681e-05 sec/step 0.325 samples/sec 197.0
+step 1060   epoch 4/5 batch 121/313 loss 3.328393 accuracy 0.2053 lr 9.041e-05 sec/step 0.325 samples/sec 196.9
+step 1080   epoch 4/5 batch 141/313 loss 3.315492 accuracy 0.2080 lr 8.414e-05 sec/step 0.325 samples/sec 197.0
+step 1100   epoch 4/5 batch 161/313 loss 3.317671 accuracy 0.2078 lr 7.801e-05 sec/step 0.325 samples/sec 197.0
+step 1120   epoch 4/5 batch 181/313 loss 3.318039 accuracy 0.2090 lr 7.203e-05 sec/step 0.325 samples/sec 197.1
+step 1140   epoch 4/5 batch 201/313 loss 3.311488 accuracy 0.2097 lr 6.622e-05 sec/step 0.325 samples/sec 197.1
+step 1160   epoch 4/5 batch 221/313 loss 3.307100 accuracy 0.2116 lr 6.058e-05 sec/step 0.325 samples/sec 197.0
+step 1180   epoch 4/5 batch 241/313 loss 3.295829 accuracy 0.2129 lr 5.513e-05 sec/step 0.325 samples/sec 197.0
+step 1200   epoch 4/5 batch 261/313 loss 3.292055 accuracy 0.2132 lr 4.989e-05 sec/step 0.325 samples/sec 197.0
+step 1220   epoch 4/5 batch 281/313 loss 3.287222 accuracy 0.2143 lr 4.485e-05 sec/step 0.325 samples/sec 196.8
+step 1240   epoch 4/5 batch 301/313 loss 3.281674 accuracy 0.2151 lr 4.004e-05 sec/step 0.325 samples/sec 196.8
+[validation] epoch=4 loss=3.300369 accuracy=0.2172 seconds=28.689
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/best.npz (47545812 bytes)
+[epoch] 4/5 train_loss=3.280499 train_accuracy=0.2155 seconds=281.940 samples/sec=70.9
+step 1253   epoch 5/5 batch 1/313 loss 3.028703 accuracy 0.2188 lr 3.704e-05 sec/step 0.326 samples/sec 196.3
+step 1273   epoch 5/5 batch 21/313 loss 3.131145 accuracy 0.2388 lr 3.262e-05 sec/step 0.325 samples/sec 196.6
+step 1293   epoch 5/5 batch 41/313 loss 3.140870 accuracy 0.2374 lr 2.844e-05 sec/step 0.326 samples/sec 196.6
+step 1313   epoch 5/5 batch 61/313 loss 3.115946 accuracy 0.2433 lr 2.453e-05 sec/step 0.330 samples/sec 194.2
+step 1333   epoch 5/5 batch 81/313 loss 3.105049 accuracy 0.2469 lr 2.088e-05 sec/step 0.329 samples/sec 194.3
+step 1353   epoch 5/5 batch 101/313 loss 3.111767 accuracy 0.2437 lr 1.750e-05 sec/step 0.325 samples/sec 196.9
+step 1373   epoch 5/5 batch 121/313 loss 3.109518 accuracy 0.2457 lr 1.441e-05 sec/step 0.325 samples/sec 196.9
+step 1393   epoch 5/5 batch 141/313 loss 3.125038 accuracy 0.2428 lr 1.160e-05 sec/step 0.325 samples/sec 196.9
+step 1413   epoch 5/5 batch 161/313 loss 3.128495 accuracy 0.2431 lr 9.086e-06 sec/step 0.325 samples/sec 196.9
+step 1433   epoch 5/5 batch 181/313 loss 3.125086 accuracy 0.2453 lr 6.869e-06 sec/step 0.325 samples/sec 196.9
+step 1453   epoch 5/5 batch 201/313 loss 3.115463 accuracy 0.2480 lr 4.956e-06 sec/step 0.325 samples/sec 197.0
+step 1473   epoch 5/5 batch 221/313 loss 3.112960 accuracy 0.2485 lr 3.350e-06 sec/step 0.325 samples/sec 196.9
+step 1493   epoch 5/5 batch 241/313 loss 3.107981 accuracy 0.2495 lr 2.055e-06 sec/step 0.325 samples/sec 196.8
+step 1513   epoch 5/5 batch 261/313 loss 3.102388 accuracy 0.2505 lr 1.073e-06 sec/step 0.325 samples/sec 196.9
+step 1533   epoch 5/5 batch 281/313 loss 3.097599 accuracy 0.2513 lr 4.066e-07 sec/step 0.325 samples/sec 196.8
+step 1553   epoch 5/5 batch 301/313 loss 3.093267 accuracy 0.2522 lr 5.720e-08 sec/step 0.325 samples/sec 197.0
+[validation] epoch=5 loss=3.247484 accuracy=0.2280 seconds=27.659
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/best.npz (47545812 bytes)
+[epoch] 5/5 train_loss=3.092421 train_accuracy=0.2516 seconds=308.998 samples/sec=64.7
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/best.npz
+[test] loss=3.254520 accuracy=0.2332 images=2500 seconds=75.469
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-29T20:46:26.654752+00:00
+Total run time:            2165.219 seconds
+Best validation accuracy: 0.228
+Test accuracy:            0.2332
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 2/11] L3-D384-H4-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L3-D384-H4-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 3,
+    "num_heads": 4,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L3-D384-H4-R4-seed0
+Started:                  2026-08-29T20:46:26.675738+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=3 heads=4 mlp_ratio=4
+[model] trainable_parameters=5,733,988 parameter_memory=21.873 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        5,733,988 (5.734M)
+  MACs (total):      76,352,962,560 (76.353G)
+  FLOPs (total):     153,688,423,168 (153.688G)
+  MACs per sample:   1,193,015,040 (1.193G)
+  FLOPs per sample:  2,401,381,612 (2.401G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=72.651G FLOPs=146.275G (3 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.155038 accuracy 0.0156 lr 1.500e-06 sec/step 0.484 samples/sec 132.4
+step 21     epoch 1/5 batch 21/313 loss 5.039939 accuracy 0.0141 lr 3.150e-05 sec/step 0.484 samples/sec 132.3
+step 41     epoch 1/5 batch 41/313 loss 4.819232 accuracy 0.0267 lr 6.150e-05 sec/step 0.484 samples/sec 132.3
+step 61     epoch 1/5 batch 61/313 loss 4.694659 accuracy 0.0336 lr 9.150e-05 sec/step 0.484 samples/sec 132.3
+step 81     epoch 1/5 batch 81/313 loss 4.615063 accuracy 0.0370 lr 1.215e-04 sec/step 0.484 samples/sec 132.3
+step 101    epoch 1/5 batch 101/313 loss 4.577296 accuracy 0.0394 lr 1.515e-04 sec/step 0.483 samples/sec 132.4
+step 121    epoch 1/5 batch 121/313 loss 4.538448 accuracy 0.0430 lr 1.815e-04 sec/step 0.484 samples/sec 132.3
+step 141    epoch 1/5 batch 141/313 loss 4.501673 accuracy 0.0471 lr 2.115e-04 sec/step 0.484 samples/sec 132.3
+step 161    epoch 1/5 batch 161/313 loss 4.465452 accuracy 0.0508 lr 2.415e-04 sec/step 0.484 samples/sec 132.3
+step 181    epoch 1/5 batch 181/313 loss 4.448305 accuracy 0.0520 lr 2.715e-04 sec/step 0.488 samples/sec 131.2
+step 201    epoch 1/5 batch 201/313 loss 4.419778 accuracy 0.0560 lr 3.000e-04 sec/step 0.484 samples/sec 132.3
+step 221    epoch 1/5 batch 221/313 loss 4.394300 accuracy 0.0599 lr 2.998e-04 sec/step 0.483 samples/sec 132.4
+step 241    epoch 1/5 batch 241/313 loss 4.378013 accuracy 0.0607 lr 2.993e-04 sec/step 0.484 samples/sec 132.1
+step 261    epoch 1/5 batch 261/313 loss 4.357696 accuracy 0.0623 lr 2.985e-04 sec/step 0.483 samples/sec 132.4
+step 281    epoch 1/5 batch 281/313 loss 4.336605 accuracy 0.0634 lr 2.974e-04 sec/step 0.484 samples/sec 132.3
+step 301    epoch 1/5 batch 301/313 loss 4.318827 accuracy 0.0658 lr 2.960e-04 sec/step 0.484 samples/sec 132.3
+[validation] epoch=1 loss=3.972614 accuracy=0.0984 seconds=30.151
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/best.npz (68851488 bytes)
+[epoch] 1/5 train_loss=4.308875 train_accuracy=0.0673 seconds=338.538 samples/sec=59.1
+step 314    epoch 2/5 batch 1/313 loss 3.663803 accuracy 0.0938 lr 2.949e-04 sec/step 0.488 samples/sec 131.2
+step 334    epoch 2/5 batch 21/313 loss 3.969671 accuracy 0.0982 lr 2.929e-04 sec/step 0.484 samples/sec 132.2
+step 354    epoch 2/5 batch 41/313 loss 3.943152 accuracy 0.1086 lr 2.907e-04 sec/step 0.484 samples/sec 132.4
+step 374    epoch 2/5 batch 61/313 loss 3.919656 accuracy 0.1099 lr 2.881e-04 sec/step 0.484 samples/sec 132.3
+step 394    epoch 2/5 batch 81/313 loss 3.911257 accuracy 0.1161 lr 2.853e-04 sec/step 0.484 samples/sec 132.3
+step 414    epoch 2/5 batch 101/313 loss 3.911077 accuracy 0.1157 lr 2.822e-04 sec/step 0.483 samples/sec 132.4
+step 434    epoch 2/5 batch 121/313 loss 3.902670 accuracy 0.1142 lr 2.788e-04 sec/step 0.484 samples/sec 132.3
+step 454    epoch 2/5 batch 141/313 loss 3.898101 accuracy 0.1164 lr 2.751e-04 sec/step 0.484 samples/sec 132.3
+step 474    epoch 2/5 batch 161/313 loss 3.887462 accuracy 0.1168 lr 2.711e-04 sec/step 0.484 samples/sec 132.3
+step 494    epoch 2/5 batch 181/313 loss 3.879837 accuracy 0.1180 lr 2.670e-04 sec/step 0.484 samples/sec 132.2
+step 514    epoch 2/5 batch 201/313 loss 3.867304 accuracy 0.1194 lr 2.625e-04 sec/step 0.484 samples/sec 132.4
+step 534    epoch 2/5 batch 221/313 loss 3.857122 accuracy 0.1205 lr 2.578e-04 sec/step 0.484 samples/sec 132.3
+step 554    epoch 2/5 batch 241/313 loss 3.850365 accuracy 0.1207 lr 2.529e-04 sec/step 0.484 samples/sec 132.3
+step 574    epoch 2/5 batch 261/313 loss 3.836908 accuracy 0.1241 lr 2.478e-04 sec/step 0.484 samples/sec 132.2
+step 594    epoch 2/5 batch 281/313 loss 3.824977 accuracy 0.1264 lr 2.424e-04 sec/step 0.489 samples/sec 130.8
+step 614    epoch 2/5 batch 301/313 loss 3.814900 accuracy 0.1281 lr 2.369e-04 sec/step 0.487 samples/sec 131.3
+[validation] epoch=2 loss=3.664634 accuracy=0.1528 seconds=28.160
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/best.npz (68851488 bytes)
+[epoch] 2/5 train_loss=3.808949 train_accuracy=0.1290 seconds=346.870 samples/sec=57.7
+step 627    epoch 3/5 batch 1/313 loss 3.581656 accuracy 0.2188 lr 2.332e-04 sec/step 0.484 samples/sec 132.3
+step 647    epoch 3/5 batch 21/313 loss 3.561246 accuracy 0.1615 lr 2.274e-04 sec/step 0.484 samples/sec 132.3
+step 667    epoch 3/5 batch 41/313 loss 3.570356 accuracy 0.1704 lr 2.214e-04 sec/step 0.484 samples/sec 132.3
+step 687    epoch 3/5 batch 61/313 loss 3.571843 accuracy 0.1685 lr 2.152e-04 sec/step 0.483 samples/sec 132.4
+step 707    epoch 3/5 batch 81/313 loss 3.552733 accuracy 0.1711 lr 2.090e-04 sec/step 0.483 samples/sec 132.4
+step 727    epoch 3/5 batch 101/313 loss 3.539327 accuracy 0.1696 lr 2.025e-04 sec/step 0.487 samples/sec 131.3
+step 747    epoch 3/5 batch 121/313 loss 3.523822 accuracy 0.1730 lr 1.960e-04 sec/step 0.484 samples/sec 132.2
+step 767    epoch 3/5 batch 141/313 loss 3.524439 accuracy 0.1719 lr 1.894e-04 sec/step 0.484 samples/sec 132.3
+step 787    epoch 3/5 batch 161/313 loss 3.516241 accuracy 0.1738 lr 1.827e-04 sec/step 0.484 samples/sec 132.3
+step 807    epoch 3/5 batch 181/313 loss 3.516405 accuracy 0.1740 lr 1.759e-04 sec/step 0.484 samples/sec 132.2
+step 827    epoch 3/5 batch 201/313 loss 3.512322 accuracy 0.1741 lr 1.691e-04 sec/step 0.483 samples/sec 132.4
+step 847    epoch 3/5 batch 221/313 loss 3.504788 accuracy 0.1747 lr 1.622e-04 sec/step 0.484 samples/sec 132.3
+step 867    epoch 3/5 batch 241/313 loss 3.494630 accuracy 0.1772 lr 1.553e-04 sec/step 0.488 samples/sec 131.1
+step 887    epoch 3/5 batch 261/313 loss 3.488474 accuracy 0.1774 lr 1.484e-04 sec/step 0.484 samples/sec 132.1
+step 907    epoch 3/5 batch 281/313 loss 3.487141 accuracy 0.1782 lr 1.415e-04 sec/step 0.485 samples/sec 132.1
+step 927    epoch 3/5 batch 301/313 loss 3.479736 accuracy 0.1794 lr 1.347e-04 sec/step 0.485 samples/sec 132.0
+[validation] epoch=3 loss=3.404902 accuracy=0.1952 seconds=46.720
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/best.npz (68851488 bytes)
+[epoch] 3/5 train_loss=3.478851 train_accuracy=0.1797 seconds=384.700 samples/sec=52.0
+step 940    epoch 4/5 batch 1/313 loss 3.094936 accuracy 0.2656 lr 1.302e-04 sec/step 0.484 samples/sec 132.2
+step 960    epoch 4/5 batch 21/313 loss 3.288736 accuracy 0.2277 lr 1.234e-04 sec/step 0.484 samples/sec 132.2
+step 980    epoch 4/5 batch 41/313 loss 3.268628 accuracy 0.2279 lr 1.166e-04 sec/step 0.487 samples/sec 131.3
+step 1000   epoch 4/5 batch 61/313 loss 3.251759 accuracy 0.2228 lr 1.099e-04 sec/step 0.487 samples/sec 131.4
+step 1020   epoch 4/5 batch 81/313 loss 3.237164 accuracy 0.2270 lr 1.033e-04 sec/step 0.484 samples/sec 132.1
+step 1040   epoch 4/5 batch 101/313 loss 3.235979 accuracy 0.2276 lr 9.681e-05 sec/step 0.484 samples/sec 132.2
+step 1060   epoch 4/5 batch 121/313 loss 3.246672 accuracy 0.2239 lr 9.041e-05 sec/step 0.484 samples/sec 132.1
+step 1080   epoch 4/5 batch 141/313 loss 3.234050 accuracy 0.2245 lr 8.414e-05 sec/step 0.488 samples/sec 131.2
+step 1100   epoch 4/5 batch 161/313 loss 3.235679 accuracy 0.2243 lr 7.801e-05 sec/step 0.488 samples/sec 131.3
+step 1120   epoch 4/5 batch 181/313 loss 3.231427 accuracy 0.2246 lr 7.203e-05 sec/step 0.484 samples/sec 132.2
+step 1140   epoch 4/5 batch 201/313 loss 3.225627 accuracy 0.2254 lr 6.622e-05 sec/step 0.488 samples/sec 131.2
+step 1160   epoch 4/5 batch 221/313 loss 3.223262 accuracy 0.2272 lr 6.058e-05 sec/step 0.488 samples/sec 131.3
+step 1180   epoch 4/5 batch 241/313 loss 3.214832 accuracy 0.2284 lr 5.513e-05 sec/step 0.485 samples/sec 132.1
+step 1200   epoch 4/5 batch 261/313 loss 3.210608 accuracy 0.2298 lr 4.989e-05 sec/step 0.484 samples/sec 132.2
+step 1220   epoch 4/5 batch 281/313 loss 3.207717 accuracy 0.2301 lr 4.485e-05 sec/step 0.488 samples/sec 131.1
+step 1240   epoch 4/5 batch 301/313 loss 3.203756 accuracy 0.2303 lr 4.004e-05 sec/step 0.488 samples/sec 131.2
+[validation] epoch=4 loss=3.243313 accuracy=0.2316 seconds=72.018
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/best.npz (68851488 bytes)
+[epoch] 4/5 train_loss=3.202205 train_accuracy=0.2306 seconds=467.344 samples/sec=42.8
+step 1253   epoch 5/5 batch 1/313 loss 2.921525 accuracy 0.2969 lr 3.704e-05 sec/step 0.488 samples/sec 131.1
+step 1273   epoch 5/5 batch 21/313 loss 3.051959 accuracy 0.2522 lr 3.262e-05 sec/step 0.485 samples/sec 132.1
+step 1293   epoch 5/5 batch 41/313 loss 3.054641 accuracy 0.2580 lr 2.844e-05 sec/step 0.484 samples/sec 132.2
+step 1313   epoch 5/5 batch 61/313 loss 3.033069 accuracy 0.2626 lr 2.453e-05 sec/step 0.484 samples/sec 132.2
+step 1333   epoch 5/5 batch 81/313 loss 3.018070 accuracy 0.2654 lr 2.088e-05 sec/step 0.488 samples/sec 131.1
+step 1353   epoch 5/5 batch 101/313 loss 3.021414 accuracy 0.2641 lr 1.750e-05 sec/step 0.488 samples/sec 131.1
+step 1373   epoch 5/5 batch 121/313 loss 3.021210 accuracy 0.2642 lr 1.441e-05 sec/step 0.487 samples/sec 131.3
+step 1393   epoch 5/5 batch 141/313 loss 3.033438 accuracy 0.2606 lr 1.160e-05 sec/step 0.487 samples/sec 131.4
+step 1413   epoch 5/5 batch 161/313 loss 3.035827 accuracy 0.2611 lr 9.086e-06 sec/step 0.486 samples/sec 131.7
+step 1433   epoch 5/5 batch 181/313 loss 3.027531 accuracy 0.2640 lr 6.869e-06 sec/step 0.485 samples/sec 132.1
+step 1453   epoch 5/5 batch 201/313 loss 3.018162 accuracy 0.2663 lr 4.956e-06 sec/step 0.488 samples/sec 131.2
+step 1473   epoch 5/5 batch 221/313 loss 3.018017 accuracy 0.2670 lr 3.350e-06 sec/step 0.484 samples/sec 132.2
+step 1493   epoch 5/5 batch 241/313 loss 3.011669 accuracy 0.2683 lr 2.055e-06 sec/step 0.488 samples/sec 131.3
+step 1513   epoch 5/5 batch 261/313 loss 3.006263 accuracy 0.2693 lr 1.073e-06 sec/step 0.488 samples/sec 131.2
+step 1533   epoch 5/5 batch 281/313 loss 3.003361 accuracy 0.2699 lr 4.066e-07 sec/step 0.485 samples/sec 132.0
+step 1553   epoch 5/5 batch 301/313 loss 3.000090 accuracy 0.2700 lr 5.720e-08 sec/step 0.485 samples/sec 132.1
+[validation] epoch=5 loss=3.193168 accuracy=0.2364 seconds=52.858
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/best.npz (68851488 bytes)
+[epoch] 5/5 train_loss=3.001099 train_accuracy=0.2693 seconds=520.393 samples/sec=38.4
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/best.npz
+[test] loss=3.200579 accuracy=0.2336 images=2500 seconds=48.876
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-29T21:26:02.978811+00:00
+Total run time:            2376.303 seconds
+Best validation accuracy: 0.2364
+Test accuracy:            0.2336
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L3-D384-H4-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 3/11] L4-D384-H4-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L4-D384-H4-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 4,
+    "num_heads": 4,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L4-D384-H4-R4-seed0
+Started:                  2026-08-29T21:26:03.033351+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=4 heads=4 mlp_ratio=4
+[model] trainable_parameters=7,508,452 parameter_memory=28.642 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        7,508,452 (7.508M)
+  MACs (total):      100,570,005,504 (100.570G)
+  FLOPs (total):     202,438,717,696 (202.439G)
+  MACs per sample:   1,571,406,336 (1.571G)
+  FLOPs per sample:  3,163,104,964 (3.163G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=96.868G FLOPs=195.025G (4 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.592434 accuracy 0.0312 lr 1.500e-06 sec/step 0.647 samples/sec 99.0
+step 21     epoch 1/5 batch 21/313 loss 5.161818 accuracy 0.0126 lr 3.150e-05 sec/step 0.643 samples/sec 99.5
+step 41     epoch 1/5 batch 41/313 loss 4.890365 accuracy 0.0229 lr 6.150e-05 sec/step 0.647 samples/sec 98.9
+step 61     epoch 1/5 batch 61/313 loss 4.732612 accuracy 0.0323 lr 9.150e-05 sec/step 0.643 samples/sec 99.6
+step 81     epoch 1/5 batch 81/313 loss 4.651433 accuracy 0.0351 lr 1.215e-04 sec/step 0.646 samples/sec 99.0
+step 101    epoch 1/5 batch 101/313 loss 4.607514 accuracy 0.0373 lr 1.515e-04 sec/step 0.642 samples/sec 99.6
+step 121    epoch 1/5 batch 121/313 loss 4.564185 accuracy 0.0405 lr 1.815e-04 sec/step 0.642 samples/sec 99.6
+step 141    epoch 1/5 batch 141/313 loss 4.527183 accuracy 0.0450 lr 2.115e-04 sec/step 0.642 samples/sec 99.6
+step 161    epoch 1/5 batch 161/313 loss 4.493413 accuracy 0.0478 lr 2.415e-04 sec/step 0.642 samples/sec 99.6
+step 181    epoch 1/5 batch 181/313 loss 4.472888 accuracy 0.0489 lr 2.715e-04 sec/step 0.643 samples/sec 99.6
+step 201    epoch 1/5 batch 201/313 loss 4.439805 accuracy 0.0533 lr 3.000e-04 sec/step 0.642 samples/sec 99.6
+step 221    epoch 1/5 batch 221/313 loss 4.415471 accuracy 0.0559 lr 2.998e-04 sec/step 0.642 samples/sec 99.6
+step 241    epoch 1/5 batch 241/313 loss 4.393304 accuracy 0.0572 lr 2.993e-04 sec/step 0.643 samples/sec 99.6
+step 261    epoch 1/5 batch 261/313 loss 4.371319 accuracy 0.0602 lr 2.985e-04 sec/step 0.642 samples/sec 99.6
+step 281    epoch 1/5 batch 281/313 loss 4.349923 accuracy 0.0610 lr 2.974e-04 sec/step 0.642 samples/sec 99.6
+step 301    epoch 1/5 batch 301/313 loss 4.329959 accuracy 0.0635 lr 2.960e-04 sec/step 0.642 samples/sec 99.6
+[validation] epoch=1 loss=4.016771 accuracy=0.0968 seconds=30.468
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz (90157164 bytes)
+[epoch] 1/5 train_loss=4.319144 train_accuracy=0.0648 seconds=423.442 samples/sec=47.2
+step 314    epoch 2/5 batch 1/313 loss 3.753817 accuracy 0.0938 lr 2.949e-04 sec/step 0.642 samples/sec 99.6
+step 334    epoch 2/5 batch 21/313 loss 3.977293 accuracy 0.1012 lr 2.929e-04 sec/step 0.643 samples/sec 99.6
+step 354    epoch 2/5 batch 41/313 loss 3.949006 accuracy 0.1075 lr 2.907e-04 sec/step 0.643 samples/sec 99.6
+step 374    epoch 2/5 batch 61/313 loss 3.918401 accuracy 0.1101 lr 2.881e-04 sec/step 0.642 samples/sec 99.6
+step 394    epoch 2/5 batch 81/313 loss 3.907433 accuracy 0.1152 lr 2.853e-04 sec/step 0.643 samples/sec 99.6
+step 414    epoch 2/5 batch 101/313 loss 3.904802 accuracy 0.1136 lr 2.822e-04 sec/step 0.643 samples/sec 99.6
+step 434    epoch 2/5 batch 121/313 loss 3.900702 accuracy 0.1117 lr 2.788e-04 sec/step 0.642 samples/sec 99.6
+step 454    epoch 2/5 batch 141/313 loss 3.891469 accuracy 0.1124 lr 2.751e-04 sec/step 0.643 samples/sec 99.6
+step 474    epoch 2/5 batch 161/313 loss 3.882020 accuracy 0.1129 lr 2.711e-04 sec/step 0.643 samples/sec 99.6
+step 494    epoch 2/5 batch 181/313 loss 3.873467 accuracy 0.1144 lr 2.670e-04 sec/step 0.643 samples/sec 99.6
+step 514    epoch 2/5 batch 201/313 loss 3.865102 accuracy 0.1164 lr 2.625e-04 sec/step 0.642 samples/sec 99.7
+step 534    epoch 2/5 batch 221/313 loss 3.857117 accuracy 0.1176 lr 2.578e-04 sec/step 0.642 samples/sec 99.6
+step 554    epoch 2/5 batch 241/313 loss 3.850092 accuracy 0.1183 lr 2.529e-04 sec/step 0.642 samples/sec 99.6
+step 574    epoch 2/5 batch 261/313 loss 3.834132 accuracy 0.1217 lr 2.478e-04 sec/step 0.642 samples/sec 99.6
+step 594    epoch 2/5 batch 281/313 loss 3.821971 accuracy 0.1233 lr 2.424e-04 sec/step 0.642 samples/sec 99.7
+step 614    epoch 2/5 batch 301/313 loss 3.813857 accuracy 0.1253 lr 2.369e-04 sec/step 0.642 samples/sec 99.6
+[validation] epoch=2 loss=3.661042 accuracy=0.1496 seconds=31.709
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz (90157164 bytes)
+[epoch] 2/5 train_loss=3.806515 train_accuracy=0.1265 seconds=393.528 samples/sec=50.8
+step 627    epoch 3/5 batch 1/313 loss 3.409020 accuracy 0.2188 lr 2.332e-04 sec/step 0.643 samples/sec 99.6
+step 647    epoch 3/5 batch 21/313 loss 3.563996 accuracy 0.1473 lr 2.274e-04 sec/step 0.642 samples/sec 99.7
+step 667    epoch 3/5 batch 41/313 loss 3.573236 accuracy 0.1597 lr 2.214e-04 sec/step 0.642 samples/sec 99.7
+step 687    epoch 3/5 batch 61/313 loss 3.581887 accuracy 0.1619 lr 2.152e-04 sec/step 0.642 samples/sec 99.7
+step 707    epoch 3/5 batch 81/313 loss 3.555780 accuracy 0.1661 lr 2.090e-04 sec/step 0.642 samples/sec 99.6
+step 727    epoch 3/5 batch 101/313 loss 3.548436 accuracy 0.1654 lr 2.025e-04 sec/step 0.642 samples/sec 99.6
+step 747    epoch 3/5 batch 121/313 loss 3.528502 accuracy 0.1703 lr 1.960e-04 sec/step 0.643 samples/sec 99.6
+step 767    epoch 3/5 batch 141/313 loss 3.524299 accuracy 0.1722 lr 1.894e-04 sec/step 0.643 samples/sec 99.6
+step 787    epoch 3/5 batch 161/313 loss 3.515023 accuracy 0.1727 lr 1.827e-04 sec/step 0.643 samples/sec 99.6
+step 807    epoch 3/5 batch 181/313 loss 3.511247 accuracy 0.1739 lr 1.759e-04 sec/step 0.642 samples/sec 99.7
+step 827    epoch 3/5 batch 201/313 loss 3.505817 accuracy 0.1752 lr 1.691e-04 sec/step 0.642 samples/sec 99.6
+step 847    epoch 3/5 batch 221/313 loss 3.497782 accuracy 0.1765 lr 1.622e-04 sec/step 0.643 samples/sec 99.6
+step 867    epoch 3/5 batch 241/313 loss 3.487321 accuracy 0.1787 lr 1.553e-04 sec/step 0.642 samples/sec 99.6
+step 887    epoch 3/5 batch 261/313 loss 3.478269 accuracy 0.1803 lr 1.484e-04 sec/step 0.642 samples/sec 99.6
+step 907    epoch 3/5 batch 281/313 loss 3.473923 accuracy 0.1812 lr 1.415e-04 sec/step 0.642 samples/sec 99.6
+step 927    epoch 3/5 batch 301/313 loss 3.465032 accuracy 0.1829 lr 1.347e-04 sec/step 0.643 samples/sec 99.6
+[validation] epoch=3 loss=3.430141 accuracy=0.2008 seconds=32.469
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz (90157164 bytes)
+[epoch] 3/5 train_loss=3.464309 train_accuracy=0.1835 seconds=384.804 samples/sec=52.0
+step 940    epoch 4/5 batch 1/313 loss 3.117817 accuracy 0.2656 lr 1.302e-04 sec/step 0.643 samples/sec 99.6
+step 960    epoch 4/5 batch 21/313 loss 3.289881 accuracy 0.2158 lr 1.234e-04 sec/step 0.642 samples/sec 99.6
+step 980    epoch 4/5 batch 41/313 loss 3.264998 accuracy 0.2203 lr 1.166e-04 sec/step 0.642 samples/sec 99.6
+step 1000   epoch 4/5 batch 61/313 loss 3.246599 accuracy 0.2203 lr 1.099e-04 sec/step 0.642 samples/sec 99.6
+step 1020   epoch 4/5 batch 81/313 loss 3.233537 accuracy 0.2240 lr 1.033e-04 sec/step 0.643 samples/sec 99.6
+step 1040   epoch 4/5 batch 101/313 loss 3.228735 accuracy 0.2231 lr 9.681e-05 sec/step 0.643 samples/sec 99.6
+step 1060   epoch 4/5 batch 121/313 loss 3.235308 accuracy 0.2199 lr 9.041e-05 sec/step 0.643 samples/sec 99.6
+step 1080   epoch 4/5 batch 141/313 loss 3.222576 accuracy 0.2213 lr 8.414e-05 sec/step 0.647 samples/sec 99.0
+step 1100   epoch 4/5 batch 161/313 loss 3.226487 accuracy 0.2206 lr 7.801e-05 sec/step 0.646 samples/sec 99.0
+step 1120   epoch 4/5 batch 181/313 loss 3.221258 accuracy 0.2216 lr 7.203e-05 sec/step 0.643 samples/sec 99.6
+step 1140   epoch 4/5 batch 201/313 loss 3.215657 accuracy 0.2241 lr 6.622e-05 sec/step 0.645 samples/sec 99.2
+step 1160   epoch 4/5 batch 221/313 loss 3.211241 accuracy 0.2257 lr 6.058e-05 sec/step 0.642 samples/sec 99.6
+step 1180   epoch 4/5 batch 241/313 loss 3.200265 accuracy 0.2273 lr 5.513e-05 sec/step 0.642 samples/sec 99.6
+step 1200   epoch 4/5 batch 261/313 loss 3.194068 accuracy 0.2283 lr 4.989e-05 sec/step 0.642 samples/sec 99.6
+step 1220   epoch 4/5 batch 281/313 loss 3.190231 accuracy 0.2295 lr 4.485e-05 sec/step 0.643 samples/sec 99.6
+step 1240   epoch 4/5 batch 301/313 loss 3.185705 accuracy 0.2298 lr 4.004e-05 sec/step 0.643 samples/sec 99.6
+[validation] epoch=4 loss=3.256059 accuracy=0.2260 seconds=31.235
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz (90157164 bytes)
+[epoch] 4/5 train_loss=3.184216 train_accuracy=0.2303 seconds=403.552 samples/sec=49.6
+step 1253   epoch 5/5 batch 1/313 loss 2.964392 accuracy 0.2969 lr 3.704e-05 sec/step 0.644 samples/sec 99.5
+step 1273   epoch 5/5 batch 21/313 loss 3.026684 accuracy 0.2626 lr 3.262e-05 sec/step 0.643 samples/sec 99.6
+step 1293   epoch 5/5 batch 41/313 loss 3.036766 accuracy 0.2660 lr 2.844e-05 sec/step 0.647 samples/sec 99.0
+step 1313   epoch 5/5 batch 61/313 loss 3.012751 accuracy 0.2713 lr 2.453e-05 sec/step 0.643 samples/sec 99.5
+step 1333   epoch 5/5 batch 81/313 loss 2.987308 accuracy 0.2720 lr 2.088e-05 sec/step 0.643 samples/sec 99.6
+step 1353   epoch 5/5 batch 101/313 loss 2.990182 accuracy 0.2715 lr 1.750e-05 sec/step 0.643 samples/sec 99.6
+step 1373   epoch 5/5 batch 121/313 loss 2.990292 accuracy 0.2709 lr 1.441e-05 sec/step 0.642 samples/sec 99.6
+step 1393   epoch 5/5 batch 141/313 loss 3.001331 accuracy 0.2676 lr 1.160e-05 sec/step 0.646 samples/sec 99.1
+step 1413   epoch 5/5 batch 161/313 loss 3.004665 accuracy 0.2674 lr 9.086e-06 sec/step 0.643 samples/sec 99.6
+step 1433   epoch 5/5 batch 181/313 loss 2.997125 accuracy 0.2691 lr 6.869e-06 sec/step 0.643 samples/sec 99.5
+step 1453   epoch 5/5 batch 201/313 loss 2.986227 accuracy 0.2718 lr 4.956e-06 sec/step 0.642 samples/sec 99.6
+step 1473   epoch 5/5 batch 221/313 loss 2.984873 accuracy 0.2728 lr 3.350e-06 sec/step 0.643 samples/sec 99.6
+step 1493   epoch 5/5 batch 241/313 loss 2.976890 accuracy 0.2749 lr 2.055e-06 sec/step 0.642 samples/sec 99.6
+step 1513   epoch 5/5 batch 261/313 loss 2.971214 accuracy 0.2761 lr 1.073e-06 sec/step 0.642 samples/sec 99.6
+step 1533   epoch 5/5 batch 281/313 loss 2.970341 accuracy 0.2758 lr 4.066e-07 sec/step 0.643 samples/sec 99.5
+step 1553   epoch 5/5 batch 301/313 loss 2.969885 accuracy 0.2751 lr 5.720e-08 sec/step 0.643 samples/sec 99.6
+[validation] epoch=5 loss=3.198682 accuracy=0.2320 seconds=35.397
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz (90157164 bytes)
+[epoch] 5/5 train_loss=2.969612 train_accuracy=0.2744 seconds=390.934 samples/sec=51.2
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz
+[test] loss=3.171522 accuracy=0.2388 images=2500 seconds=31.107
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-29T22:03:15.450990+00:00
+Total run time:            2232.418 seconds
+Best validation accuracy: 0.232
+Test accuracy:            0.2388
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 4/11] L6-D384-H4-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L6-D384-H4-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 6,
+    "num_heads": 4,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L6-D384-H4-R4-seed0
+Started:                  2026-08-29T22:03:15.469727+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=6 heads=4 mlp_ratio=4
+[model] trainable_parameters=11,057,380 parameter_memory=42.181 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        11,057,380 (11.057M)
+  MACs (total):      149,004,091,392 (149.004G)
+  FLOPs (total):     299,939,306,752 (299.939G)
+  MACs per sample:   2,328,188,928 (2.328G)
+  FLOPs per sample:  4,686,551,668 (4.687G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=145.302G FLOPs=292.526G (6 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.593062 accuracy 0.0000 lr 1.500e-06 sec/step 0.962 samples/sec 66.5
+step 21     epoch 1/5 batch 21/313 loss 5.105605 accuracy 0.0104 lr 3.150e-05 sec/step 0.960 samples/sec 66.7
+step 41     epoch 1/5 batch 41/313 loss 4.858572 accuracy 0.0278 lr 6.150e-05 sec/step 0.960 samples/sec 66.7
+step 61     epoch 1/5 batch 61/313 loss 4.702727 accuracy 0.0343 lr 9.150e-05 sec/step 0.960 samples/sec 66.7
+step 81     epoch 1/5 batch 81/313 loss 4.633179 accuracy 0.0374 lr 1.215e-04 sec/step 0.960 samples/sec 66.7
+step 101    epoch 1/5 batch 101/313 loss 4.598348 accuracy 0.0382 lr 1.515e-04 sec/step 0.960 samples/sec 66.7
+step 121    epoch 1/5 batch 121/313 loss 4.558662 accuracy 0.0421 lr 1.815e-04 sec/step 0.960 samples/sec 66.7
+step 141    epoch 1/5 batch 141/313 loss 4.521146 accuracy 0.0447 lr 2.115e-04 sec/step 0.960 samples/sec 66.7
+step 161    epoch 1/5 batch 161/313 loss 4.485021 accuracy 0.0476 lr 2.415e-04 sec/step 0.960 samples/sec 66.7
+step 181    epoch 1/5 batch 181/313 loss 4.468024 accuracy 0.0490 lr 2.715e-04 sec/step 0.960 samples/sec 66.7
+step 201    epoch 1/5 batch 201/313 loss 4.438763 accuracy 0.0527 lr 3.000e-04 sec/step 0.960 samples/sec 66.7
+step 221    epoch 1/5 batch 221/313 loss 4.413926 accuracy 0.0560 lr 2.998e-04 sec/step 0.960 samples/sec 66.7
+step 241    epoch 1/5 batch 241/313 loss 4.391935 accuracy 0.0582 lr 2.993e-04 sec/step 0.960 samples/sec 66.7
+step 261    epoch 1/5 batch 261/313 loss 4.370331 accuracy 0.0609 lr 2.985e-04 sec/step 0.960 samples/sec 66.7
+step 281    epoch 1/5 batch 281/313 loss 4.346753 accuracy 0.0624 lr 2.974e-04 sec/step 0.960 samples/sec 66.7
+step 301    epoch 1/5 batch 301/313 loss 4.329570 accuracy 0.0650 lr 2.960e-04 sec/step 0.960 samples/sec 66.6
+[validation] epoch=1 loss=3.984495 accuracy=0.0944 seconds=35.178
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/best.npz (132768516 bytes)
+[epoch] 1/5 train_loss=4.318481 train_accuracy=0.0660 seconds=486.744 samples/sec=41.1
+step 314    epoch 2/5 batch 1/313 loss 3.754582 accuracy 0.1094 lr 2.949e-04 sec/step 0.960 samples/sec 66.7
+step 334    epoch 2/5 batch 21/313 loss 3.949369 accuracy 0.1057 lr 2.929e-04 sec/step 0.960 samples/sec 66.7
+step 354    epoch 2/5 batch 41/313 loss 3.914699 accuracy 0.1094 lr 2.907e-04 sec/step 0.960 samples/sec 66.7
+step 374    epoch 2/5 batch 61/313 loss 3.899012 accuracy 0.1091 lr 2.881e-04 sec/step 0.960 samples/sec 66.7
+step 394    epoch 2/5 batch 81/313 loss 3.896203 accuracy 0.1132 lr 2.853e-04 sec/step 0.960 samples/sec 66.7
+step 414    epoch 2/5 batch 101/313 loss 3.898753 accuracy 0.1156 lr 2.822e-04 sec/step 0.960 samples/sec 66.6
+step 434    epoch 2/5 batch 121/313 loss 3.892083 accuracy 0.1152 lr 2.788e-04 sec/step 0.960 samples/sec 66.6
+step 454    epoch 2/5 batch 141/313 loss 3.884936 accuracy 0.1166 lr 2.751e-04 sec/step 0.960 samples/sec 66.7
+step 474    epoch 2/5 batch 161/313 loss 3.873554 accuracy 0.1178 lr 2.711e-04 sec/step 0.960 samples/sec 66.6
+step 494    epoch 2/5 batch 181/313 loss 3.863657 accuracy 0.1196 lr 2.670e-04 sec/step 0.960 samples/sec 66.7
+step 514    epoch 2/5 batch 201/313 loss 3.852870 accuracy 0.1218 lr 2.625e-04 sec/step 0.960 samples/sec 66.7
+step 534    epoch 2/5 batch 221/313 loss 3.842016 accuracy 0.1227 lr 2.578e-04 sec/step 0.960 samples/sec 66.7
+step 554    epoch 2/5 batch 241/313 loss 3.832798 accuracy 0.1230 lr 2.529e-04 sec/step 0.960 samples/sec 66.7
+step 574    epoch 2/5 batch 261/313 loss 3.818437 accuracy 0.1263 lr 2.478e-04 sec/step 0.960 samples/sec 66.7
+step 594    epoch 2/5 batch 281/313 loss 3.807978 accuracy 0.1287 lr 2.424e-04 sec/step 0.960 samples/sec 66.7
+step 614    epoch 2/5 batch 301/313 loss 3.798955 accuracy 0.1304 lr 2.369e-04 sec/step 0.960 samples/sec 66.6
+[validation] epoch=2 loss=3.662919 accuracy=0.1496 seconds=35.574
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/best.npz (132768516 bytes)
+[epoch] 2/5 train_loss=3.791717 train_accuracy=0.1310 seconds=496.587 samples/sec=40.3
+step 627    epoch 3/5 batch 1/313 loss 3.513754 accuracy 0.1719 lr 2.332e-04 sec/step 0.960 samples/sec 66.7
+step 647    epoch 3/5 batch 21/313 loss 3.518958 accuracy 0.1540 lr 2.274e-04 sec/step 0.960 samples/sec 66.7
+step 667    epoch 3/5 batch 41/313 loss 3.548655 accuracy 0.1643 lr 2.214e-04 sec/step 0.960 samples/sec 66.7
+step 687    epoch 3/5 batch 61/313 loss 3.552801 accuracy 0.1611 lr 2.152e-04 sec/step 0.960 samples/sec 66.6
+step 707    epoch 3/5 batch 81/313 loss 3.542911 accuracy 0.1597 lr 2.090e-04 sec/step 0.960 samples/sec 66.6
+step 727    epoch 3/5 batch 101/313 loss 3.526031 accuracy 0.1615 lr 2.025e-04 sec/step 0.960 samples/sec 66.7
+step 747    epoch 3/5 batch 121/313 loss 3.512913 accuracy 0.1661 lr 1.960e-04 sec/step 0.960 samples/sec 66.7
+step 767    epoch 3/5 batch 141/313 loss 3.511209 accuracy 0.1668 lr 1.894e-04 sec/step 0.960 samples/sec 66.7
+step 787    epoch 3/5 batch 161/313 loss 3.501220 accuracy 0.1697 lr 1.827e-04 sec/step 0.960 samples/sec 66.7
+step 807    epoch 3/5 batch 181/313 loss 3.501947 accuracy 0.1711 lr 1.759e-04 sec/step 0.960 samples/sec 66.7
+step 827    epoch 3/5 batch 201/313 loss 3.493393 accuracy 0.1747 lr 1.691e-04 sec/step 0.960 samples/sec 66.7
+step 847    epoch 3/5 batch 221/313 loss 3.483649 accuracy 0.1754 lr 1.622e-04 sec/step 0.960 samples/sec 66.7
+step 867    epoch 3/5 batch 241/313 loss 3.474326 accuracy 0.1771 lr 1.553e-04 sec/step 0.960 samples/sec 66.7
+step 887    epoch 3/5 batch 261/313 loss 3.464861 accuracy 0.1784 lr 1.484e-04 sec/step 0.960 samples/sec 66.7
+step 907    epoch 3/5 batch 281/313 loss 3.462255 accuracy 0.1794 lr 1.415e-04 sec/step 0.960 samples/sec 66.7
+step 927    epoch 3/5 batch 301/313 loss 3.452330 accuracy 0.1812 lr 1.347e-04 sec/step 0.960 samples/sec 66.7
+[validation] epoch=3 loss=3.416572 accuracy=0.2048 seconds=36.420
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/best.npz (132768516 bytes)
+[epoch] 3/5 train_loss=3.451513 train_accuracy=0.1817 seconds=489.474 samples/sec=40.9
+step 940    epoch 4/5 batch 1/313 loss 3.020355 accuracy 0.2344 lr 1.302e-04 sec/step 0.964 samples/sec 66.4
+step 960    epoch 4/5 batch 21/313 loss 3.228501 accuracy 0.2381 lr 1.234e-04 sec/step 0.960 samples/sec 66.7
+step 980    epoch 4/5 batch 41/313 loss 3.211543 accuracy 0.2409 lr 1.166e-04 sec/step 0.964 samples/sec 66.4
+step 1000   epoch 4/5 batch 61/313 loss 3.203318 accuracy 0.2334 lr 1.099e-04 sec/step 0.960 samples/sec 66.7
+step 1020   epoch 4/5 batch 81/313 loss 3.191783 accuracy 0.2359 lr 1.033e-04 sec/step 0.960 samples/sec 66.7
+step 1040   epoch 4/5 batch 101/313 loss 3.193639 accuracy 0.2344 lr 9.681e-05 sec/step 0.960 samples/sec 66.7
+step 1060   epoch 4/5 batch 121/313 loss 3.203479 accuracy 0.2305 lr 9.041e-05 sec/step 0.960 samples/sec 66.6
+step 1080   epoch 4/5 batch 141/313 loss 3.194645 accuracy 0.2312 lr 8.414e-05 sec/step 0.960 samples/sec 66.7
+step 1100   epoch 4/5 batch 161/313 loss 3.200387 accuracy 0.2318 lr 7.801e-05 sec/step 0.960 samples/sec 66.6
+step 1120   epoch 4/5 batch 181/313 loss 3.194068 accuracy 0.2321 lr 7.203e-05 sec/step 0.960 samples/sec 66.7
+step 1140   epoch 4/5 batch 201/313 loss 3.184739 accuracy 0.2335 lr 6.622e-05 sec/step 0.960 samples/sec 66.6
+step 1160   epoch 4/5 batch 221/313 loss 3.182343 accuracy 0.2349 lr 6.058e-05 sec/step 0.960 samples/sec 66.7
+step 1180   epoch 4/5 batch 241/313 loss 3.170132 accuracy 0.2362 lr 5.513e-05 sec/step 0.960 samples/sec 66.7
+step 1200   epoch 4/5 batch 261/313 loss 3.164817 accuracy 0.2364 lr 4.989e-05 sec/step 0.960 samples/sec 66.7
+step 1220   epoch 4/5 batch 281/313 loss 3.158165 accuracy 0.2377 lr 4.485e-05 sec/step 0.960 samples/sec 66.7
+step 1240   epoch 4/5 batch 301/313 loss 3.152690 accuracy 0.2381 lr 4.004e-05 sec/step 0.960 samples/sec 66.7
+[validation] epoch=4 loss=3.215272 accuracy=0.2364 seconds=35.400
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/best.npz (132768516 bytes)
+[epoch] 4/5 train_loss=3.150538 train_accuracy=0.2382 seconds=491.350 samples/sec=40.7
+step 1253   epoch 5/5 batch 1/313 loss 2.832781 accuracy 0.3594 lr 3.704e-05 sec/step 0.965 samples/sec 66.4
+step 1273   epoch 5/5 batch 21/313 loss 2.997894 accuracy 0.2522 lr 3.262e-05 sec/step 0.960 samples/sec 66.7
+step 1293   epoch 5/5 batch 41/313 loss 3.005079 accuracy 0.2569 lr 2.844e-05 sec/step 0.960 samples/sec 66.7
+step 1313   epoch 5/5 batch 61/313 loss 2.970845 accuracy 0.2651 lr 2.453e-05 sec/step 0.960 samples/sec 66.7
+step 1333   epoch 5/5 batch 81/313 loss 2.950631 accuracy 0.2701 lr 2.088e-05 sec/step 0.960 samples/sec 66.7
+step 1353   epoch 5/5 batch 101/313 loss 2.956130 accuracy 0.2709 lr 1.750e-05 sec/step 0.960 samples/sec 66.7
+step 1373   epoch 5/5 batch 121/313 loss 2.948558 accuracy 0.2747 lr 1.441e-05 sec/step 0.960 samples/sec 66.7
+step 1393   epoch 5/5 batch 141/313 loss 2.960161 accuracy 0.2721 lr 1.160e-05 sec/step 0.960 samples/sec 66.7
+step 1413   epoch 5/5 batch 161/313 loss 2.961618 accuracy 0.2726 lr 9.086e-06 sec/step 0.960 samples/sec 66.7
+step 1433   epoch 5/5 batch 181/313 loss 2.954252 accuracy 0.2750 lr 6.869e-06 sec/step 0.960 samples/sec 66.7
+step 1453   epoch 5/5 batch 201/313 loss 2.945165 accuracy 0.2761 lr 4.956e-06 sec/step 0.960 samples/sec 66.7
+step 1473   epoch 5/5 batch 221/313 loss 2.947134 accuracy 0.2757 lr 3.350e-06 sec/step 0.960 samples/sec 66.7
+step 1493   epoch 5/5 batch 241/313 loss 2.939573 accuracy 0.2784 lr 2.055e-06 sec/step 0.960 samples/sec 66.7
+step 1513   epoch 5/5 batch 261/313 loss 2.931588 accuracy 0.2793 lr 1.073e-06 sec/step 0.960 samples/sec 66.7
+step 1533   epoch 5/5 batch 281/313 loss 2.928673 accuracy 0.2805 lr 4.066e-07 sec/step 0.960 samples/sec 66.7
+step 1553   epoch 5/5 batch 301/313 loss 2.926189 accuracy 0.2816 lr 5.720e-08 sec/step 0.960 samples/sec 66.7
+[validation] epoch=5 loss=3.164921 accuracy=0.2468 seconds=35.574
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/best.npz (132768516 bytes)
+[epoch] 5/5 train_loss=2.926558 train_accuracy=0.2803 seconds=484.728 samples/sec=41.3
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/best.npz
+[test] loss=3.124013 accuracy=0.2504 images=2500 seconds=35.348
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-29T22:48:13.237653+00:00
+Total run time:            2697.768 seconds
+Best validation accuracy: 0.2468
+Test accuracy:            0.2504
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L6-D384-H4-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 5/11] L2-D96-H4-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D96-H4-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 96,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D96-H4-R4-seed0
+Started:                  2026-08-29T22:48:13.253858+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=96 layers=2 heads=4 mlp_ratio=4
+[model] trainable_parameters=326,404 parameter_memory=1.245 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        326,404 (326.404K)
+  MACs (total):      4,667,916,288 (4.668G)
+  FLOPs (total):     9,591,825,664 (9.592G)
+  MACs per sample:   72,936,192 (72.936M)
+  FLOPs per sample:  149,872,276 (149.872M)
+  
+  per-module (totals):
+    tokeniser: MACs=924.844M FLOPs=1.852G
+    encoder:   MACs=3.742G FLOPs=7.738G (2 blocks)
+    head:      MACs=614.400K FLOPs=1.235M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 4.988592 accuracy 0.0156 lr 1.500e-06 sec/step 0.051 samples/sec 1264.7
+step 21     epoch 1/5 batch 21/313 loss 5.013221 accuracy 0.0097 lr 3.150e-05 sec/step 0.051 samples/sec 1258.5
+step 41     epoch 1/5 batch 41/313 loss 4.932200 accuracy 0.0095 lr 6.150e-05 sec/step 0.051 samples/sec 1260.6
+step 61     epoch 1/5 batch 61/313 loss 4.859568 accuracy 0.0123 lr 9.150e-05 sec/step 0.051 samples/sec 1261.0
+step 81     epoch 1/5 batch 81/313 loss 4.793645 accuracy 0.0158 lr 1.215e-04 sec/step 0.051 samples/sec 1260.7
+step 101    epoch 1/5 batch 101/313 loss 4.753659 accuracy 0.0190 lr 1.515e-04 sec/step 0.051 samples/sec 1256.9
+step 121    epoch 1/5 batch 121/313 loss 4.706188 accuracy 0.0225 lr 1.815e-04 sec/step 0.051 samples/sec 1263.5
+step 141    epoch 1/5 batch 141/313 loss 4.670057 accuracy 0.0255 lr 2.115e-04 sec/step 0.051 samples/sec 1264.1
+step 161    epoch 1/5 batch 161/313 loss 4.634393 accuracy 0.0281 lr 2.415e-04 sec/step 0.051 samples/sec 1259.2
+step 181    epoch 1/5 batch 181/313 loss 4.611272 accuracy 0.0294 lr 2.715e-04 sec/step 0.051 samples/sec 1259.1
+step 201    epoch 1/5 batch 201/313 loss 4.583459 accuracy 0.0322 lr 3.000e-04 sec/step 0.051 samples/sec 1257.7
+step 221    epoch 1/5 batch 221/313 loss 4.557918 accuracy 0.0343 lr 2.998e-04 sec/step 0.051 samples/sec 1260.7
+step 241    epoch 1/5 batch 241/313 loss 4.537005 accuracy 0.0364 lr 2.993e-04 sec/step 0.051 samples/sec 1256.5
+step 261    epoch 1/5 batch 261/313 loss 4.517490 accuracy 0.0389 lr 2.985e-04 sec/step 0.052 samples/sec 1239.1
+step 281    epoch 1/5 batch 281/313 loss 4.498203 accuracy 0.0402 lr 2.974e-04 sec/step 0.055 samples/sec 1173.7
+step 301    epoch 1/5 batch 301/313 loss 4.482896 accuracy 0.0420 lr 2.960e-04 sec/step 0.051 samples/sec 1256.6
+[validation] epoch=1 loss=4.180343 accuracy=0.0752 seconds=24.761
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/best.npz (3948372 bytes)
+[epoch] 1/5 train_loss=4.472349 train_accuracy=0.0432 seconds=203.566 samples/sec=98.2
+step 314    epoch 2/5 batch 1/313 loss 4.022233 accuracy 0.0469 lr 2.949e-04 sec/step 0.055 samples/sec 1168.3
+step 334    epoch 2/5 batch 21/313 loss 4.158671 accuracy 0.0804 lr 2.929e-04 sec/step 0.051 samples/sec 1250.5
+step 354    epoch 2/5 batch 41/313 loss 4.164623 accuracy 0.0827 lr 2.907e-04 sec/step 0.051 samples/sec 1264.2
+step 374    epoch 2/5 batch 61/313 loss 4.149355 accuracy 0.0825 lr 2.881e-04 sec/step 0.051 samples/sec 1266.1
+step 394    epoch 2/5 batch 81/313 loss 4.139891 accuracy 0.0862 lr 2.853e-04 sec/step 0.051 samples/sec 1264.2
+step 414    epoch 2/5 batch 101/313 loss 4.132739 accuracy 0.0871 lr 2.822e-04 sec/step 0.058 samples/sec 1111.3
+step 434    epoch 2/5 batch 121/313 loss 4.132553 accuracy 0.0852 lr 2.788e-04 sec/step 0.051 samples/sec 1255.8
+step 454    epoch 2/5 batch 141/313 loss 4.124051 accuracy 0.0852 lr 2.751e-04 sec/step 0.051 samples/sec 1255.7
+step 474    epoch 2/5 batch 161/313 loss 4.116561 accuracy 0.0866 lr 2.711e-04 sec/step 0.051 samples/sec 1257.7
+step 494    epoch 2/5 batch 181/313 loss 4.112647 accuracy 0.0862 lr 2.670e-04 sec/step 0.051 samples/sec 1255.8
+step 514    epoch 2/5 batch 201/313 loss 4.110195 accuracy 0.0861 lr 2.625e-04 sec/step 0.051 samples/sec 1258.6
+step 534    epoch 2/5 batch 221/313 loss 4.102264 accuracy 0.0871 lr 2.578e-04 sec/step 0.051 samples/sec 1257.0
+step 554    epoch 2/5 batch 241/313 loss 4.097522 accuracy 0.0881 lr 2.529e-04 sec/step 0.051 samples/sec 1259.6
+step 574    epoch 2/5 batch 261/313 loss 4.088772 accuracy 0.0893 lr 2.478e-04 sec/step 0.052 samples/sec 1230.8
+step 594    epoch 2/5 batch 281/313 loss 4.082477 accuracy 0.0901 lr 2.424e-04 sec/step 0.051 samples/sec 1259.6
+step 614    epoch 2/5 batch 301/313 loss 4.074367 accuracy 0.0911 lr 2.369e-04 sec/step 0.051 samples/sec 1259.2
+[validation] epoch=2 loss=3.940317 accuracy=0.1152 seconds=23.538
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/best.npz (3948372 bytes)
+[epoch] 2/5 train_loss=4.067357 train_accuracy=0.0921 seconds=207.720 samples/sec=96.3
+step 627    epoch 3/5 batch 1/313 loss 3.970798 accuracy 0.0938 lr 2.332e-04 sec/step 0.051 samples/sec 1256.6
+step 647    epoch 3/5 batch 21/313 loss 3.897817 accuracy 0.1161 lr 2.274e-04 sec/step 0.055 samples/sec 1168.8
+step 667    epoch 3/5 batch 41/313 loss 3.918518 accuracy 0.1181 lr 2.214e-04 sec/step 0.055 samples/sec 1173.6
+step 687    epoch 3/5 batch 61/313 loss 3.919518 accuracy 0.1173 lr 2.152e-04 sec/step 0.051 samples/sec 1260.6
+step 707    epoch 3/5 batch 81/313 loss 3.902056 accuracy 0.1196 lr 2.090e-04 sec/step 0.055 samples/sec 1168.0
+step 727    epoch 3/5 batch 101/313 loss 3.887959 accuracy 0.1188 lr 2.025e-04 sec/step 0.051 samples/sec 1259.6
+step 747    epoch 3/5 batch 121/313 loss 3.879932 accuracy 0.1206 lr 1.960e-04 sec/step 0.051 samples/sec 1265.3
+step 767    epoch 3/5 batch 141/313 loss 3.876897 accuracy 0.1211 lr 1.894e-04 sec/step 0.051 samples/sec 1255.2
+step 787    epoch 3/5 batch 161/313 loss 3.874414 accuracy 0.1220 lr 1.827e-04 sec/step 0.051 samples/sec 1258.0
+step 807    epoch 3/5 batch 181/313 loss 3.870880 accuracy 0.1229 lr 1.759e-04 sec/step 0.051 samples/sec 1263.1
+step 827    epoch 3/5 batch 201/313 loss 3.867294 accuracy 0.1237 lr 1.691e-04 sec/step 0.051 samples/sec 1261.6
+step 847    epoch 3/5 batch 221/313 loss 3.860628 accuracy 0.1238 lr 1.622e-04 sec/step 0.051 samples/sec 1258.5
+step 867    epoch 3/5 batch 241/313 loss 3.852240 accuracy 0.1268 lr 1.553e-04 sec/step 0.051 samples/sec 1258.5
+step 887    epoch 3/5 batch 261/313 loss 3.846101 accuracy 0.1278 lr 1.484e-04 sec/step 0.051 samples/sec 1255.1
+step 907    epoch 3/5 batch 281/313 loss 3.843542 accuracy 0.1281 lr 1.415e-04 sec/step 0.051 samples/sec 1262.7
+step 927    epoch 3/5 batch 301/313 loss 3.839574 accuracy 0.1283 lr 1.347e-04 sec/step 0.052 samples/sec 1237.4
+[validation] epoch=3 loss=3.763350 accuracy=0.1428 seconds=24.889
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/best.npz (3948372 bytes)
+[epoch] 3/5 train_loss=3.839317 train_accuracy=0.1283 seconds=209.146 samples/sec=95.6
+step 940    epoch 4/5 batch 1/313 loss 3.665274 accuracy 0.1562 lr 1.302e-04 sec/step 0.053 samples/sec 1211.0
+step 960    epoch 4/5 batch 21/313 loss 3.736984 accuracy 0.1466 lr 1.234e-04 sec/step 0.051 samples/sec 1263.3
+step 980    epoch 4/5 batch 41/313 loss 3.728976 accuracy 0.1467 lr 1.166e-04 sec/step 0.051 samples/sec 1259.1
+step 1000   epoch 4/5 batch 61/313 loss 3.726102 accuracy 0.1470 lr 1.099e-04 sec/step 0.051 samples/sec 1260.7
+step 1020   epoch 4/5 batch 81/313 loss 3.717498 accuracy 0.1483 lr 1.033e-04 sec/step 0.051 samples/sec 1264.1
+step 1040   epoch 4/5 batch 101/313 loss 3.718678 accuracy 0.1473 lr 9.681e-05 sec/step 0.051 samples/sec 1260.8
+step 1060   epoch 4/5 batch 121/313 loss 3.718579 accuracy 0.1481 lr 9.041e-05 sec/step 0.051 samples/sec 1256.6
+step 1080   epoch 4/5 batch 141/313 loss 3.704066 accuracy 0.1503 lr 8.414e-05 sec/step 0.051 samples/sec 1255.3
+step 1100   epoch 4/5 batch 161/313 loss 3.706042 accuracy 0.1517 lr 7.801e-05 sec/step 0.051 samples/sec 1255.3
+step 1120   epoch 4/5 batch 181/313 loss 3.703386 accuracy 0.1510 lr 7.203e-05 sec/step 0.051 samples/sec 1255.9
+step 1140   epoch 4/5 batch 201/313 loss 3.699237 accuracy 0.1514 lr 6.622e-05 sec/step 0.051 samples/sec 1261.0
+step 1160   epoch 4/5 batch 221/313 loss 3.695004 accuracy 0.1531 lr 6.058e-05 sec/step 0.051 samples/sec 1257.2
+step 1180   epoch 4/5 batch 241/313 loss 3.686553 accuracy 0.1557 lr 5.513e-05 sec/step 0.051 samples/sec 1256.1
+step 1200   epoch 4/5 batch 261/313 loss 3.683527 accuracy 0.1566 lr 4.989e-05 sec/step 0.051 samples/sec 1257.7
+step 1220   epoch 4/5 batch 281/313 loss 3.680612 accuracy 0.1557 lr 4.485e-05 sec/step 0.051 samples/sec 1255.9
+step 1240   epoch 4/5 batch 301/313 loss 3.677432 accuracy 0.1568 lr 4.004e-05 sec/step 0.051 samples/sec 1254.6
+[validation] epoch=4 loss=3.671170 accuracy=0.1564 seconds=28.672
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/best.npz (3948372 bytes)
+[epoch] 4/5 train_loss=3.677416 train_accuracy=0.1567 seconds=194.263 samples/sec=103.0
+step 1253   epoch 5/5 batch 1/313 loss 3.435241 accuracy 0.1719 lr 3.704e-05 sec/step 0.051 samples/sec 1254.1
+step 1273   epoch 5/5 batch 21/313 loss 3.641747 accuracy 0.1749 lr 3.262e-05 sec/step 0.051 samples/sec 1264.0
+step 1293   epoch 5/5 batch 41/313 loss 3.632494 accuracy 0.1700 lr 2.844e-05 sec/step 0.051 samples/sec 1258.5
+step 1313   epoch 5/5 batch 61/313 loss 3.622953 accuracy 0.1650 lr 2.453e-05 sec/step 0.051 samples/sec 1265.5
+step 1333   epoch 5/5 batch 81/313 loss 3.605367 accuracy 0.1690 lr 2.088e-05 sec/step 0.051 samples/sec 1260.6
+step 1353   epoch 5/5 batch 101/313 loss 3.606320 accuracy 0.1682 lr 1.750e-05 sec/step 0.051 samples/sec 1255.0
+step 1373   epoch 5/5 batch 121/313 loss 3.604951 accuracy 0.1696 lr 1.441e-05 sec/step 0.051 samples/sec 1253.8
+step 1393   epoch 5/5 batch 141/313 loss 3.611687 accuracy 0.1693 lr 1.160e-05 sec/step 0.051 samples/sec 1258.1
+step 1413   epoch 5/5 batch 161/313 loss 3.610943 accuracy 0.1682 lr 9.086e-06 sec/step 0.051 samples/sec 1254.7
+step 1433   epoch 5/5 batch 181/313 loss 3.603474 accuracy 0.1699 lr 6.869e-06 sec/step 0.051 samples/sec 1257.4
+step 1453   epoch 5/5 batch 201/313 loss 3.595135 accuracy 0.1727 lr 4.956e-06 sec/step 0.051 samples/sec 1257.8
+step 1473   epoch 5/5 batch 221/313 loss 3.595589 accuracy 0.1724 lr 3.350e-06 sec/step 0.051 samples/sec 1259.5
+step 1493   epoch 5/5 batch 241/313 loss 3.594431 accuracy 0.1725 lr 2.055e-06 sec/step 0.051 samples/sec 1265.2
+step 1513   epoch 5/5 batch 261/313 loss 3.588876 accuracy 0.1735 lr 1.073e-06 sec/step 0.051 samples/sec 1255.4
+step 1533   epoch 5/5 batch 281/313 loss 3.586343 accuracy 0.1743 lr 4.066e-07 sec/step 0.055 samples/sec 1171.2
+step 1553   epoch 5/5 batch 301/313 loss 3.584716 accuracy 0.1744 lr 5.720e-08 sec/step 0.051 samples/sec 1260.1
+[validation] epoch=5 loss=3.647809 accuracy=0.1620 seconds=25.066
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/best.npz (3948372 bytes)
+[epoch] 5/5 train_loss=3.585157 train_accuracy=0.1736 seconds=200.901 samples/sec=99.6
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/best.npz
+[test] loss=3.669270 accuracy=0.1512 images=2500 seconds=27.301
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-29T23:08:02.901701+00:00
+Total run time:            1189.648 seconds
+Best validation accuracy: 0.162
+Test accuracy:            0.1512
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D96-H4-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 6/11] L2-D192-H4-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D192-H4-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 192,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D192-H4-R4-seed0
+Started:                  2026-08-29T23:08:02.918966+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=192 layers=2 heads=4 mlp_ratio=4
+[model] trainable_parameters=1,095,076 parameter_memory=4.177 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        1,095,076 (1.095M)
+  MACs (total):      14,913,208,320 (14.913G)
+  FLOPs (total):     30,219,175,168 (30.219G)
+  MACs per sample:   233,018,880 (233.019M)
+  FLOPs per sample:  472,174,612 (472.175M)
+  
+  per-module (totals):
+    tokeniser: MACs=1.850G FLOPs=3.704G
+    encoder:   MACs=13.062G FLOPs=26.513G (2 blocks)
+    head:      MACs=1.229M FLOPs=2.464M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.234500 accuracy 0.0156 lr 1.500e-06 sec/step 0.112 samples/sec 569.3
+step 21     epoch 1/5 batch 21/313 loss 5.166554 accuracy 0.0104 lr 3.150e-05 sec/step 0.113 samples/sec 568.6
+step 41     epoch 1/5 batch 41/313 loss 4.998400 accuracy 0.0122 lr 6.150e-05 sec/step 0.112 samples/sec 569.9
+step 61     epoch 1/5 batch 61/313 loss 4.859851 accuracy 0.0149 lr 9.150e-05 sec/step 0.113 samples/sec 568.3
+step 81     epoch 1/5 batch 81/313 loss 4.770794 accuracy 0.0218 lr 1.215e-04 sec/step 0.112 samples/sec 569.9
+step 101    epoch 1/5 batch 101/313 loss 4.720513 accuracy 0.0260 lr 1.515e-04 sec/step 0.113 samples/sec 568.8
+step 121    epoch 1/5 batch 121/313 loss 4.664874 accuracy 0.0302 lr 1.815e-04 sec/step 0.112 samples/sec 569.2
+step 141    epoch 1/5 batch 141/313 loss 4.619887 accuracy 0.0347 lr 2.115e-04 sec/step 0.116 samples/sec 549.9
+step 161    epoch 1/5 batch 161/313 loss 4.580199 accuracy 0.0392 lr 2.415e-04 sec/step 0.113 samples/sec 568.7
+step 181    epoch 1/5 batch 181/313 loss 4.557436 accuracy 0.0406 lr 2.715e-04 sec/step 0.112 samples/sec 568.9
+step 201    epoch 1/5 batch 201/313 loss 4.524883 accuracy 0.0444 lr 3.000e-04 sec/step 0.113 samples/sec 568.8
+step 221    epoch 1/5 batch 221/313 loss 4.496027 accuracy 0.0482 lr 2.998e-04 sec/step 0.112 samples/sec 570.3
+step 241    epoch 1/5 batch 241/313 loss 4.476345 accuracy 0.0495 lr 2.993e-04 sec/step 0.113 samples/sec 568.5
+step 261    epoch 1/5 batch 261/313 loss 4.453699 accuracy 0.0512 lr 2.985e-04 sec/step 0.113 samples/sec 568.7
+step 281    epoch 1/5 batch 281/313 loss 4.431374 accuracy 0.0526 lr 2.974e-04 sec/step 0.113 samples/sec 568.3
+step 301    epoch 1/5 batch 301/313 loss 4.412708 accuracy 0.0546 lr 2.960e-04 sec/step 0.113 samples/sec 568.0
+[validation] epoch=1 loss=4.046302 accuracy=0.0952 seconds=24.703
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/best.npz (13172436 bytes)
+[epoch] 1/5 train_loss=4.402512 train_accuracy=0.0561 seconds=218.108 samples/sec=91.7
+step 314    epoch 2/5 batch 1/313 loss 3.871018 accuracy 0.0781 lr 2.949e-04 sec/step 0.113 samples/sec 567.2
+step 334    epoch 2/5 batch 21/313 loss 4.044512 accuracy 0.0967 lr 2.929e-04 sec/step 0.116 samples/sec 550.1
+step 354    epoch 2/5 batch 41/313 loss 4.043251 accuracy 0.0945 lr 2.907e-04 sec/step 0.112 samples/sec 570.4
+step 374    epoch 2/5 batch 61/313 loss 4.021001 accuracy 0.0966 lr 2.881e-04 sec/step 0.117 samples/sec 549.2
+step 394    epoch 2/5 batch 81/313 loss 4.000277 accuracy 0.1017 lr 2.853e-04 sec/step 0.113 samples/sec 568.4
+step 414    epoch 2/5 batch 101/313 loss 3.996936 accuracy 0.1046 lr 2.822e-04 sec/step 0.113 samples/sec 568.8
+step 434    epoch 2/5 batch 121/313 loss 3.990637 accuracy 0.1063 lr 2.788e-04 sec/step 0.113 samples/sec 568.4
+step 454    epoch 2/5 batch 141/313 loss 3.985366 accuracy 0.1053 lr 2.751e-04 sec/step 0.112 samples/sec 569.2
+step 474    epoch 2/5 batch 161/313 loss 3.977276 accuracy 0.1063 lr 2.711e-04 sec/step 0.113 samples/sec 567.9
+step 494    epoch 2/5 batch 181/313 loss 3.971121 accuracy 0.1066 lr 2.670e-04 sec/step 0.112 samples/sec 569.0
+step 514    epoch 2/5 batch 201/313 loss 3.971359 accuracy 0.1049 lr 2.625e-04 sec/step 0.112 samples/sec 569.4
+step 534    epoch 2/5 batch 221/313 loss 3.961338 accuracy 0.1049 lr 2.578e-04 sec/step 0.112 samples/sec 570.0
+step 554    epoch 2/5 batch 241/313 loss 3.953728 accuracy 0.1057 lr 2.529e-04 sec/step 0.113 samples/sec 568.9
+step 574    epoch 2/5 batch 261/313 loss 3.941504 accuracy 0.1084 lr 2.478e-04 sec/step 0.113 samples/sec 568.5
+step 594    epoch 2/5 batch 281/313 loss 3.930557 accuracy 0.1097 lr 2.424e-04 sec/step 0.113 samples/sec 568.8
+step 614    epoch 2/5 batch 301/313 loss 3.921861 accuracy 0.1104 lr 2.369e-04 sec/step 0.113 samples/sec 568.4
+[validation] epoch=2 loss=3.782435 accuracy=0.1396 seconds=35.696
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/best.npz (13172436 bytes)
+[epoch] 2/5 train_loss=3.914979 train_accuracy=0.1115 seconds=227.126 samples/sec=88.1
+step 627    epoch 3/5 batch 1/313 loss 3.726676 accuracy 0.1250 lr 2.332e-04 sec/step 0.117 samples/sec 549.1
+step 647    epoch 3/5 batch 21/313 loss 3.677396 accuracy 0.1496 lr 2.274e-04 sec/step 0.113 samples/sec 568.4
+step 667    epoch 3/5 batch 41/313 loss 3.712226 accuracy 0.1460 lr 2.214e-04 sec/step 0.113 samples/sec 566.0
+step 687    epoch 3/5 batch 61/313 loss 3.725932 accuracy 0.1429 lr 2.152e-04 sec/step 0.113 samples/sec 565.8
+step 707    epoch 3/5 batch 81/313 loss 3.710022 accuracy 0.1449 lr 2.090e-04 sec/step 0.113 samples/sec 568.6
+step 727    epoch 3/5 batch 101/313 loss 3.689288 accuracy 0.1463 lr 2.025e-04 sec/step 0.112 samples/sec 570.2
+step 747    epoch 3/5 batch 121/313 loss 3.676541 accuracy 0.1481 lr 1.960e-04 sec/step 0.112 samples/sec 569.1
+step 767    epoch 3/5 batch 141/313 loss 3.664363 accuracy 0.1494 lr 1.894e-04 sec/step 0.112 samples/sec 569.5
+step 787    epoch 3/5 batch 161/313 loss 3.658336 accuracy 0.1507 lr 1.827e-04 sec/step 0.112 samples/sec 569.0
+step 807    epoch 3/5 batch 181/313 loss 3.658092 accuracy 0.1518 lr 1.759e-04 sec/step 0.112 samples/sec 569.4
+step 827    epoch 3/5 batch 201/313 loss 3.654138 accuracy 0.1530 lr 1.691e-04 sec/step 0.112 samples/sec 569.7
+step 847    epoch 3/5 batch 221/313 loss 3.649894 accuracy 0.1531 lr 1.622e-04 sec/step 0.112 samples/sec 569.3
+step 867    epoch 3/5 batch 241/313 loss 3.642276 accuracy 0.1550 lr 1.553e-04 sec/step 0.113 samples/sec 568.3
+step 887    epoch 3/5 batch 261/313 loss 3.637396 accuracy 0.1565 lr 1.484e-04 sec/step 0.113 samples/sec 568.5
+step 907    epoch 3/5 batch 281/313 loss 3.636542 accuracy 0.1566 lr 1.415e-04 sec/step 0.112 samples/sec 570.1
+step 927    epoch 3/5 batch 301/313 loss 3.629586 accuracy 0.1574 lr 1.347e-04 sec/step 0.112 samples/sec 569.4
+[validation] epoch=3 loss=3.582932 accuracy=0.1712 seconds=23.543
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/best.npz (13172436 bytes)
+[epoch] 3/5 train_loss=3.626856 train_accuracy=0.1580 seconds=217.231 samples/sec=92.1
+step 940    epoch 4/5 batch 1/313 loss 3.322097 accuracy 0.1875 lr 1.302e-04 sec/step 0.113 samples/sec 568.7
+step 960    epoch 4/5 batch 21/313 loss 3.483087 accuracy 0.1935 lr 1.234e-04 sec/step 0.113 samples/sec 568.1
+step 980    epoch 4/5 batch 41/313 loss 3.473227 accuracy 0.1978 lr 1.166e-04 sec/step 0.112 samples/sec 569.9
+step 1000   epoch 4/5 batch 61/313 loss 3.455619 accuracy 0.1908 lr 1.099e-04 sec/step 0.112 samples/sec 569.1
+step 1020   epoch 4/5 batch 81/313 loss 3.445947 accuracy 0.1917 lr 1.033e-04 sec/step 0.112 samples/sec 569.0
+step 1040   epoch 4/5 batch 101/313 loss 3.443379 accuracy 0.1890 lr 9.681e-05 sec/step 0.112 samples/sec 569.3
+step 1060   epoch 4/5 batch 121/313 loss 3.454368 accuracy 0.1885 lr 9.041e-05 sec/step 0.113 samples/sec 567.5
+step 1080   epoch 4/5 batch 141/313 loss 3.450445 accuracy 0.1884 lr 8.414e-05 sec/step 0.112 samples/sec 569.0
+step 1100   epoch 4/5 batch 161/313 loss 3.454913 accuracy 0.1887 lr 7.801e-05 sec/step 0.112 samples/sec 569.9
+step 1120   epoch 4/5 batch 181/313 loss 3.449080 accuracy 0.1894 lr 7.203e-05 sec/step 0.112 samples/sec 569.1
+step 1140   epoch 4/5 batch 201/313 loss 3.443694 accuracy 0.1908 lr 6.622e-05 sec/step 0.112 samples/sec 570.1
+step 1160   epoch 4/5 batch 221/313 loss 3.439776 accuracy 0.1920 lr 6.058e-05 sec/step 0.114 samples/sec 559.7
+step 1180   epoch 4/5 batch 241/313 loss 3.430898 accuracy 0.1937 lr 5.513e-05 sec/step 0.113 samples/sec 565.8
+step 1200   epoch 4/5 batch 261/313 loss 3.425355 accuracy 0.1938 lr 4.989e-05 sec/step 0.112 samples/sec 570.5
+step 1220   epoch 4/5 batch 281/313 loss 3.422443 accuracy 0.1934 lr 4.485e-05 sec/step 0.113 samples/sec 567.4
+step 1240   epoch 4/5 batch 301/313 loss 3.416930 accuracy 0.1947 lr 4.004e-05 sec/step 0.113 samples/sec 567.7
+[validation] epoch=4 loss=3.452654 accuracy=0.1888 seconds=25.029
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/best.npz (13172436 bytes)
+[epoch] 4/5 train_loss=3.415637 train_accuracy=0.1950 seconds=231.151 samples/sec=86.5
+step 1253   epoch 5/5 batch 1/313 loss 3.172109 accuracy 0.2656 lr 3.704e-05 sec/step 0.112 samples/sec 569.6
+step 1273   epoch 5/5 batch 21/313 loss 3.322014 accuracy 0.2061 lr 3.262e-05 sec/step 0.113 samples/sec 568.4
+step 1293   epoch 5/5 batch 41/313 loss 3.335908 accuracy 0.2062 lr 2.844e-05 sec/step 0.112 samples/sec 569.8
+step 1313   epoch 5/5 batch 61/313 loss 3.320294 accuracy 0.2106 lr 2.453e-05 sec/step 0.113 samples/sec 568.4
+step 1333   epoch 5/5 batch 81/313 loss 3.302787 accuracy 0.2164 lr 2.088e-05 sec/step 0.113 samples/sec 568.8
+step 1353   epoch 5/5 batch 101/313 loss 3.303556 accuracy 0.2188 lr 1.750e-05 sec/step 0.114 samples/sec 563.4
+step 1373   epoch 5/5 batch 121/313 loss 3.305201 accuracy 0.2182 lr 1.441e-05 sec/step 0.113 samples/sec 568.4
+step 1393   epoch 5/5 batch 141/313 loss 3.315249 accuracy 0.2170 lr 1.160e-05 sec/step 0.112 samples/sec 569.3
+step 1413   epoch 5/5 batch 161/313 loss 3.318679 accuracy 0.2157 lr 9.086e-06 sec/step 0.112 samples/sec 569.1
+step 1433   epoch 5/5 batch 181/313 loss 3.310777 accuracy 0.2177 lr 6.869e-06 sec/step 0.113 samples/sec 568.4
+step 1453   epoch 5/5 batch 201/313 loss 3.301209 accuracy 0.2201 lr 4.956e-06 sec/step 0.112 samples/sec 570.2
+step 1473   epoch 5/5 batch 221/313 loss 3.299227 accuracy 0.2191 lr 3.350e-06 sec/step 0.113 samples/sec 567.4
+step 1493   epoch 5/5 batch 241/313 loss 3.295788 accuracy 0.2200 lr 2.055e-06 sec/step 0.112 samples/sec 569.2
+step 1513   epoch 5/5 batch 261/313 loss 3.290292 accuracy 0.2211 lr 1.073e-06 sec/step 0.112 samples/sec 568.9
+step 1533   epoch 5/5 batch 281/313 loss 3.285500 accuracy 0.2229 lr 4.066e-07 sec/step 0.113 samples/sec 568.0
+step 1553   epoch 5/5 batch 301/313 loss 3.279847 accuracy 0.2236 lr 5.720e-08 sec/step 0.113 samples/sec 568.6
+[validation] epoch=5 loss=3.424904 accuracy=0.2000 seconds=25.039
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/best.npz (13172436 bytes)
+[epoch] 5/5 train_loss=3.279270 train_accuracy=0.2231 seconds=218.197 samples/sec=91.7
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/best.npz
+[test] loss=3.392943 accuracy=0.2024 images=2500 seconds=23.121
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-29T23:29:34.294387+00:00
+Total run time:            1291.375 seconds
+Best validation accuracy: 0.2
+Test accuracy:            0.2024
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D192-H4-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 7/11] L2-D384-H3-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D384-H3-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 2,
+    "num_heads": 3,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D384-H3-R4-seed0
+Started:                  2026-08-29T23:29:34.309287+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=2 heads=3 mlp_ratio=4
+[model] trainable_parameters=3,959,524 parameter_memory=15.104 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        3,959,524 (3.960M)
+  MACs (total):      52,135,919,616 (52.136G)
+  FLOPs (total):     104,908,323,328 (104.908G)
+  MACs per sample:   814,623,744 (814.624M)
+  FLOPs per sample:  1,639,192,552 (1.639G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=48.434G FLOPs=97.495G (2 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.007864 accuracy 0.0312 lr 1.500e-06 sec/step 0.318 samples/sec 201.4
+step 21     epoch 1/5 batch 21/313 loss 5.137110 accuracy 0.0141 lr 3.150e-05 sec/step 0.318 samples/sec 201.4
+step 41     epoch 1/5 batch 41/313 loss 4.932909 accuracy 0.0240 lr 6.150e-05 sec/step 0.318 samples/sec 201.4
+step 61     epoch 1/5 batch 61/313 loss 4.781389 accuracy 0.0312 lr 9.150e-05 sec/step 0.318 samples/sec 201.3
+step 81     epoch 1/5 batch 81/313 loss 4.690765 accuracy 0.0349 lr 1.215e-04 sec/step 0.318 samples/sec 201.4
+step 101    epoch 1/5 batch 101/313 loss 4.642858 accuracy 0.0365 lr 1.515e-04 sec/step 0.317 samples/sec 201.6
+step 121    epoch 1/5 batch 121/313 loss 4.597857 accuracy 0.0395 lr 1.815e-04 sec/step 0.318 samples/sec 201.5
+step 141    epoch 1/5 batch 141/313 loss 4.557959 accuracy 0.0439 lr 2.115e-04 sec/step 0.317 samples/sec 201.6
+step 161    epoch 1/5 batch 161/313 loss 4.521305 accuracy 0.0475 lr 2.415e-04 sec/step 0.318 samples/sec 201.6
+step 181    epoch 1/5 batch 181/313 loss 4.502615 accuracy 0.0482 lr 2.715e-04 sec/step 0.318 samples/sec 201.6
+step 201    epoch 1/5 batch 201/313 loss 4.472668 accuracy 0.0524 lr 3.000e-04 sec/step 0.322 samples/sec 198.9
+step 221    epoch 1/5 batch 221/313 loss 4.450330 accuracy 0.0548 lr 2.998e-04 sec/step 0.318 samples/sec 201.3
+step 241    epoch 1/5 batch 241/313 loss 4.432448 accuracy 0.0559 lr 2.993e-04 sec/step 0.318 samples/sec 201.4
+step 261    epoch 1/5 batch 261/313 loss 4.411575 accuracy 0.0580 lr 2.985e-04 sec/step 0.318 samples/sec 201.4
+step 281    epoch 1/5 batch 281/313 loss 4.391671 accuracy 0.0591 lr 2.974e-04 sec/step 0.318 samples/sec 201.4
+step 301    epoch 1/5 batch 301/313 loss 4.375197 accuracy 0.0611 lr 2.960e-04 sec/step 0.318 samples/sec 201.4
+[validation] epoch=1 loss=4.027162 accuracy=0.0932 seconds=31.289
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/best.npz (47545812 bytes)
+[epoch] 1/5 train_loss=4.364774 train_accuracy=0.0621 seconds=285.087 samples/sec=70.2
+step 314    epoch 2/5 batch 1/313 loss 3.897819 accuracy 0.1406 lr 2.949e-04 sec/step 0.318 samples/sec 201.3
+step 334    epoch 2/5 batch 21/313 loss 4.005132 accuracy 0.1101 lr 2.929e-04 sec/step 0.318 samples/sec 201.4
+step 354    epoch 2/5 batch 41/313 loss 4.015628 accuracy 0.1037 lr 2.907e-04 sec/step 0.318 samples/sec 201.5
+step 374    epoch 2/5 batch 61/313 loss 3.995392 accuracy 0.1048 lr 2.881e-04 sec/step 0.318 samples/sec 201.5
+step 394    epoch 2/5 batch 81/313 loss 3.976528 accuracy 0.1105 lr 2.853e-04 sec/step 0.318 samples/sec 201.5
+step 414    epoch 2/5 batch 101/313 loss 3.976880 accuracy 0.1101 lr 2.822e-04 sec/step 0.317 samples/sec 201.6
+step 434    epoch 2/5 batch 121/313 loss 3.974447 accuracy 0.1087 lr 2.788e-04 sec/step 0.318 samples/sec 201.4
+step 454    epoch 2/5 batch 141/313 loss 3.961245 accuracy 0.1106 lr 2.751e-04 sec/step 0.318 samples/sec 201.3
+step 474    epoch 2/5 batch 161/313 loss 3.951159 accuracy 0.1120 lr 2.711e-04 sec/step 0.317 samples/sec 201.6
+step 494    epoch 2/5 batch 181/313 loss 3.943166 accuracy 0.1141 lr 2.670e-04 sec/step 0.318 samples/sec 201.2
+step 514    epoch 2/5 batch 201/313 loss 3.937798 accuracy 0.1149 lr 2.625e-04 sec/step 0.318 samples/sec 201.5
+step 534    epoch 2/5 batch 221/313 loss 3.930371 accuracy 0.1145 lr 2.578e-04 sec/step 0.318 samples/sec 201.5
+step 554    epoch 2/5 batch 241/313 loss 3.923065 accuracy 0.1150 lr 2.529e-04 sec/step 0.318 samples/sec 201.4
+step 574    epoch 2/5 batch 261/313 loss 3.907847 accuracy 0.1172 lr 2.478e-04 sec/step 0.318 samples/sec 201.5
+step 594    epoch 2/5 batch 281/313 loss 3.897114 accuracy 0.1189 lr 2.424e-04 sec/step 0.318 samples/sec 201.5
+step 614    epoch 2/5 batch 301/313 loss 3.885450 accuracy 0.1210 lr 2.369e-04 sec/step 0.318 samples/sec 201.4
+[validation] epoch=2 loss=3.723419 accuracy=0.1372 seconds=25.553
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/best.npz (47545812 bytes)
+[epoch] 2/5 train_loss=3.877616 train_accuracy=0.1220 seconds=288.684 samples/sec=69.3
+step 627    epoch 3/5 batch 1/313 loss 3.630876 accuracy 0.1406 lr 2.332e-04 sec/step 0.318 samples/sec 201.4
+step 647    epoch 3/5 batch 21/313 loss 3.637076 accuracy 0.1600 lr 2.274e-04 sec/step 0.318 samples/sec 201.0
+step 667    epoch 3/5 batch 41/313 loss 3.651277 accuracy 0.1528 lr 2.214e-04 sec/step 0.318 samples/sec 201.5
+step 687    epoch 3/5 batch 61/313 loss 3.666941 accuracy 0.1463 lr 2.152e-04 sec/step 0.318 samples/sec 201.4
+step 707    epoch 3/5 batch 81/313 loss 3.654450 accuracy 0.1483 lr 2.090e-04 sec/step 0.317 samples/sec 201.6
+step 727    epoch 3/5 batch 101/313 loss 3.637340 accuracy 0.1501 lr 2.025e-04 sec/step 0.318 samples/sec 201.3
+step 747    epoch 3/5 batch 121/313 loss 3.627434 accuracy 0.1517 lr 1.960e-04 sec/step 0.318 samples/sec 201.3
+step 767    epoch 3/5 batch 141/313 loss 3.618857 accuracy 0.1555 lr 1.894e-04 sec/step 0.317 samples/sec 201.6
+step 787    epoch 3/5 batch 161/313 loss 3.610084 accuracy 0.1579 lr 1.827e-04 sec/step 0.318 samples/sec 201.1
+step 807    epoch 3/5 batch 181/313 loss 3.616176 accuracy 0.1578 lr 1.759e-04 sec/step 0.318 samples/sec 201.4
+step 827    epoch 3/5 batch 201/313 loss 3.610793 accuracy 0.1587 lr 1.691e-04 sec/step 0.318 samples/sec 201.2
+step 847    epoch 3/5 batch 221/313 loss 3.602290 accuracy 0.1608 lr 1.622e-04 sec/step 0.318 samples/sec 201.4
+step 867    epoch 3/5 batch 241/313 loss 3.592713 accuracy 0.1633 lr 1.553e-04 sec/step 0.318 samples/sec 201.4
+step 887    epoch 3/5 batch 261/313 loss 3.587973 accuracy 0.1639 lr 1.484e-04 sec/step 0.318 samples/sec 201.4
+step 907    epoch 3/5 batch 281/313 loss 3.585556 accuracy 0.1648 lr 1.415e-04 sec/step 0.318 samples/sec 201.3
+step 927    epoch 3/5 batch 301/313 loss 3.576813 accuracy 0.1667 lr 1.347e-04 sec/step 0.318 samples/sec 201.5
+[validation] epoch=3 loss=3.529130 accuracy=0.1748 seconds=27.245
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/best.npz (47545812 bytes)
+[epoch] 3/5 train_loss=3.574533 train_accuracy=0.1674 seconds=289.955 samples/sec=69.0
+step 940    epoch 4/5 batch 1/313 loss 3.244900 accuracy 0.2188 lr 1.302e-04 sec/step 0.318 samples/sec 201.6
+step 960    epoch 4/5 batch 21/313 loss 3.404228 accuracy 0.1964 lr 1.234e-04 sec/step 0.322 samples/sec 198.9
+step 980    epoch 4/5 batch 41/313 loss 3.390898 accuracy 0.2031 lr 1.166e-04 sec/step 0.318 samples/sec 201.4
+step 1000   epoch 4/5 batch 61/313 loss 3.373606 accuracy 0.2001 lr 1.099e-04 sec/step 0.318 samples/sec 201.3
+step 1020   epoch 4/5 batch 81/313 loss 3.374335 accuracy 0.2010 lr 1.033e-04 sec/step 0.318 samples/sec 201.4
+step 1040   epoch 4/5 batch 101/313 loss 3.373942 accuracy 0.2008 lr 9.681e-05 sec/step 0.320 samples/sec 200.2
+step 1060   epoch 4/5 batch 121/313 loss 3.378966 accuracy 0.1993 lr 9.041e-05 sec/step 0.318 samples/sec 201.3
+step 1080   epoch 4/5 batch 141/313 loss 3.365059 accuracy 0.2015 lr 8.414e-05 sec/step 0.318 samples/sec 201.5
+step 1100   epoch 4/5 batch 161/313 loss 3.367951 accuracy 0.2020 lr 7.801e-05 sec/step 0.319 samples/sec 200.6
+step 1120   epoch 4/5 batch 181/313 loss 3.364758 accuracy 0.2024 lr 7.203e-05 sec/step 0.317 samples/sec 201.6
+step 1140   epoch 4/5 batch 201/313 loss 3.359343 accuracy 0.2035 lr 6.622e-05 sec/step 0.318 samples/sec 201.4
+step 1160   epoch 4/5 batch 221/313 loss 3.355526 accuracy 0.2051 lr 6.058e-05 sec/step 0.318 samples/sec 201.3
+step 1180   epoch 4/5 batch 241/313 loss 3.344486 accuracy 0.2070 lr 5.513e-05 sec/step 0.318 samples/sec 201.4
+step 1200   epoch 4/5 batch 261/313 loss 3.338448 accuracy 0.2086 lr 4.989e-05 sec/step 0.318 samples/sec 201.5
+step 1220   epoch 4/5 batch 281/313 loss 3.335379 accuracy 0.2091 lr 4.485e-05 sec/step 0.318 samples/sec 201.3
+step 1240   epoch 4/5 batch 301/313 loss 3.329953 accuracy 0.2098 lr 4.004e-05 sec/step 0.318 samples/sec 201.4
+[validation] epoch=4 loss=3.356425 accuracy=0.2100 seconds=28.249
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/best.npz (47545812 bytes)
+[epoch] 4/5 train_loss=3.328012 train_accuracy=0.2098 seconds=286.785 samples/sec=69.7
+step 1253   epoch 5/5 batch 1/313 loss 3.021787 accuracy 0.2656 lr 3.704e-05 sec/step 0.318 samples/sec 201.4
+step 1273   epoch 5/5 batch 21/313 loss 3.195007 accuracy 0.2336 lr 3.262e-05 sec/step 0.318 samples/sec 201.3
+step 1293   epoch 5/5 batch 41/313 loss 3.196465 accuracy 0.2363 lr 2.844e-05 sec/step 0.318 samples/sec 201.5
+step 1313   epoch 5/5 batch 61/313 loss 3.176299 accuracy 0.2392 lr 2.453e-05 sec/step 0.317 samples/sec 201.6
+step 1333   epoch 5/5 batch 81/313 loss 3.160535 accuracy 0.2413 lr 2.088e-05 sec/step 0.318 samples/sec 201.6
+step 1353   epoch 5/5 batch 101/313 loss 3.167702 accuracy 0.2387 lr 1.750e-05 sec/step 0.322 samples/sec 198.9
+step 1373   epoch 5/5 batch 121/313 loss 3.167195 accuracy 0.2371 lr 1.441e-05 sec/step 0.318 samples/sec 201.4
+step 1393   epoch 5/5 batch 141/313 loss 3.180052 accuracy 0.2348 lr 1.160e-05 sec/step 0.318 samples/sec 201.3
+step 1413   epoch 5/5 batch 161/313 loss 3.181699 accuracy 0.2350 lr 9.086e-06 sec/step 0.318 samples/sec 201.3
+step 1433   epoch 5/5 batch 181/313 loss 3.173237 accuracy 0.2365 lr 6.869e-06 sec/step 0.318 samples/sec 201.3
+step 1453   epoch 5/5 batch 201/313 loss 3.164905 accuracy 0.2374 lr 4.956e-06 sec/step 0.318 samples/sec 201.4
+step 1473   epoch 5/5 batch 221/313 loss 3.161654 accuracy 0.2387 lr 3.350e-06 sec/step 0.318 samples/sec 201.3
+step 1493   epoch 5/5 batch 241/313 loss 3.157327 accuracy 0.2403 lr 2.055e-06 sec/step 0.318 samples/sec 201.5
+step 1513   epoch 5/5 batch 261/313 loss 3.150228 accuracy 0.2413 lr 1.073e-06 sec/step 0.318 samples/sec 201.3
+step 1533   epoch 5/5 batch 281/313 loss 3.147272 accuracy 0.2420 lr 4.066e-07 sec/step 0.318 samples/sec 201.5
+step 1553   epoch 5/5 batch 301/313 loss 3.144565 accuracy 0.2426 lr 5.720e-08 sec/step 0.318 samples/sec 201.4
+[validation] epoch=5 loss=3.315978 accuracy=0.2200 seconds=28.009
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/best.npz (47545812 bytes)
+[epoch] 5/5 train_loss=3.144851 train_accuracy=0.2420 seconds=291.851 samples/sec=68.5
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/best.npz
+[test] loss=3.292137 accuracy=0.2156 images=2500 seconds=26.638
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-29T23:56:49.939566+00:00
+Total run time:            1635.630 seconds
+Best validation accuracy: 0.22
+Test accuracy:            0.2156
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H3-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 8/11] L2-D384-H6-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D384-H6-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 2,
+    "num_heads": 6,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D384-H6-R4-seed0
+Started:                  2026-08-29T23:56:49.955673+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=2 heads=6 mlp_ratio=4
+[model] trainable_parameters=3,959,524 parameter_memory=15.104 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        3,959,524 (3.960M)
+  MACs (total):      52,135,919,616 (52.136G)
+  FLOPs (total):     104,997,739,264 (104.998G)
+  MACs per sample:   814,623,744 (814.624M)
+  FLOPs per sample:  1,640,589,676 (1.641G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=48.434G FLOPs=97.584G (2 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.092766 accuracy 0.0000 lr 1.500e-06 sec/step 0.323 samples/sec 198.4
+step 21     epoch 1/5 batch 21/313 loss 5.114522 accuracy 0.0089 lr 3.150e-05 sec/step 0.323 samples/sec 198.3
+step 41     epoch 1/5 batch 41/313 loss 4.893673 accuracy 0.0194 lr 6.150e-05 sec/step 0.323 samples/sec 198.3
+step 61     epoch 1/5 batch 61/313 loss 4.742343 accuracy 0.0259 lr 9.150e-05 sec/step 0.323 samples/sec 198.4
+step 81     epoch 1/5 batch 81/313 loss 4.661497 accuracy 0.0311 lr 1.215e-04 sec/step 0.327 samples/sec 195.8
+step 101    epoch 1/5 batch 101/313 loss 4.620117 accuracy 0.0334 lr 1.515e-04 sec/step 0.323 samples/sec 198.4
+step 121    epoch 1/5 batch 121/313 loss 4.578227 accuracy 0.0360 lr 1.815e-04 sec/step 0.323 samples/sec 198.3
+step 141    epoch 1/5 batch 141/313 loss 4.540729 accuracy 0.0407 lr 2.115e-04 sec/step 0.323 samples/sec 198.1
+step 161    epoch 1/5 batch 161/313 loss 4.505102 accuracy 0.0450 lr 2.415e-04 sec/step 0.323 samples/sec 198.3
+step 181    epoch 1/5 batch 181/313 loss 4.487115 accuracy 0.0464 lr 2.715e-04 sec/step 0.322 samples/sec 198.5
+step 201    epoch 1/5 batch 201/313 loss 4.460694 accuracy 0.0504 lr 3.000e-04 sec/step 0.323 samples/sec 198.3
+step 221    epoch 1/5 batch 221/313 loss 4.437957 accuracy 0.0532 lr 2.998e-04 sec/step 0.323 samples/sec 198.4
+step 241    epoch 1/5 batch 241/313 loss 4.419704 accuracy 0.0545 lr 2.993e-04 sec/step 0.323 samples/sec 198.3
+step 261    epoch 1/5 batch 261/313 loss 4.402410 accuracy 0.0565 lr 2.985e-04 sec/step 0.323 samples/sec 198.4
+step 281    epoch 1/5 batch 281/313 loss 4.384082 accuracy 0.0582 lr 2.974e-04 sec/step 0.323 samples/sec 198.2
+step 301    epoch 1/5 batch 301/313 loss 4.365348 accuracy 0.0604 lr 2.960e-04 sec/step 0.323 samples/sec 198.3
+[validation] epoch=1 loss=3.985479 accuracy=0.1048 seconds=29.262
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/best.npz (47545812 bytes)
+[epoch] 1/5 train_loss=4.353354 train_accuracy=0.0616 seconds=285.085 samples/sec=70.2
+step 314    epoch 2/5 batch 1/313 loss 3.783394 accuracy 0.1406 lr 2.949e-04 sec/step 0.323 samples/sec 198.0
+step 334    epoch 2/5 batch 21/313 loss 3.950694 accuracy 0.1019 lr 2.929e-04 sec/step 0.323 samples/sec 198.4
+step 354    epoch 2/5 batch 41/313 loss 3.944717 accuracy 0.1044 lr 2.907e-04 sec/step 0.323 samples/sec 197.9
+step 374    epoch 2/5 batch 61/313 loss 3.931559 accuracy 0.1063 lr 2.881e-04 sec/step 0.323 samples/sec 198.4
+step 394    epoch 2/5 batch 81/313 loss 3.925528 accuracy 0.1128 lr 2.853e-04 sec/step 0.323 samples/sec 198.1
+step 414    epoch 2/5 batch 101/313 loss 3.918851 accuracy 0.1137 lr 2.822e-04 sec/step 0.326 samples/sec 196.2
+step 434    epoch 2/5 batch 121/313 loss 3.911139 accuracy 0.1145 lr 2.788e-04 sec/step 0.323 samples/sec 198.4
+step 454    epoch 2/5 batch 141/313 loss 3.899485 accuracy 0.1155 lr 2.751e-04 sec/step 0.323 samples/sec 198.3
+step 474    epoch 2/5 batch 161/313 loss 3.889878 accuracy 0.1176 lr 2.711e-04 sec/step 0.323 samples/sec 198.4
+step 494    epoch 2/5 batch 181/313 loss 3.882686 accuracy 0.1188 lr 2.670e-04 sec/step 0.323 samples/sec 198.4
+step 514    epoch 2/5 batch 201/313 loss 3.875985 accuracy 0.1192 lr 2.625e-04 sec/step 0.322 samples/sec 198.5
+step 534    epoch 2/5 batch 221/313 loss 3.862775 accuracy 0.1205 lr 2.578e-04 sec/step 0.323 samples/sec 198.4
+step 554    epoch 2/5 batch 241/313 loss 3.854371 accuracy 0.1219 lr 2.529e-04 sec/step 0.323 samples/sec 198.4
+step 574    epoch 2/5 batch 261/313 loss 3.837760 accuracy 0.1257 lr 2.478e-04 sec/step 0.323 samples/sec 198.4
+step 594    epoch 2/5 batch 281/313 loss 3.825769 accuracy 0.1284 lr 2.424e-04 sec/step 0.323 samples/sec 198.4
+step 614    epoch 2/5 batch 301/313 loss 3.816769 accuracy 0.1299 lr 2.369e-04 sec/step 0.323 samples/sec 198.2
+[validation] epoch=2 loss=3.665290 accuracy=0.1500 seconds=26.942
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/best.npz (47545812 bytes)
+[epoch] 2/5 train_loss=3.807655 train_accuracy=0.1313 seconds=287.939 samples/sec=69.5
+step 627    epoch 3/5 batch 1/313 loss 3.646734 accuracy 0.1719 lr 2.332e-04 sec/step 0.323 samples/sec 198.4
+step 647    epoch 3/5 batch 21/313 loss 3.547055 accuracy 0.1696 lr 2.274e-04 sec/step 0.323 samples/sec 198.2
+step 667    epoch 3/5 batch 41/313 loss 3.567216 accuracy 0.1646 lr 2.214e-04 sec/step 0.323 samples/sec 198.3
+step 687    epoch 3/5 batch 61/313 loss 3.584230 accuracy 0.1601 lr 2.152e-04 sec/step 0.323 samples/sec 198.3
+step 707    epoch 3/5 batch 81/313 loss 3.567339 accuracy 0.1582 lr 2.090e-04 sec/step 0.323 samples/sec 198.4
+step 727    epoch 3/5 batch 101/313 loss 3.547957 accuracy 0.1620 lr 2.025e-04 sec/step 0.323 samples/sec 198.4
+step 747    epoch 3/5 batch 121/313 loss 3.533845 accuracy 0.1657 lr 1.960e-04 sec/step 0.323 samples/sec 198.1
+step 767    epoch 3/5 batch 141/313 loss 3.534135 accuracy 0.1669 lr 1.894e-04 sec/step 0.323 samples/sec 198.2
+step 787    epoch 3/5 batch 161/313 loss 3.530256 accuracy 0.1689 lr 1.827e-04 sec/step 0.323 samples/sec 198.3
+step 807    epoch 3/5 batch 181/313 loss 3.530622 accuracy 0.1700 lr 1.759e-04 sec/step 0.323 samples/sec 198.4
+step 827    epoch 3/5 batch 201/313 loss 3.525390 accuracy 0.1706 lr 1.691e-04 sec/step 0.323 samples/sec 198.4
+step 847    epoch 3/5 batch 221/313 loss 3.517032 accuracy 0.1724 lr 1.622e-04 sec/step 0.323 samples/sec 198.3
+step 867    epoch 3/5 batch 241/313 loss 3.507555 accuracy 0.1738 lr 1.553e-04 sec/step 0.323 samples/sec 198.3
+step 887    epoch 3/5 batch 261/313 loss 3.499242 accuracy 0.1747 lr 1.484e-04 sec/step 0.322 samples/sec 198.5
+step 907    epoch 3/5 batch 281/313 loss 3.497117 accuracy 0.1749 lr 1.415e-04 sec/step 0.323 samples/sec 198.3
+step 927    epoch 3/5 batch 301/313 loss 3.488348 accuracy 0.1768 lr 1.347e-04 sec/step 0.323 samples/sec 198.2
+[validation] epoch=3 loss=3.457775 accuracy=0.1948 seconds=28.677
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/best.npz (47545812 bytes)
+[epoch] 3/5 train_loss=3.487210 train_accuracy=0.1778 seconds=294.037 samples/sec=68.0
+step 940    epoch 4/5 batch 1/313 loss 3.173979 accuracy 0.1875 lr 1.302e-04 sec/step 0.323 samples/sec 198.3
+step 960    epoch 4/5 batch 21/313 loss 3.309025 accuracy 0.2173 lr 1.234e-04 sec/step 0.323 samples/sec 198.2
+step 980    epoch 4/5 batch 41/313 loss 3.310638 accuracy 0.2188 lr 1.166e-04 sec/step 0.323 samples/sec 198.2
+step 1000   epoch 4/5 batch 61/313 loss 3.282738 accuracy 0.2172 lr 1.099e-04 sec/step 0.327 samples/sec 196.0
+step 1020   epoch 4/5 batch 81/313 loss 3.280103 accuracy 0.2205 lr 1.033e-04 sec/step 0.323 samples/sec 198.3
+step 1040   epoch 4/5 batch 101/313 loss 3.278186 accuracy 0.2217 lr 9.681e-05 sec/step 0.323 samples/sec 198.2
+step 1060   epoch 4/5 batch 121/313 loss 3.285498 accuracy 0.2209 lr 9.041e-05 sec/step 0.323 samples/sec 198.1
+step 1080   epoch 4/5 batch 141/313 loss 3.271732 accuracy 0.2232 lr 8.414e-05 sec/step 0.323 samples/sec 198.2
+step 1100   epoch 4/5 batch 161/313 loss 3.276524 accuracy 0.2213 lr 7.801e-05 sec/step 0.323 samples/sec 198.4
+step 1120   epoch 4/5 batch 181/313 loss 3.274558 accuracy 0.2215 lr 7.203e-05 sec/step 0.322 samples/sec 198.5
+step 1140   epoch 4/5 batch 201/313 loss 3.266565 accuracy 0.2224 lr 6.622e-05 sec/step 0.323 samples/sec 198.4
+step 1160   epoch 4/5 batch 221/313 loss 3.260503 accuracy 0.2246 lr 6.058e-05 sec/step 0.323 samples/sec 198.2
+step 1180   epoch 4/5 batch 241/313 loss 3.248672 accuracy 0.2256 lr 5.513e-05 sec/step 0.323 samples/sec 198.1
+step 1200   epoch 4/5 batch 261/313 loss 3.242808 accuracy 0.2271 lr 4.989e-05 sec/step 0.323 samples/sec 198.0
+step 1220   epoch 4/5 batch 281/313 loss 3.238068 accuracy 0.2275 lr 4.485e-05 sec/step 0.323 samples/sec 198.1
+step 1240   epoch 4/5 batch 301/313 loss 3.232243 accuracy 0.2279 lr 4.004e-05 sec/step 0.323 samples/sec 198.2
+[validation] epoch=4 loss=3.281548 accuracy=0.2216 seconds=25.680
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/best.npz (47545812 bytes)
+[epoch] 4/5 train_loss=3.231707 train_accuracy=0.2275 seconds=287.041 samples/sec=69.7
+step 1253   epoch 5/5 batch 1/313 loss 3.033092 accuracy 0.2656 lr 3.704e-05 sec/step 0.323 samples/sec 198.3
+step 1273   epoch 5/5 batch 21/313 loss 3.108535 accuracy 0.2440 lr 3.262e-05 sec/step 0.323 samples/sec 198.2
+step 1293   epoch 5/5 batch 41/313 loss 3.094834 accuracy 0.2481 lr 2.844e-05 sec/step 0.323 samples/sec 198.3
+step 1313   epoch 5/5 batch 61/313 loss 3.071351 accuracy 0.2531 lr 2.453e-05 sec/step 0.323 samples/sec 198.3
+step 1333   epoch 5/5 batch 81/313 loss 3.057862 accuracy 0.2554 lr 2.088e-05 sec/step 0.323 samples/sec 198.1
+step 1353   epoch 5/5 batch 101/313 loss 3.055324 accuracy 0.2548 lr 1.750e-05 sec/step 0.323 samples/sec 198.3
+step 1373   epoch 5/5 batch 121/313 loss 3.056588 accuracy 0.2548 lr 1.441e-05 sec/step 0.322 samples/sec 198.5
+step 1393   epoch 5/5 batch 141/313 loss 3.072551 accuracy 0.2528 lr 1.160e-05 sec/step 0.322 samples/sec 198.5
+step 1413   epoch 5/5 batch 161/313 loss 3.077673 accuracy 0.2525 lr 9.086e-06 sec/step 0.323 samples/sec 198.1
+step 1433   epoch 5/5 batch 181/313 loss 3.069685 accuracy 0.2552 lr 6.869e-06 sec/step 0.323 samples/sec 198.2
+step 1453   epoch 5/5 batch 201/313 loss 3.059753 accuracy 0.2582 lr 4.956e-06 sec/step 0.323 samples/sec 198.4
+step 1473   epoch 5/5 batch 221/313 loss 3.059112 accuracy 0.2574 lr 3.350e-06 sec/step 0.323 samples/sec 198.3
+step 1493   epoch 5/5 batch 241/313 loss 3.054562 accuracy 0.2595 lr 2.055e-06 sec/step 0.322 samples/sec 198.5
+step 1513   epoch 5/5 batch 261/313 loss 3.047551 accuracy 0.2610 lr 1.073e-06 sec/step 0.323 samples/sec 198.2
+step 1533   epoch 5/5 batch 281/313 loss 3.043183 accuracy 0.2616 lr 4.066e-07 sec/step 0.323 samples/sec 198.3
+step 1553   epoch 5/5 batch 301/313 loss 3.040521 accuracy 0.2625 lr 5.720e-08 sec/step 0.323 samples/sec 198.3
+[validation] epoch=5 loss=3.220431 accuracy=0.2372 seconds=27.200
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/best.npz (47545812 bytes)
+[epoch] 5/5 train_loss=3.040261 train_accuracy=0.2616 seconds=288.120 samples/sec=69.4
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/best.npz
+[test] loss=3.206405 accuracy=0.2288 images=2500 seconds=28.796
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-30T00:24:03.572375+00:00
+Total run time:            1633.617 seconds
+Best validation accuracy: 0.2372
+Test accuracy:            0.2288
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H6-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 9/11] L2-D384-H12-R4-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D384-H12-R4-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 2,
+    "num_heads": 12,
+    "mlp_ratio": 4
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D384-H12-R4-seed0
+Started:                  2026-08-30T00:24:03.594452+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=2 heads=12 mlp_ratio=4
+[model] trainable_parameters=3,959,524 parameter_memory=15.104 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        3,959,524 (3.960M)
+  MACs (total):      52,135,919,616 (52.136G)
+  FLOPs (total):     105,176,571,136 (105.177G)
+  MACs per sample:   814,623,744 (814.624M)
+  FLOPs per sample:  1,643,383,924 (1.643G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=48.434G FLOPs=97.763G (2 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.250990 accuracy 0.0000 lr 1.500e-06 sec/step 0.332 samples/sec 192.6
+step 21     epoch 1/5 batch 21/313 loss 5.090874 accuracy 0.0089 lr 3.150e-05 sec/step 0.333 samples/sec 192.4
+step 41     epoch 1/5 batch 41/313 loss 4.887035 accuracy 0.0252 lr 6.150e-05 sec/step 0.332 samples/sec 192.6
+step 61     epoch 1/5 batch 61/313 loss 4.732415 accuracy 0.0341 lr 9.150e-05 sec/step 0.333 samples/sec 192.0
+step 81     epoch 1/5 batch 81/313 loss 4.649792 accuracy 0.0378 lr 1.215e-04 sec/step 0.333 samples/sec 192.1
+step 101    epoch 1/5 batch 101/313 loss 4.605208 accuracy 0.0390 lr 1.515e-04 sec/step 0.332 samples/sec 192.5
+step 121    epoch 1/5 batch 121/313 loss 4.564392 accuracy 0.0424 lr 1.815e-04 sec/step 0.332 samples/sec 192.5
+step 141    epoch 1/5 batch 141/313 loss 4.526488 accuracy 0.0457 lr 2.115e-04 sec/step 0.333 samples/sec 192.3
+step 161    epoch 1/5 batch 161/313 loss 4.492424 accuracy 0.0498 lr 2.415e-04 sec/step 0.332 samples/sec 192.5
+step 181    epoch 1/5 batch 181/313 loss 4.472795 accuracy 0.0511 lr 2.715e-04 sec/step 0.332 samples/sec 192.5
+step 201    epoch 1/5 batch 201/313 loss 4.445910 accuracy 0.0547 lr 3.000e-04 sec/step 0.332 samples/sec 192.6
+step 221    epoch 1/5 batch 221/313 loss 4.422353 accuracy 0.0572 lr 2.998e-04 sec/step 0.333 samples/sec 192.4
+step 241    epoch 1/5 batch 241/313 loss 4.403902 accuracy 0.0593 lr 2.993e-04 sec/step 0.333 samples/sec 192.5
+step 261    epoch 1/5 batch 261/313 loss 4.384698 accuracy 0.0611 lr 2.985e-04 sec/step 0.332 samples/sec 192.7
+step 281    epoch 1/5 batch 281/313 loss 4.366048 accuracy 0.0624 lr 2.974e-04 sec/step 0.333 samples/sec 192.3
+step 301    epoch 1/5 batch 301/313 loss 4.347730 accuracy 0.0644 lr 2.960e-04 sec/step 0.332 samples/sec 192.7
+[validation] epoch=1 loss=3.975635 accuracy=0.1056 seconds=28.468
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/best.npz (47545812 bytes)
+[epoch] 1/5 train_loss=4.335702 train_accuracy=0.0659 seconds=288.002 samples/sec=69.4
+step 314    epoch 2/5 batch 1/313 loss 3.917421 accuracy 0.0625 lr 2.949e-04 sec/step 0.332 samples/sec 192.6
+step 334    epoch 2/5 batch 21/313 loss 3.948859 accuracy 0.1094 lr 2.929e-04 sec/step 0.333 samples/sec 192.4
+step 354    epoch 2/5 batch 41/313 loss 3.931499 accuracy 0.1166 lr 2.907e-04 sec/step 0.332 samples/sec 192.5
+step 374    epoch 2/5 batch 61/313 loss 3.907473 accuracy 0.1160 lr 2.881e-04 sec/step 0.333 samples/sec 192.1
+step 394    epoch 2/5 batch 81/313 loss 3.891077 accuracy 0.1202 lr 2.853e-04 sec/step 0.332 samples/sec 192.6
+step 414    epoch 2/5 batch 101/313 loss 3.889996 accuracy 0.1202 lr 2.822e-04 sec/step 0.332 samples/sec 192.6
+step 434    epoch 2/5 batch 121/313 loss 3.884981 accuracy 0.1189 lr 2.788e-04 sec/step 0.332 samples/sec 192.7
+step 454    epoch 2/5 batch 141/313 loss 3.873057 accuracy 0.1208 lr 2.751e-04 sec/step 0.333 samples/sec 192.2
+step 474    epoch 2/5 batch 161/313 loss 3.861939 accuracy 0.1208 lr 2.711e-04 sec/step 0.333 samples/sec 192.4
+step 494    epoch 2/5 batch 181/313 loss 3.851163 accuracy 0.1226 lr 2.670e-04 sec/step 0.333 samples/sec 192.3
+step 514    epoch 2/5 batch 201/313 loss 3.842836 accuracy 0.1234 lr 2.625e-04 sec/step 0.332 samples/sec 192.5
+step 534    epoch 2/5 batch 221/313 loss 3.832779 accuracy 0.1250 lr 2.578e-04 sec/step 0.333 samples/sec 192.4
+step 554    epoch 2/5 batch 241/313 loss 3.823304 accuracy 0.1266 lr 2.529e-04 sec/step 0.333 samples/sec 192.4
+step 574    epoch 2/5 batch 261/313 loss 3.806691 accuracy 0.1296 lr 2.478e-04 sec/step 0.332 samples/sec 192.6
+step 594    epoch 2/5 batch 281/313 loss 3.794618 accuracy 0.1318 lr 2.424e-04 sec/step 0.332 samples/sec 192.5
+step 614    epoch 2/5 batch 301/313 loss 3.782915 accuracy 0.1331 lr 2.369e-04 sec/step 0.335 samples/sec 191.1
+[validation] epoch=2 loss=3.603178 accuracy=0.1680 seconds=28.258
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/best.npz (47545812 bytes)
+[epoch] 2/5 train_loss=3.775428 train_accuracy=0.1346 seconds=301.412 samples/sec=66.4
+step 627    epoch 3/5 batch 1/313 loss 3.467173 accuracy 0.1562 lr 2.332e-04 sec/step 0.336 samples/sec 190.4
+step 647    epoch 3/5 batch 21/313 loss 3.492876 accuracy 0.1704 lr 2.274e-04 sec/step 0.332 samples/sec 192.5
+step 667    epoch 3/5 batch 41/313 loss 3.512719 accuracy 0.1726 lr 2.214e-04 sec/step 0.332 samples/sec 192.5
+step 687    epoch 3/5 batch 61/313 loss 3.516532 accuracy 0.1729 lr 2.152e-04 sec/step 0.332 samples/sec 192.5
+step 707    epoch 3/5 batch 81/313 loss 3.504507 accuracy 0.1746 lr 2.090e-04 sec/step 0.332 samples/sec 192.6
+step 727    epoch 3/5 batch 101/313 loss 3.490602 accuracy 0.1753 lr 2.025e-04 sec/step 0.332 samples/sec 192.5
+step 747    epoch 3/5 batch 121/313 loss 3.477706 accuracy 0.1795 lr 1.960e-04 sec/step 0.332 samples/sec 192.6
+step 767    epoch 3/5 batch 141/313 loss 3.473437 accuracy 0.1814 lr 1.894e-04 sec/step 0.333 samples/sec 192.5
+step 787    epoch 3/5 batch 161/313 loss 3.463604 accuracy 0.1834 lr 1.827e-04 sec/step 0.333 samples/sec 192.4
+step 807    epoch 3/5 batch 181/313 loss 3.462809 accuracy 0.1844 lr 1.759e-04 sec/step 0.332 samples/sec 192.5
+step 827    epoch 3/5 batch 201/313 loss 3.459121 accuracy 0.1847 lr 1.691e-04 sec/step 0.336 samples/sec 190.3
+step 847    epoch 3/5 batch 221/313 loss 3.451093 accuracy 0.1868 lr 1.622e-04 sec/step 0.333 samples/sec 192.4
+step 867    epoch 3/5 batch 241/313 loss 3.442043 accuracy 0.1890 lr 1.553e-04 sec/step 0.332 samples/sec 192.5
+step 887    epoch 3/5 batch 261/313 loss 3.433632 accuracy 0.1904 lr 1.484e-04 sec/step 0.333 samples/sec 192.5
+step 907    epoch 3/5 batch 281/313 loss 3.431169 accuracy 0.1902 lr 1.415e-04 sec/step 0.332 samples/sec 192.7
+step 927    epoch 3/5 batch 301/313 loss 3.423141 accuracy 0.1923 lr 1.347e-04 sec/step 0.333 samples/sec 192.4
+[validation] epoch=3 loss=3.388124 accuracy=0.2036 seconds=30.043
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/best.npz (47545812 bytes)
+[epoch] 3/5 train_loss=3.422078 train_accuracy=0.1923 seconds=291.911 samples/sec=68.5
+step 940    epoch 4/5 batch 1/313 loss 3.115848 accuracy 0.2656 lr 1.302e-04 sec/step 0.332 samples/sec 192.6
+step 960    epoch 4/5 batch 21/313 loss 3.212735 accuracy 0.2351 lr 1.234e-04 sec/step 0.332 samples/sec 192.6
+step 980    epoch 4/5 batch 41/313 loss 3.199070 accuracy 0.2420 lr 1.166e-04 sec/step 0.332 samples/sec 192.5
+step 1000   epoch 4/5 batch 61/313 loss 3.186886 accuracy 0.2346 lr 1.099e-04 sec/step 0.332 samples/sec 192.6
+step 1020   epoch 4/5 batch 81/313 loss 3.184002 accuracy 0.2375 lr 1.033e-04 sec/step 0.332 samples/sec 192.6
+step 1040   epoch 4/5 batch 101/313 loss 3.185846 accuracy 0.2359 lr 9.681e-05 sec/step 0.333 samples/sec 192.4
+step 1060   epoch 4/5 batch 121/313 loss 3.194708 accuracy 0.2340 lr 9.041e-05 sec/step 0.332 samples/sec 192.5
+step 1080   epoch 4/5 batch 141/313 loss 3.185782 accuracy 0.2358 lr 8.414e-05 sec/step 0.332 samples/sec 192.6
+step 1100   epoch 4/5 batch 161/313 loss 3.194300 accuracy 0.2350 lr 7.801e-05 sec/step 0.336 samples/sec 190.2
+step 1120   epoch 4/5 batch 181/313 loss 3.191244 accuracy 0.2360 lr 7.203e-05 sec/step 0.333 samples/sec 192.3
+step 1140   epoch 4/5 batch 201/313 loss 3.184732 accuracy 0.2369 lr 6.622e-05 sec/step 0.333 samples/sec 192.5
+step 1160   epoch 4/5 batch 221/313 loss 3.181538 accuracy 0.2366 lr 6.058e-05 sec/step 0.332 samples/sec 192.6
+step 1180   epoch 4/5 batch 241/313 loss 3.171889 accuracy 0.2381 lr 5.513e-05 sec/step 0.332 samples/sec 192.6
+step 1200   epoch 4/5 batch 261/313 loss 3.167844 accuracy 0.2389 lr 4.989e-05 sec/step 0.332 samples/sec 192.7
+step 1220   epoch 4/5 batch 281/313 loss 3.162964 accuracy 0.2393 lr 4.485e-05 sec/step 0.333 samples/sec 192.3
+step 1240   epoch 4/5 batch 301/313 loss 3.156835 accuracy 0.2396 lr 4.004e-05 sec/step 0.333 samples/sec 192.4
+[validation] epoch=4 loss=3.216881 accuracy=0.2428 seconds=28.013
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/best.npz (47545812 bytes)
+[epoch] 4/5 train_loss=3.154670 train_accuracy=0.2397 seconds=290.427 samples/sec=68.9
+step 1253   epoch 5/5 batch 1/313 loss 2.867937 accuracy 0.3438 lr 3.704e-05 sec/step 0.336 samples/sec 190.2
+step 1273   epoch 5/5 batch 21/313 loss 3.006880 accuracy 0.2701 lr 3.262e-05 sec/step 0.333 samples/sec 192.4
+step 1293   epoch 5/5 batch 41/313 loss 3.007501 accuracy 0.2664 lr 2.844e-05 sec/step 0.332 samples/sec 192.5
+step 1313   epoch 5/5 batch 61/313 loss 2.988584 accuracy 0.2718 lr 2.453e-05 sec/step 0.333 samples/sec 192.4
+step 1333   epoch 5/5 batch 81/313 loss 2.970835 accuracy 0.2768 lr 2.088e-05 sec/step 0.332 samples/sec 192.6
+step 1353   epoch 5/5 batch 101/313 loss 2.975092 accuracy 0.2757 lr 1.750e-05 sec/step 0.333 samples/sec 192.4
+step 1373   epoch 5/5 batch 121/313 loss 2.974524 accuracy 0.2743 lr 1.441e-05 sec/step 0.336 samples/sec 190.4
+step 1393   epoch 5/5 batch 141/313 loss 2.989452 accuracy 0.2726 lr 1.160e-05 sec/step 0.333 samples/sec 192.4
+step 1413   epoch 5/5 batch 161/313 loss 2.994191 accuracy 0.2724 lr 9.086e-06 sec/step 0.332 samples/sec 192.5
+step 1433   epoch 5/5 batch 181/313 loss 2.989749 accuracy 0.2722 lr 6.869e-06 sec/step 0.333 samples/sec 192.4
+step 1453   epoch 5/5 batch 201/313 loss 2.979166 accuracy 0.2741 lr 4.956e-06 sec/step 0.332 samples/sec 192.6
+step 1473   epoch 5/5 batch 221/313 loss 2.975858 accuracy 0.2738 lr 3.350e-06 sec/step 0.333 samples/sec 192.4
+step 1493   epoch 5/5 batch 241/313 loss 2.971182 accuracy 0.2749 lr 2.055e-06 sec/step 0.333 samples/sec 192.3
+step 1513   epoch 5/5 batch 261/313 loss 2.966439 accuracy 0.2748 lr 1.073e-06 sec/step 0.332 samples/sec 192.7
+step 1533   epoch 5/5 batch 281/313 loss 2.963796 accuracy 0.2753 lr 4.066e-07 sec/step 0.332 samples/sec 192.6
+step 1553   epoch 5/5 batch 301/313 loss 2.962968 accuracy 0.2753 lr 5.720e-08 sec/step 0.333 samples/sec 192.4
+[validation] epoch=5 loss=3.170364 accuracy=0.2476 seconds=34.298
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/best.npz (47545812 bytes)
+[epoch] 5/5 train_loss=2.962508 train_accuracy=0.2747 seconds=290.684 samples/sec=68.8
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/best.npz
+[test] loss=3.147952 accuracy=0.2424 images=2500 seconds=29.036
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-30T00:51:50.729586+00:00
+Total run time:            1667.135 seconds
+Best validation accuracy: 0.2476
+Test accuracy:            0.2424
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H12-R4-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 10/11] L2-D384-H4-R2-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D384-H4-R2-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 2
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D384-H4-R2-seed0
+Started:                  2026-08-30T00:51:50.745403+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=2 heads=4 mlp_ratio=2
+[model] trainable_parameters=2,778,340 parameter_memory=10.599 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        2,778,340 (2.778M)
+  MACs (total):      37,262,917,632 (37.263G)
+  FLOPs (total):     75,017,831,680 (75.018G)
+  MACs per sample:   582,233,088 (582.233M)
+  FLOPs per sample:  1,172,153,620 (1.172G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=33.561G FLOPs=67.604G (2 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.151988 accuracy 0.0156 lr 1.500e-06 sec/step 0.229 samples/sec 279.0
+step 21     epoch 1/5 batch 21/313 loss 5.059729 accuracy 0.0126 lr 3.150e-05 sec/step 0.230 samples/sec 278.6
+step 41     epoch 1/5 batch 41/313 loss 4.880770 accuracy 0.0175 lr 6.150e-05 sec/step 0.229 samples/sec 279.1
+step 61     epoch 1/5 batch 61/313 loss 4.746487 accuracy 0.0254 lr 9.150e-05 sec/step 0.230 samples/sec 278.7
+step 81     epoch 1/5 batch 81/313 loss 4.662080 accuracy 0.0287 lr 1.215e-04 sec/step 0.229 samples/sec 279.0
+step 101    epoch 1/5 batch 101/313 loss 4.624247 accuracy 0.0308 lr 1.515e-04 sec/step 0.229 samples/sec 279.0
+step 121    epoch 1/5 batch 121/313 loss 4.583404 accuracy 0.0353 lr 1.815e-04 sec/step 0.230 samples/sec 278.8
+step 141    epoch 1/5 batch 141/313 loss 4.546479 accuracy 0.0403 lr 2.115e-04 sec/step 0.229 samples/sec 279.2
+step 161    epoch 1/5 batch 161/313 loss 4.511644 accuracy 0.0441 lr 2.415e-04 sec/step 0.229 samples/sec 279.0
+step 181    epoch 1/5 batch 181/313 loss 4.492377 accuracy 0.0445 lr 2.715e-04 sec/step 0.229 samples/sec 279.4
+step 201    epoch 1/5 batch 201/313 loss 4.467136 accuracy 0.0477 lr 3.000e-04 sec/step 0.229 samples/sec 279.2
+step 221    epoch 1/5 batch 221/313 loss 4.444053 accuracy 0.0512 lr 2.998e-04 sec/step 0.229 samples/sec 279.2
+step 241    epoch 1/5 batch 241/313 loss 4.426010 accuracy 0.0522 lr 2.993e-04 sec/step 0.229 samples/sec 279.1
+step 261    epoch 1/5 batch 261/313 loss 4.408932 accuracy 0.0540 lr 2.985e-04 sec/step 0.229 samples/sec 279.4
+step 281    epoch 1/5 batch 281/313 loss 4.389449 accuracy 0.0553 lr 2.974e-04 sec/step 0.229 samples/sec 279.3
+step 301    epoch 1/5 batch 301/313 loss 4.374007 accuracy 0.0571 lr 2.960e-04 sec/step 0.229 samples/sec 279.4
+[validation] epoch=1 loss=4.041200 accuracy=0.0980 seconds=24.777
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/best.npz (33371604 bytes)
+[epoch] 1/5 train_loss=4.362800 train_accuracy=0.0590 seconds=247.628 samples/sec=80.8
+step 314    epoch 2/5 batch 1/313 loss 3.892899 accuracy 0.1094 lr 2.949e-04 sec/step 0.229 samples/sec 279.0
+step 334    epoch 2/5 batch 21/313 loss 4.022374 accuracy 0.0997 lr 2.929e-04 sec/step 0.229 samples/sec 279.1
+step 354    epoch 2/5 batch 41/313 loss 4.018825 accuracy 0.1025 lr 2.907e-04 sec/step 0.229 samples/sec 279.1
+step 374    epoch 2/5 batch 61/313 loss 3.989100 accuracy 0.1040 lr 2.881e-04 sec/step 0.230 samples/sec 278.5
+step 394    epoch 2/5 batch 81/313 loss 3.975817 accuracy 0.1098 lr 2.853e-04 sec/step 0.229 samples/sec 279.2
+step 414    epoch 2/5 batch 101/313 loss 3.976618 accuracy 0.1080 lr 2.822e-04 sec/step 0.229 samples/sec 279.5
+step 434    epoch 2/5 batch 121/313 loss 3.970475 accuracy 0.1077 lr 2.788e-04 sec/step 0.229 samples/sec 279.3
+step 454    epoch 2/5 batch 141/313 loss 3.964704 accuracy 0.1082 lr 2.751e-04 sec/step 0.229 samples/sec 279.0
+step 474    epoch 2/5 batch 161/313 loss 3.959180 accuracy 0.1086 lr 2.711e-04 sec/step 0.229 samples/sec 279.1
+step 494    epoch 2/5 batch 181/313 loss 3.948357 accuracy 0.1088 lr 2.670e-04 sec/step 0.229 samples/sec 279.0
+step 514    epoch 2/5 batch 201/313 loss 3.944336 accuracy 0.1092 lr 2.625e-04 sec/step 0.229 samples/sec 279.2
+step 534    epoch 2/5 batch 221/313 loss 3.934031 accuracy 0.1108 lr 2.578e-04 sec/step 0.229 samples/sec 279.2
+step 554    epoch 2/5 batch 241/313 loss 3.926660 accuracy 0.1118 lr 2.529e-04 sec/step 0.229 samples/sec 278.9
+step 574    epoch 2/5 batch 261/313 loss 3.912131 accuracy 0.1140 lr 2.478e-04 sec/step 0.233 samples/sec 274.3
+step 594    epoch 2/5 batch 281/313 loss 3.900753 accuracy 0.1170 lr 2.424e-04 sec/step 0.229 samples/sec 279.5
+step 614    epoch 2/5 batch 301/313 loss 3.891404 accuracy 0.1183 lr 2.369e-04 sec/step 0.229 samples/sec 279.0
+[validation] epoch=2 loss=3.741268 accuracy=0.1388 seconds=27.695
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/best.npz (33371604 bytes)
+[epoch] 2/5 train_loss=3.882529 train_accuracy=0.1195 seconds=263.138 samples/sec=76.0
+step 627    epoch 3/5 batch 1/313 loss 3.754822 accuracy 0.1719 lr 2.332e-04 sec/step 0.233 samples/sec 274.5
+step 647    epoch 3/5 batch 21/313 loss 3.642108 accuracy 0.1629 lr 2.274e-04 sec/step 0.229 samples/sec 279.6
+step 667    epoch 3/5 batch 41/313 loss 3.666158 accuracy 0.1585 lr 2.214e-04 sec/step 0.233 samples/sec 274.6
+step 687    epoch 3/5 batch 61/313 loss 3.677032 accuracy 0.1565 lr 2.152e-04 sec/step 0.229 samples/sec 278.9
+step 707    epoch 3/5 batch 81/313 loss 3.660344 accuracy 0.1553 lr 2.090e-04 sec/step 0.229 samples/sec 279.2
+step 727    epoch 3/5 batch 101/313 loss 3.643924 accuracy 0.1580 lr 2.025e-04 sec/step 0.230 samples/sec 278.7
+step 747    epoch 3/5 batch 121/313 loss 3.625386 accuracy 0.1601 lr 1.960e-04 sec/step 0.233 samples/sec 274.5
+step 767    epoch 3/5 batch 141/313 loss 3.618579 accuracy 0.1629 lr 1.894e-04 sec/step 0.229 samples/sec 279.1
+step 787    epoch 3/5 batch 161/313 loss 3.612813 accuracy 0.1631 lr 1.827e-04 sec/step 0.233 samples/sec 274.7
+step 807    epoch 3/5 batch 181/313 loss 3.610716 accuracy 0.1626 lr 1.759e-04 sec/step 0.229 samples/sec 279.1
+step 827    epoch 3/5 batch 201/313 loss 3.605321 accuracy 0.1623 lr 1.691e-04 sec/step 0.229 samples/sec 279.2
+step 847    epoch 3/5 batch 221/313 loss 3.597921 accuracy 0.1640 lr 1.622e-04 sec/step 0.229 samples/sec 279.1
+step 867    epoch 3/5 batch 241/313 loss 3.588514 accuracy 0.1665 lr 1.553e-04 sec/step 0.229 samples/sec 279.4
+step 887    epoch 3/5 batch 261/313 loss 3.582683 accuracy 0.1673 lr 1.484e-04 sec/step 0.229 samples/sec 279.1
+step 907    epoch 3/5 batch 281/313 loss 3.579569 accuracy 0.1676 lr 1.415e-04 sec/step 0.229 samples/sec 279.3
+step 927    epoch 3/5 batch 301/313 loss 3.572431 accuracy 0.1692 lr 1.347e-04 sec/step 0.229 samples/sec 279.3
+[validation] epoch=3 loss=3.552498 accuracy=0.1704 seconds=31.571
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/best.npz (33371604 bytes)
+[epoch] 3/5 train_loss=3.570798 train_accuracy=0.1700 seconds=278.492 samples/sec=71.8
+step 940    epoch 4/5 batch 1/313 loss 3.339322 accuracy 0.1875 lr 1.302e-04 sec/step 0.233 samples/sec 274.3
+step 960    epoch 4/5 batch 21/313 loss 3.413188 accuracy 0.1964 lr 1.234e-04 sec/step 0.230 samples/sec 278.8
+step 980    epoch 4/5 batch 41/313 loss 3.397540 accuracy 0.1982 lr 1.166e-04 sec/step 0.229 samples/sec 279.5
+step 1000   epoch 4/5 batch 61/313 loss 3.379363 accuracy 0.1990 lr 1.099e-04 sec/step 0.229 samples/sec 279.0
+step 1020   epoch 4/5 batch 81/313 loss 3.361283 accuracy 0.2014 lr 1.033e-04 sec/step 0.233 samples/sec 274.7
+step 1040   epoch 4/5 batch 101/313 loss 3.367907 accuracy 0.2017 lr 9.681e-05 sec/step 0.230 samples/sec 278.2
+step 1060   epoch 4/5 batch 121/313 loss 3.375679 accuracy 0.2020 lr 9.041e-05 sec/step 0.230 samples/sec 278.7
+step 1080   epoch 4/5 batch 141/313 loss 3.363785 accuracy 0.2038 lr 8.414e-05 sec/step 0.229 samples/sec 279.0
+step 1100   epoch 4/5 batch 161/313 loss 3.365679 accuracy 0.2024 lr 7.801e-05 sec/step 0.229 samples/sec 279.5
+step 1120   epoch 4/5 batch 181/313 loss 3.360935 accuracy 0.2022 lr 7.203e-05 sec/step 0.229 samples/sec 279.5
+step 1140   epoch 4/5 batch 201/313 loss 3.356709 accuracy 0.2026 lr 6.622e-05 sec/step 0.229 samples/sec 279.5
+step 1160   epoch 4/5 batch 221/313 loss 3.351454 accuracy 0.2042 lr 6.058e-05 sec/step 0.229 samples/sec 279.3
+step 1180   epoch 4/5 batch 241/313 loss 3.341994 accuracy 0.2059 lr 5.513e-05 sec/step 0.229 samples/sec 279.1
+step 1200   epoch 4/5 batch 261/313 loss 3.337631 accuracy 0.2068 lr 4.989e-05 sec/step 0.229 samples/sec 279.4
+step 1220   epoch 4/5 batch 281/313 loss 3.331214 accuracy 0.2070 lr 4.485e-05 sec/step 0.231 samples/sec 276.5
+step 1240   epoch 4/5 batch 301/313 loss 3.326896 accuracy 0.2074 lr 4.004e-05 sec/step 0.229 samples/sec 278.9
+[validation] epoch=4 loss=3.366860 accuracy=0.2092 seconds=26.292
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/best.npz (33371604 bytes)
+[epoch] 4/5 train_loss=3.324525 train_accuracy=0.2079 seconds=280.484 samples/sec=71.3
+step 1253   epoch 5/5 batch 1/313 loss 3.144941 accuracy 0.2656 lr 3.704e-05 sec/step 0.230 samples/sec 278.9
+step 1273   epoch 5/5 batch 21/313 loss 3.214183 accuracy 0.2202 lr 3.262e-05 sec/step 0.230 samples/sec 278.7
+step 1293   epoch 5/5 batch 41/313 loss 3.202646 accuracy 0.2306 lr 2.844e-05 sec/step 0.229 samples/sec 279.0
+step 1313   epoch 5/5 batch 61/313 loss 3.179760 accuracy 0.2357 lr 2.453e-05 sec/step 0.230 samples/sec 278.7
+step 1333   epoch 5/5 batch 81/313 loss 3.165811 accuracy 0.2363 lr 2.088e-05 sec/step 0.230 samples/sec 278.9
+step 1353   epoch 5/5 batch 101/313 loss 3.163302 accuracy 0.2364 lr 1.750e-05 sec/step 0.229 samples/sec 279.1
+step 1373   epoch 5/5 batch 121/313 loss 3.164773 accuracy 0.2357 lr 1.441e-05 sec/step 0.229 samples/sec 279.1
+step 1393   epoch 5/5 batch 141/313 loss 3.176229 accuracy 0.2348 lr 1.160e-05 sec/step 0.230 samples/sec 278.5
+step 1413   epoch 5/5 batch 161/313 loss 3.180005 accuracy 0.2373 lr 9.086e-06 sec/step 0.230 samples/sec 278.8
+step 1433   epoch 5/5 batch 181/313 loss 3.171398 accuracy 0.2390 lr 6.869e-06 sec/step 0.229 samples/sec 279.1
+step 1453   epoch 5/5 batch 201/313 loss 3.160995 accuracy 0.2407 lr 4.956e-06 sec/step 0.230 samples/sec 278.5
+step 1473   epoch 5/5 batch 221/313 loss 3.160313 accuracy 0.2402 lr 3.350e-06 sec/step 0.229 samples/sec 279.0
+step 1493   epoch 5/5 batch 241/313 loss 3.158011 accuracy 0.2411 lr 2.055e-06 sec/step 0.230 samples/sec 278.8
+step 1513   epoch 5/5 batch 261/313 loss 3.147536 accuracy 0.2425 lr 1.073e-06 sec/step 0.233 samples/sec 274.7
+step 1533   epoch 5/5 batch 281/313 loss 3.143533 accuracy 0.2432 lr 4.066e-07 sec/step 0.229 samples/sec 279.2
+step 1553   epoch 5/5 batch 301/313 loss 3.144040 accuracy 0.2420 lr 5.720e-08 sec/step 0.229 samples/sec 279.1
+[validation] epoch=5 loss=3.319623 accuracy=0.2136 seconds=31.323
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/best.npz (33371604 bytes)
+[epoch] 5/5 train_loss=3.143812 train_accuracy=0.2412 seconds=267.272 samples/sec=74.8
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/best.npz
+[test] loss=3.288943 accuracy=0.2252 images=2500 seconds=25.498
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-30T01:17:17.358121+00:00
+Total run time:            1526.613 seconds
+Best validation accuracy: 0.2136
+Test accuracy:            0.2252
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R2-seed0/manifest.json
+========================================================================================
+
+========================================================================================
+[experiment 11/11] L2-D384-H4-R8-seed0
+{
+  "experiment": {
+    "name": "model_scaling",
+    "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+    "output_dir": "assignment_1/experiments/outputs/model_scaling",
+    "run_id": "L2-D384-H4-R8-seed0"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "fraction": 0.5,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "split_seed": 42,
+    "image_size": 224,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 384,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_ratio": 8
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 200,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "every_epochs": 10,
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0",
+    "resume": null
+  },
+  "logging": {
+    "step_every": 20
+  },
+  "sweep": {
+    "seeds": [
+      0
+    ]
+  }
+}
+========================================================================================
+
+========================================================================================
+Run:                      L2-D384-H4-R8-seed0
+Started:                  2026-08-30T01:17:17.373631+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=25000 classes=100 train=20000 validation=2500 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.47297561168670654, 0.44756942987442017, 0.4030376970767975] channel_std=[0.2792908251285553, 0.2706460654735565, 0.28418025374412537]
+[model] ViT image=224 patch=16 embed=384 layers=2 heads=4 mlp_ratio=8
+[model] trainable_parameters=6,321,892 parameter_memory=24.116 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        6,321,892 (6.322M)
+  MACs (total):      81,881,923,584 (81.882G)
+  FLOPs (total):     164,778,722,560 (164.779G)
+  MACs per sample:   1,279,405,056 (1.279G)
+  FLOPs per sample:  2,574,667,540 (2.575G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=78.180G FLOPs=157.365G (2 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=200 total_steps=1565 min_lr=0.000e+00
+[training] epochs=5 batch_size=64 steps_per_epoch=313 total_steps=1565 seed=0
+step 1      epoch 1/5 batch 1/313 loss 5.460529 accuracy 0.0312 lr 1.500e-06 sec/step 0.517 samples/sec 123.9
+step 21     epoch 1/5 batch 21/313 loss 5.050994 accuracy 0.0179 lr 3.150e-05 sec/step 0.516 samples/sec 124.0
+step 41     epoch 1/5 batch 41/313 loss 4.849603 accuracy 0.0244 lr 6.150e-05 sec/step 0.517 samples/sec 123.9
+step 61     epoch 1/5 batch 61/313 loss 4.712219 accuracy 0.0315 lr 9.150e-05 sec/step 0.516 samples/sec 124.0
+step 81     epoch 1/5 batch 81/313 loss 4.638673 accuracy 0.0353 lr 1.215e-04 sec/step 0.516 samples/sec 124.0
+step 101    epoch 1/5 batch 101/313 loss 4.606456 accuracy 0.0371 lr 1.515e-04 sec/step 0.518 samples/sec 123.5
+step 121    epoch 1/5 batch 121/313 loss 4.567846 accuracy 0.0396 lr 1.815e-04 sec/step 0.516 samples/sec 124.0
+step 141    epoch 1/5 batch 141/313 loss 4.529379 accuracy 0.0441 lr 2.115e-04 sec/step 0.516 samples/sec 124.0
+step 161    epoch 1/5 batch 161/313 loss 4.496326 accuracy 0.0474 lr 2.415e-04 sec/step 0.516 samples/sec 123.9
+step 181    epoch 1/5 batch 181/313 loss 4.480748 accuracy 0.0479 lr 2.715e-04 sec/step 0.516 samples/sec 123.9
+step 201    epoch 1/5 batch 201/313 loss 4.451298 accuracy 0.0515 lr 3.000e-04 sec/step 0.516 samples/sec 124.0
+step 221    epoch 1/5 batch 221/313 loss 4.425710 accuracy 0.0559 lr 2.998e-04 sec/step 0.517 samples/sec 123.9
+step 241    epoch 1/5 batch 241/313 loss 4.405142 accuracy 0.0574 lr 2.993e-04 sec/step 0.520 samples/sec 123.0
+step 261    epoch 1/5 batch 261/313 loss 4.385518 accuracy 0.0600 lr 2.985e-04 sec/step 0.516 samples/sec 124.0
+step 281    epoch 1/5 batch 281/313 loss 4.367593 accuracy 0.0611 lr 2.974e-04 sec/step 0.517 samples/sec 123.8
+step 301    epoch 1/5 batch 301/313 loss 4.351104 accuracy 0.0626 lr 2.960e-04 sec/step 0.517 samples/sec 123.9
+[validation] epoch=1 loss=4.017549 accuracy=0.1020 seconds=35.118
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/best.npz (75894228 bytes)
+[epoch] 1/5 train_loss=4.342945 train_accuracy=0.0640 seconds=350.977 samples/sec=57.0
+step 314    epoch 2/5 batch 1/313 loss 3.861559 accuracy 0.1250 lr 2.949e-04 sec/step 0.521 samples/sec 122.9
+step 334    epoch 2/5 batch 21/313 loss 3.973699 accuracy 0.1049 lr 2.929e-04 sec/step 0.516 samples/sec 124.0
+step 354    epoch 2/5 batch 41/313 loss 3.958639 accuracy 0.1143 lr 2.907e-04 sec/step 0.516 samples/sec 123.9
+step 374    epoch 2/5 batch 61/313 loss 3.947837 accuracy 0.1122 lr 2.881e-04 sec/step 0.516 samples/sec 124.0
+step 394    epoch 2/5 batch 81/313 loss 3.938657 accuracy 0.1182 lr 2.853e-04 sec/step 0.516 samples/sec 123.9
+step 414    epoch 2/5 batch 101/313 loss 3.942126 accuracy 0.1148 lr 2.822e-04 sec/step 0.516 samples/sec 124.0
+step 434    epoch 2/5 batch 121/313 loss 3.943232 accuracy 0.1125 lr 2.788e-04 sec/step 0.516 samples/sec 123.9
+step 454    epoch 2/5 batch 141/313 loss 3.933500 accuracy 0.1121 lr 2.751e-04 sec/step 0.516 samples/sec 123.9
+step 474    epoch 2/5 batch 161/313 loss 3.926768 accuracy 0.1115 lr 2.711e-04 sec/step 0.516 samples/sec 124.0
+step 494    epoch 2/5 batch 181/313 loss 3.921424 accuracy 0.1133 lr 2.670e-04 sec/step 0.516 samples/sec 123.9
+step 514    epoch 2/5 batch 201/313 loss 3.916318 accuracy 0.1136 lr 2.625e-04 sec/step 0.516 samples/sec 124.0
+step 534    epoch 2/5 batch 221/313 loss 3.908813 accuracy 0.1146 lr 2.578e-04 sec/step 0.518 samples/sec 123.5
+step 554    epoch 2/5 batch 241/313 loss 3.902899 accuracy 0.1146 lr 2.529e-04 sec/step 0.517 samples/sec 123.9
+step 574    epoch 2/5 batch 261/313 loss 3.887931 accuracy 0.1173 lr 2.478e-04 sec/step 0.516 samples/sec 124.0
+step 594    epoch 2/5 batch 281/313 loss 3.878620 accuracy 0.1187 lr 2.424e-04 sec/step 0.516 samples/sec 123.9
+step 614    epoch 2/5 batch 301/313 loss 3.869906 accuracy 0.1199 lr 2.369e-04 sec/step 0.517 samples/sec 123.9
+[validation] epoch=2 loss=3.709832 accuracy=0.1452 seconds=35.596
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/best.npz (75894228 bytes)
+[epoch] 2/5 train_loss=3.863190 train_accuracy=0.1206 seconds=354.010 samples/sec=56.5
+step 627    epoch 3/5 batch 1/313 loss 3.687607 accuracy 0.1719 lr 2.332e-04 sec/step 0.517 samples/sec 123.9
+step 647    epoch 3/5 batch 21/313 loss 3.624905 accuracy 0.1510 lr 2.274e-04 sec/step 0.517 samples/sec 123.8
+step 667    epoch 3/5 batch 41/313 loss 3.644035 accuracy 0.1543 lr 2.214e-04 sec/step 0.517 samples/sec 123.9
+step 687    epoch 3/5 batch 61/313 loss 3.657785 accuracy 0.1522 lr 2.152e-04 sec/step 0.517 samples/sec 123.9
+step 707    epoch 3/5 batch 81/313 loss 3.651261 accuracy 0.1518 lr 2.090e-04 sec/step 0.517 samples/sec 123.9
+step 727    epoch 3/5 batch 101/313 loss 3.628976 accuracy 0.1525 lr 2.025e-04 sec/step 0.517 samples/sec 123.9
+step 747    epoch 3/5 batch 121/313 loss 3.613258 accuracy 0.1557 lr 1.960e-04 sec/step 0.517 samples/sec 123.8
+step 767    epoch 3/5 batch 141/313 loss 3.606552 accuracy 0.1581 lr 1.894e-04 sec/step 0.516 samples/sec 123.9
+step 787    epoch 3/5 batch 161/313 loss 3.597907 accuracy 0.1590 lr 1.827e-04 sec/step 0.517 samples/sec 123.9
+step 807    epoch 3/5 batch 181/313 loss 3.595843 accuracy 0.1606 lr 1.759e-04 sec/step 0.516 samples/sec 123.9
+step 827    epoch 3/5 batch 201/313 loss 3.589235 accuracy 0.1616 lr 1.691e-04 sec/step 0.516 samples/sec 123.9
+step 847    epoch 3/5 batch 221/313 loss 3.576448 accuracy 0.1635 lr 1.622e-04 sec/step 0.521 samples/sec 122.9
+step 867    epoch 3/5 batch 241/313 loss 3.567620 accuracy 0.1659 lr 1.553e-04 sec/step 0.517 samples/sec 123.8
+step 887    epoch 3/5 batch 261/313 loss 3.560513 accuracy 0.1664 lr 1.484e-04 sec/step 0.517 samples/sec 123.9
+step 907    epoch 3/5 batch 281/313 loss 3.557156 accuracy 0.1668 lr 1.415e-04 sec/step 0.516 samples/sec 123.9
+step 927    epoch 3/5 batch 301/313 loss 3.548870 accuracy 0.1681 lr 1.347e-04 sec/step 0.517 samples/sec 123.9
+[validation] epoch=3 loss=3.472429 accuracy=0.1864 seconds=29.577
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/best.npz (75894228 bytes)
+[epoch] 3/5 train_loss=3.547910 train_accuracy=0.1681 seconds=358.828 samples/sec=55.7
+step 940    epoch 4/5 batch 1/313 loss 3.129435 accuracy 0.2500 lr 1.302e-04 sec/step 0.517 samples/sec 123.9
+step 960    epoch 4/5 batch 21/313 loss 3.357504 accuracy 0.2046 lr 1.234e-04 sec/step 0.516 samples/sec 123.9
+step 980    epoch 4/5 batch 41/313 loss 3.346263 accuracy 0.2031 lr 1.166e-04 sec/step 0.517 samples/sec 123.8
+step 1000   epoch 4/5 batch 61/313 loss 3.336074 accuracy 0.2016 lr 1.099e-04 sec/step 0.516 samples/sec 124.0
+step 1020   epoch 4/5 batch 81/313 loss 3.328610 accuracy 0.2064 lr 1.033e-04 sec/step 0.516 samples/sec 123.9
+step 1040   epoch 4/5 batch 101/313 loss 3.328565 accuracy 0.2051 lr 9.681e-05 sec/step 0.516 samples/sec 124.0
+step 1060   epoch 4/5 batch 121/313 loss 3.336039 accuracy 0.2012 lr 9.041e-05 sec/step 0.517 samples/sec 123.8
+step 1080   epoch 4/5 batch 141/313 loss 3.323103 accuracy 0.2041 lr 8.414e-05 sec/step 0.518 samples/sec 123.6
+step 1100   epoch 4/5 batch 161/313 loss 3.324890 accuracy 0.2051 lr 7.801e-05 sec/step 0.516 samples/sec 123.9
+step 1120   epoch 4/5 batch 181/313 loss 3.322348 accuracy 0.2065 lr 7.203e-05 sec/step 0.516 samples/sec 123.9
+step 1140   epoch 4/5 batch 201/313 loss 3.319897 accuracy 0.2070 lr 6.622e-05 sec/step 0.516 samples/sec 124.0
+step 1160   epoch 4/5 batch 221/313 loss 3.315774 accuracy 0.2086 lr 6.058e-05 sec/step 0.517 samples/sec 123.9
+step 1180   epoch 4/5 batch 241/313 loss 3.305741 accuracy 0.2107 lr 5.513e-05 sec/step 0.516 samples/sec 124.0
+step 1200   epoch 4/5 batch 261/313 loss 3.301338 accuracy 0.2117 lr 4.989e-05 sec/step 0.517 samples/sec 123.9
+step 1220   epoch 4/5 batch 281/313 loss 3.297766 accuracy 0.2123 lr 4.485e-05 sec/step 0.517 samples/sec 123.8
+step 1240   epoch 4/5 batch 301/313 loss 3.291972 accuracy 0.2128 lr 4.004e-05 sec/step 0.517 samples/sec 123.9
+[validation] epoch=4 loss=3.308713 accuracy=0.2240 seconds=29.612
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/best.npz (75894228 bytes)
+[epoch] 4/5 train_loss=3.289256 train_accuracy=0.2133 seconds=348.890 samples/sec=57.3
+step 1253   epoch 5/5 batch 1/313 loss 3.140479 accuracy 0.2969 lr 3.704e-05 sec/step 0.516 samples/sec 123.9
+step 1273   epoch 5/5 batch 21/313 loss 3.171771 accuracy 0.2307 lr 3.262e-05 sec/step 0.517 samples/sec 123.8
+step 1293   epoch 5/5 batch 41/313 loss 3.146734 accuracy 0.2386 lr 2.844e-05 sec/step 0.517 samples/sec 123.9
+step 1313   epoch 5/5 batch 61/313 loss 3.118949 accuracy 0.2497 lr 2.453e-05 sec/step 0.517 samples/sec 123.8
+step 1333   epoch 5/5 batch 81/313 loss 3.100005 accuracy 0.2521 lr 2.088e-05 sec/step 0.516 samples/sec 123.9
+step 1353   epoch 5/5 batch 101/313 loss 3.107664 accuracy 0.2497 lr 1.750e-05 sec/step 0.516 samples/sec 123.9
+step 1373   epoch 5/5 batch 121/313 loss 3.106300 accuracy 0.2494 lr 1.441e-05 sec/step 0.517 samples/sec 123.7
+step 1393   epoch 5/5 batch 141/313 loss 3.121133 accuracy 0.2469 lr 1.160e-05 sec/step 0.516 samples/sec 123.9
+step 1413   epoch 5/5 batch 161/313 loss 3.122127 accuracy 0.2463 lr 9.086e-06 sec/step 0.517 samples/sec 123.8
+step 1433   epoch 5/5 batch 181/313 loss 3.118144 accuracy 0.2481 lr 6.869e-06 sec/step 0.517 samples/sec 123.9
+step 1453   epoch 5/5 batch 201/313 loss 3.112035 accuracy 0.2480 lr 4.956e-06 sec/step 0.517 samples/sec 123.9
+step 1473   epoch 5/5 batch 221/313 loss 3.112414 accuracy 0.2472 lr 3.350e-06 sec/step 0.517 samples/sec 123.9
+step 1493   epoch 5/5 batch 241/313 loss 3.105741 accuracy 0.2485 lr 2.055e-06 sec/step 0.517 samples/sec 123.9
+step 1513   epoch 5/5 batch 261/313 loss 3.098953 accuracy 0.2496 lr 1.073e-06 sec/step 0.516 samples/sec 123.9
+step 1533   epoch 5/5 batch 281/313 loss 3.096492 accuracy 0.2498 lr 4.066e-07 sec/step 0.516 samples/sec 124.0
+step 1553   epoch 5/5 batch 301/313 loss 3.093446 accuracy 0.2501 lr 5.720e-08 sec/step 0.517 samples/sec 123.9
+[validation] epoch=5 loss=3.261874 accuracy=0.2352 seconds=29.500
+[checkpoint] saved new best model: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/best.npz (75894228 bytes)
+[epoch] 5/5 train_loss=3.093381 train_accuracy=0.2497 seconds=345.511 samples/sec=57.9
+[test] loading best validation checkpoint: /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/best.npz
+[test] loss=3.260907 accuracy=0.2116 images=2500 seconds=39.006
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-30T01:50:24.111333+00:00
+Total run time:            1986.738 seconds
+Best validation accuracy: 0.2352
+Test accuracy:            0.2116
+Result summary:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/result.json
+Artifact manifest:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L2-D384-H4-R8-seed0/manifest.json
+========================================================================================
+
+Completed 11 experiment runs
+Experiment summary:       /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/summary.json

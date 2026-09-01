@@ -1,0 +1,360 @@
+{
+    "status": "completed",
+    "run_id": "L4-D384-H4-R4-seed0",
+    "started_at": "2026-08-29T21:26:03.033351+00:00",
+    "completed_at": "2026-08-29T22:03:15.450990+00:00",
+    "config": {
+        "experiment": {
+            "name": "model_scaling",
+            "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
+            "output_dir": "assignment_1/experiments/outputs/model_scaling",
+            "run_id": "L4-D384-H4-R4-seed0"
+        },
+        "dataset": {
+            "path": "/janaki/common/rishiraj/train",
+            "fraction": 0.5,
+            "sampling_mode": "uniform",
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "image_size": 224,
+            "augment": true
+        },
+        "model": {
+            "patch_size": 16,
+            "embed_dim": 384,
+            "num_layers": 4,
+            "num_heads": 4,
+            "mlp_ratio": 4
+        },
+        "optimizer": {
+            "learning_rate": 0.0003,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 200,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 64,
+            "epochs": 5,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "seeds": [
+                0
+            ]
+        }
+    },
+    "resolved_config": {
+        "data_path": "/janaki/common/rishiraj/train",
+        "data_fraction": 0.5,
+        "sampling_mode": "uniform",
+        "train_frac": 0.8,
+        "val_frac": 0.1,
+        "test_frac": 0.1,
+        "split_seed": 42,
+        "image_size": 224,
+        "augment": true,
+        "patch_size": 16,
+        "embed_dim": 384,
+        "num_layers": 4,
+        "num_heads": 4,
+        "mlp_ratio": 4,
+        "lr": 0.0003,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "optimizer_eps": 1e-08,
+        "warmup_steps": 200,
+        "min_lr": 0.0,
+        "batch_size": 64,
+        "epochs": 5,
+        "seed": 0,
+        "ckpt_dir": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0",
+        "ckpt_every": 10,
+        "resume": null,
+        "log_every": 20,
+        "experiment_name": "model_scaling",
+        "run_id": "L4-D384-H4-R4-seed0"
+    },
+    "paths": {
+        "output_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0",
+        "dataset": "/janaki/common/rishiraj/train",
+        "config": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/config.json",
+        "resolved_config": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/resolved_config.json",
+        "metrics": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/metrics.jsonl",
+        "result": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/result.json",
+        "run_log": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/train.log",
+        "manifest": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/manifest.json"
+    },
+    "runtime": {
+        "started_at": "2026-08-29T21:26:03.033351+00:00",
+        "hostname": "anandi",
+        "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+        "python_version": "3.10.19",
+        "python_executable": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3",
+        "numpy_version": "2.2.6",
+        "compute_backend": "CuPy",
+        "cpu_count": 64,
+        "working_directory": "/users/student/pg/pg25/rishiraj/project/GNR_650",
+        "command": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/model_scaling.py --config assignment_1/experiments/config/model_scaling_smoke.json --data-path /janaki/common/rishiraj/train"
+    },
+    "dataset": {
+        "path": "/janaki/common/rishiraj/train",
+        "total_images": 50000,
+        "number_of_classes": 100,
+        "class_names": [
+            "n01532829",
+            "n01558993",
+            "n01704323",
+            "n01749939",
+            "n01770081",
+            "n01843383",
+            "n01855672",
+            "n01910747",
+            "n01930112",
+            "n01981276",
+            "n02074367",
+            "n02089867",
+            "n02091244",
+            "n02091831",
+            "n02099601",
+            "n02101006",
+            "n02105505",
+            "n02108089",
+            "n02108551",
+            "n02108915",
+            "n02110063",
+            "n02110341",
+            "n02111277",
+            "n02113712",
+            "n02114548",
+            "n02116738",
+            "n02120079",
+            "n02129165",
+            "n02138441",
+            "n02165456",
+            "n02174001",
+            "n02219486",
+            "n02443484",
+            "n02457408",
+            "n02606052",
+            "n02687172",
+            "n02747177",
+            "n02795169",
+            "n02823428",
+            "n02871525",
+            "n02950826",
+            "n02966193",
+            "n02971356",
+            "n02981792",
+            "n03017168",
+            "n03047690",
+            "n03062245",
+            "n03075370",
+            "n03127925",
+            "n03146219",
+            "n03207743",
+            "n03220513",
+            "n03272010",
+            "n03337140",
+            "n03347037",
+            "n03400231",
+            "n03417042",
+            "n03476684",
+            "n03527444",
+            "n03535780",
+            "n03544143",
+            "n03584254",
+            "n03676483",
+            "n03770439",
+            "n03773504",
+            "n03775546",
+            "n03838899",
+            "n03854065",
+            "n03888605",
+            "n03908618",
+            "n03924679",
+            "n03980874",
+            "n03998194",
+            "n04067472",
+            "n04146614",
+            "n04149813",
+            "n04243546",
+            "n04251144",
+            "n04258138",
+            "n04275548",
+            "n04296562",
+            "n04389033",
+            "n04418357",
+            "n04435653",
+            "n04443257",
+            "n04509417",
+            "n04515003",
+            "n04522168",
+            "n04596742",
+            "n04604644",
+            "n04612504",
+            "n06794110",
+            "n07584110",
+            "n07613480",
+            "n07697537",
+            "n07747607",
+            "n09246464",
+            "n09256479",
+            "n13054560",
+            "n13133613"
+        ],
+        "selected_images": 25000,
+        "data_fraction": 0.5,
+        "sampling_mode": "uniform",
+        "split_seed": 42,
+        "train_images": 20000,
+        "validation_images": 2500,
+        "test_images": 2500,
+        "image_size": 224,
+        "channel_mean": [
+            0.47297561168670654,
+            0.44756942987442017,
+            0.4030376970767975
+        ],
+        "channel_std": [
+            0.2792908251285553,
+            0.2706460654735565,
+            0.28418025374412537
+        ]
+    },
+    "model": {
+        "class_name": "src.vit.ViT",
+        "image_size": 224,
+        "patch_size": 16,
+        "embed_dim": 384,
+        "num_layers": 4,
+        "num_heads": 4,
+        "mlp_ratio": 4,
+        "num_classes": 100,
+        "trainable_parameters": 7508452,
+        "parameter_memory_bytes": 30033808,
+        "sequence_length": 197,
+        "macs_per_sample": 1571406336,
+        "flops_per_sample": 3163104964,
+        "macs_per_batch": 100570005504,
+        "flops_per_batch": 202438717696
+    },
+    "optimizer": {
+        "class_name": "utility.optimizer.Adam",
+        "learning_rate": 0.0003,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08
+    },
+    "scheduler": {
+        "class_name": "utility.lr_scheduler.WarmupCosineSchedule",
+        "warmup_steps": 200,
+        "total_steps": 1565,
+        "minimum_learning_rate": 0.0
+    },
+    "best_epoch": 5,
+    "best_train_accuracy": 0.2744,
+    "best_val_accuracy": 0.232,
+    "test_loss": 3.1715221845909625,
+    "test_accuracy": 0.2388,
+    "test_time_seconds": 31.107053995132446,
+    "total_training_time_seconds": 1996.2602405548096,
+    "total_run_time_seconds": 2232.4176297187805,
+    "checkpoints": [
+        {
+            "path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz",
+            "size_bytes": 90157164
+        },
+        {
+            "path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz",
+            "size_bytes": 90157164
+        },
+        {
+            "path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz",
+            "size_bytes": 90157164
+        },
+        {
+            "path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz",
+            "size_bytes": 90157164
+        },
+        {
+            "path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/best.npz",
+            "size_bytes": 90157164
+        },
+        {
+            "path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/experiments/outputs/model_scaling/L4-D384-H4-R4-seed0/last.npz",
+            "size_bytes": 90157164
+        }
+    ],
+    "history": {
+        "epoch": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "train_loss": [
+            4.319143798374562,
+            3.806515391188329,
+            3.4643094060704245,
+            3.184215692296233,
+            2.9696121156842272
+        ],
+        "train_accuracy": [
+            0.0648,
+            0.12645,
+            0.1835,
+            0.2303,
+            0.2744
+        ],
+        "val_loss": [
+            4.016771019115172,
+            3.661042038973124,
+            3.4301413856534797,
+            3.256058738212264,
+            3.198681649519697
+        ],
+        "val_accuracy": [
+            0.0968,
+            0.1496,
+            0.2008,
+            0.226,
+            0.232
+        ],
+        "epoch_training_time_seconds": [
+            423.44212675094604,
+            393.52804136276245,
+            384.8044521808624,
+            403.55173420906067,
+            390.933886051178
+        ],
+        "samples_per_second": [
+            47.231956237937816,
+            50.82229955136432,
+            51.97445062459874,
+            49.55994065841126,
+            51.159545676687024
+        ],
+        "learning_rate": [
+            0.0002949556721220016,
+            0.0002334969296970018,
+            0.0001305494321201186,
+            3.726671923965353e-05,
+            0.0
+        ]
+    }
+}
