@@ -1,23 +1,23 @@
 {
     "experiment": {
-        "name": "my_experiment",
-        "run_id": "run_01"
+        "name": "Base Model Training",
+        "run_id": "run_02"
     },
     "dataset": {
         "path": null,
         "image_size": 224,
         "fraction": 1.0,
         "sampling_mode": "uniform",
-        "train_fraction": 0.8,
+        "train_fraction": 0.85,
         "validation_fraction": 0.1,
-        "test_fraction": 0.1,
+        "test_fraction": 0.05,
         "split_seed": 42,
         "augment": true
     },
     "model": {
         "patch_size": 16,
-        "embed_dim": 768,
-        "num_layers": 2,
+        "embed_dim": 384,
+        "num_layers": 6,
         "num_heads": 4,
         "mlp_ratio": 4
     },
@@ -37,8 +37,8 @@
         "seed": 0
     },
     "checkpoint": {
-        "directory": "checkpoints/base_training/run_01",
-        "every_epochs": 3,
+        "directory": "checkpoints/base_training/run_02",
+        "every_epochs": 10,
         "resume": null
     },
     "logging": {

@@ -14,9 +14,9 @@ from assignment_1.utility.experiment_logging import save_json, tee_output, utc_t
 
 DEFAULT_SWEEPS = {
     "num_layers": [2, 3, 4, 6],
-    "embed_dim": [96, 192, 384, 768],
-    "num_heads": [1, 3, 6, 12],
-    "mlp_ratio": [1, 2, 4, 8],
+    "embed_dim": [96, 192, 384],
+    "num_heads": [3, 6, 12],
+    "mlp_ratio": [2, 4, 8],
 }
 
 

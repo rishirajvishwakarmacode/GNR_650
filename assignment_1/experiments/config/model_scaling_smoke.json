@@ -1,12 +1,7 @@
 {
   "experiment": {
-<<<<<<< HEAD
-    "name": "model_scaling_Experiment",
-    "description": "Small end-to-end ViT model-scaling smoke test",
-=======
     "name": "model_scaling",
     "description": "ViT model-scaling sweep: DEFAULT_SWEEPS at 0.5 dataset fraction, 5 epochs per run",
->>>>>>> 9db701bb3f2cb5231d78a39087825f3a42c391b3
     "output_dir": "assignment_1/experiments/outputs/model_scaling"
   },
   "dataset": {
@@ -18,18 +13,11 @@
     "test_fraction": 0.1,
     "split_seed": 42,
     "image_size": 224,
-<<<<<<< HEAD
-    "augment": false
-  },
-  "model": {
-    "class_name": "src.vit.ViT",
-=======
     "augment": true
   },
   "model": {
->>>>>>> 9db701bb3f2cb5231d78a39087825f3a42c391b3
     "patch_size": 16,
-    "embed_dim": 768,
+    "embed_dim": 384,
     "num_layers": 2,
     "num_heads": 4,
     "mlp_ratio": 4
@@ -53,15 +41,7 @@
     "every_epochs": 10
   },
   "logging": {
-<<<<<<< HEAD
-    "experiment_log": "experiment.log",
-    "run_log": "train.log",
-    "step_every": 10,
-    "metrics_file": "metrics.jsonl",
-    "result_file": "result.json"
-=======
     "step_every": 20
->>>>>>> 9db701bb3f2cb5231d78a39087825f3a42c391b3
   },
   "sweep": {
     "seeds": [0]
