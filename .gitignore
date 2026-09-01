@@ -2,4 +2,7 @@
 Datasets/*
 __pycache__
 .venv/
-outputs
+assignment_1/experiments/outputs
+*.sh
+assignment_1/assignment_1_env
+assignment_1/checkpoints
