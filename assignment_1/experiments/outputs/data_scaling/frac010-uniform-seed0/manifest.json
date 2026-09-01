@@ -1,0 +1,58 @@
+{
+    "run_id": "frac010-uniform-seed0",
+    "created_at": "2026-08-31T17:35:18.666072+00:00",
+    "artifacts": [
+        {
+            "path": "best.npz",
+            "size_bytes": 179993556
+        },
+        {
+            "path": "config.json",
+            "size_bytes": 1679
+        },
+        {
+            "path": "epoch_10.npz",
+            "size_bytes": 179993556
+        },
+        {
+            "path": "epoch_20.npz",
+            "size_bytes": 179993556
+        },
+        {
+            "path": "epoch_30.npz",
+            "size_bytes": 179993556
+        },
+        {
+            "path": "epoch_40.npz",
+            "size_bytes": 179993556
+        },
+        {
+            "path": "epoch_50.npz",
+            "size_bytes": 179993556
+        },
+        {
+            "path": "failure.json",
+            "size_bytes": 256
+        },
+        {
+            "path": "last.npz",
+            "size_bytes": 179993556
+        },
+        {
+            "path": "metrics.jsonl",
+            "size_bytes": 82596
+        },
+        {
+            "path": "resolved_config.json",
+            "size_bytes": 821
+        },
+        {
+            "path": "result.json",
+            "size_bytes": 23845
+        },
+        {
+            "path": "train.log",
+            "size_bytes": 34780
+        }
+    ]
+}

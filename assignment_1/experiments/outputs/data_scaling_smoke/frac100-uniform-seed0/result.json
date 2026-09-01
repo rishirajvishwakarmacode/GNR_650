@@ -1,0 +1,346 @@
+{
+    "status": "completed",
+    "run_id": "frac100-uniform-seed0",
+    "started_at": "2026-08-30T10:16:24.957841+00:00",
+    "completed_at": "2026-08-30T10:29:30.575487+00:00",
+    "config": {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac100-uniform-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 1.0,
+            "sampling_mode": "uniform"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    "resolved_config": {
+        "data_path": "D:\\GNR 650\\Assignment 1\\train",
+        "data_fraction": 1.0,
+        "sampling_mode": "uniform",
+        "train_frac": 0.8,
+        "val_frac": 0.1,
+        "test_frac": 0.1,
+        "split_seed": 42,
+        "image_size": 32,
+        "augment": true,
+        "patch_size": 8,
+        "embed_dim": 32,
+        "num_layers": 2,
+        "num_heads": 2,
+        "mlp_ratio": 2,
+        "lr": 0.001,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "optimizer_eps": 1e-08,
+        "warmup_steps": 5,
+        "min_lr": 0.0,
+        "batch_size": 16,
+        "epochs": 3,
+        "seed": 0,
+        "ckpt_dir": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0",
+        "ckpt_every": 10,
+        "resume": null,
+        "log_every": 20,
+        "experiment_name": "data_scaling",
+        "run_id": "frac100-uniform-seed0"
+    },
+    "paths": {
+        "output_directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0",
+        "dataset": "D:\\GNR 650\\Assignment 1\\train",
+        "config": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\config.json",
+        "resolved_config": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\resolved_config.json",
+        "metrics": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\metrics.jsonl",
+        "result": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\result.json",
+        "run_log": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\train.log",
+        "manifest": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\manifest.json"
+    },
+    "runtime": {
+        "started_at": "2026-08-30T10:16:24.957841+00:00",
+        "hostname": "Dheeraj",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python_version": "3.13.9",
+        "python_executable": "D:\\GNR 650\\work_repo\\assignment_1\\assignment_1_env\\Scripts\\python.exe",
+        "numpy_version": "2.5.2",
+        "compute_backend": "NumPy CPU",
+        "cpu_count": 32,
+        "working_directory": "D:\\GNR 650\\work_repo",
+        "command": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\data_scaling.py --config assignment_1/experiments/config/data_scaling_smoke.json --data-path D:\\GNR 650\\Assignment 1\\train"
+    },
+    "dataset": {
+        "path": "D:\\GNR 650\\Assignment 1\\train",
+        "total_images": 50000,
+        "number_of_classes": 100,
+        "class_names": [
+            "n01532829",
+            "n01558993",
+            "n01704323",
+            "n01749939",
+            "n01770081",
+            "n01843383",
+            "n01855672",
+            "n01910747",
+            "n01930112",
+            "n01981276",
+            "n02074367",
+            "n02089867",
+            "n02091244",
+            "n02091831",
+            "n02099601",
+            "n02101006",
+            "n02105505",
+            "n02108089",
+            "n02108551",
+            "n02108915",
+            "n02110063",
+            "n02110341",
+            "n02111277",
+            "n02113712",
+            "n02114548",
+            "n02116738",
+            "n02120079",
+            "n02129165",
+            "n02138441",
+            "n02165456",
+            "n02174001",
+            "n02219486",
+            "n02443484",
+            "n02457408",
+            "n02606052",
+            "n02687172",
+            "n02747177",
+            "n02795169",
+            "n02823428",
+            "n02871525",
+            "n02950826",
+            "n02966193",
+            "n02971356",
+            "n02981792",
+            "n03017168",
+            "n03047690",
+            "n03062245",
+            "n03075370",
+            "n03127925",
+            "n03146219",
+            "n03207743",
+            "n03220513",
+            "n03272010",
+            "n03337140",
+            "n03347037",
+            "n03400231",
+            "n03417042",
+            "n03476684",
+            "n03527444",
+            "n03535780",
+            "n03544143",
+            "n03584254",
+            "n03676483",
+            "n03770439",
+            "n03773504",
+            "n03775546",
+            "n03838899",
+            "n03854065",
+            "n03888605",
+            "n03908618",
+            "n03924679",
+            "n03980874",
+            "n03998194",
+            "n04067472",
+            "n04146614",
+            "n04149813",
+            "n04243546",
+            "n04251144",
+            "n04258138",
+            "n04275548",
+            "n04296562",
+            "n04389033",
+            "n04418357",
+            "n04435653",
+            "n04443257",
+            "n04509417",
+            "n04515003",
+            "n04522168",
+            "n04596742",
+            "n04604644",
+            "n04612504",
+            "n06794110",
+            "n07584110",
+            "n07613480",
+            "n07697537",
+            "n07747607",
+            "n09246464",
+            "n09256479",
+            "n13054560",
+            "n13133613"
+        ],
+        "selected_images": 50000,
+        "data_fraction": 1.0,
+        "sampling_mode": "uniform",
+        "split_seed": 42,
+        "train_images": 40000,
+        "validation_images": 5000,
+        "test_images": 5000,
+        "image_size": 32,
+        "channel_mean": [
+            0.47574156522750854,
+            0.45160651206970215,
+            0.4051058888435364
+        ],
+        "channel_std": [
+            0.2588515281677246,
+            0.2516746520996094,
+            0.26763081550598145
+        ]
+    },
+    "model": {
+        "class_name": "src.vit.ViT",
+        "image_size": 32,
+        "patch_size": 8,
+        "embed_dim": 32,
+        "num_layers": 2,
+        "num_heads": 2,
+        "mlp_ratio": 2,
+        "num_classes": 100,
+        "trainable_parameters": 27204,
+        "parameter_memory_bytes": 108816,
+        "sequence_length": 17,
+        "macs_per_sample": 417024,
+        "flops_per_sample": 882940,
+        "macs_per_batch": 6672384,
+        "flops_per_batch": 14127040
+    },
+    "optimizer": {
+        "class_name": "utility.optimizer.Adam",
+        "learning_rate": 0.001,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08
+    },
+    "scheduler": {
+        "class_name": "utility.lr_scheduler.WarmupCosineSchedule",
+        "warmup_steps": 5,
+        "total_steps": 7500,
+        "minimum_learning_rate": 0.0
+    },
+    "best_epoch": 3,
+    "best_train_accuracy": 0.1215,
+    "best_val_accuracy": 0.1212,
+    "test_loss": 3.818195488162413,
+    "test_accuracy": 0.1254,
+    "test_time_seconds": 25.7895827293396,
+    "total_training_time_seconds": 671.1941244602203,
+    "total_run_time_seconds": 785.6176481246948,
+    "checkpoints": [
+        {
+            "path": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\best.npz",
+            "size_bytes": 357972
+        },
+        {
+            "path": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\best.npz",
+            "size_bytes": 357972
+        },
+        {
+            "path": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\best.npz",
+            "size_bytes": 357972
+        },
+        {
+            "path": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0\\last.npz",
+            "size_bytes": 357972
+        }
+    ],
+    "history": {
+        "epoch": [
+            1,
+            2,
+            3
+        ],
+        "train_loss": [
+            4.232568312005616,
+            3.9324629222130127,
+            3.822405470397112
+        ],
+        "train_accuracy": [
+            0.0634,
+            0.1051,
+            0.1215
+        ],
+        "val_loss": [
+            4.022105494170197,
+            3.8767335388574864,
+            3.8234391499508287
+        ],
+        "val_accuracy": [
+            0.0912,
+            0.1132,
+            0.1212
+        ],
+        "epoch_training_time_seconds": [
+            222.65221858024597,
+            222.6107850074768,
+            225.93112087249756
+        ],
+        "samples_per_second": [
+            179.65237559752237,
+            179.6858135092445,
+            177.04510934805518
+        ],
+        "learning_rate": [
+            0.000750604758907504,
+            0.0002503025625419357,
+            0.0
+        ]
+    }
+}

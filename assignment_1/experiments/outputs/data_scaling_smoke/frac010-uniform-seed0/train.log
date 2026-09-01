@@ -1,0 +1,91 @@
+
+========================================================================================
+Run:                      frac010-uniform-seed0
+Started:                  2026-08-30T09:53:58.260895+00:00
+Output directory:         D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0
+Dataset path:             D:\GNR 650\Assignment 1\train
+Python executable:        D:\GNR 650\work_repo\assignment_1\assignment_1_env\Scripts\python.exe
+Compute backend:          NumPy CPU
+Config snapshot:          D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\config.json
+Resolved config:          D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\resolved_config.json
+Metrics stream:           D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\metrics.jsonl
+========================================================================================
+[data] indexing dataset from D:\GNR 650\Assignment 1\train
+[data] total=50000 selected=5000 classes=100 train=4000 validation=500 test=500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.4696023464202881, 0.44770532846450806, 0.39833760261535645] channel_std=[0.26235783100128174, 0.2531599998474121, 0.26700007915496826]
+[model] ViT image=32 patch=8 embed=32 layers=2 heads=2 mlp_ratio=2
+[model] trainable_parameters=27,204 parameter_memory=0.104 MiB
+[profile]
+  batch_size:        16
+  sequence_length:   17
+  parameters:        27,204 (27.204K)
+  MACs (total):      6,672,384 (6.672M)
+  FLOPs (total):     14,127,040 (14.127M)
+  MACs per sample:   417,024 (417.024K)
+  FLOPs per sample:  882,940 (882.940K)
+  
+  per-module (totals):
+    tokeniser: MACs=1.573M FLOPs=3.163M
+    encoder:   MACs=5.048M FLOPs=10.860M (2 blocks)
+    head:      MACs=51.200K FLOPs=104.000K
+[optimizer] Adam lr=1.000e-03 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=5 total_steps=750 min_lr=0.000e+00
+[training] epochs=3 batch_size=16 steps_per_epoch=250 total_steps=750 seed=0
+step 1      epoch 1/3 batch 1/250 loss 5.184328 accuracy 0.0000 lr 2.000e-04 sec/step 0.005 samples/sec 3064.5
+step 21     epoch 1/3 batch 21/250 loss 4.850675 accuracy 0.0030 lr 9.989e-04 sec/step 0.004 samples/sec 4142.3
+step 41     epoch 1/3 batch 41/250 loss 4.805097 accuracy 0.0030 lr 9.942e-04 sec/step 0.004 samples/sec 3722.1
+step 61     epoch 1/3 batch 61/250 loss 4.773353 accuracy 0.0051 lr 9.861e-04 sec/step 0.004 samples/sec 3694.0
+step 81     epoch 1/3 batch 81/250 loss 4.746975 accuracy 0.0054 lr 9.745e-04 sec/step 0.005 samples/sec 3427.8
+step 101    epoch 1/3 batch 101/250 loss 4.719537 accuracy 0.0087 lr 9.596e-04 sec/step 0.005 samples/sec 3475.9
+step 121    epoch 1/3 batch 121/250 loss 4.698623 accuracy 0.0114 lr 9.414e-04 sec/step 0.004 samples/sec 3764.5
+step 141    epoch 1/3 batch 141/250 loss 4.682188 accuracy 0.0120 lr 9.200e-04 sec/step 0.004 samples/sec 3896.7
+step 161    epoch 1/3 batch 161/250 loss 4.664238 accuracy 0.0144 lr 8.957e-04 sec/step 0.004 samples/sec 3624.8
+step 181    epoch 1/3 batch 181/250 loss 4.645070 accuracy 0.0148 lr 8.685e-04 sec/step 0.004 samples/sec 3711.2
+step 201    epoch 1/3 batch 201/250 loss 4.632203 accuracy 0.0177 lr 8.387e-04 sec/step 0.004 samples/sec 4010.3
+step 221    epoch 1/3 batch 221/250 loss 4.622267 accuracy 0.0184 lr 8.065e-04 sec/step 0.004 samples/sec 4002.7
+step 241    epoch 1/3 batch 241/250 loss 4.611932 accuracy 0.0202 lr 7.722e-04 sec/step 0.004 samples/sec 3809.3
+[validation] epoch=1 loss=4.461312 accuracy=0.0360 seconds=2.539
+[checkpoint] saved new best model: D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\best.npz (357972 bytes)
+[epoch] 1/3 train_loss=4.605735 train_accuracy=0.0208 seconds=21.117 samples/sec=189.4
+step 251    epoch 2/3 batch 1/250 loss 4.400895 accuracy 0.0000 lr 7.542e-04 sec/step 0.005 samples/sec 3387.5
+step 271    epoch 2/3 batch 21/250 loss 4.401188 accuracy 0.0357 lr 7.171e-04 sec/step 0.004 samples/sec 3841.6
+step 291    epoch 2/3 batch 41/250 loss 4.386985 accuracy 0.0518 lr 6.784e-04 sec/step 0.004 samples/sec 3862.4
+step 311    epoch 2/3 batch 61/250 loss 4.381802 accuracy 0.0523 lr 6.384e-04 sec/step 0.004 samples/sec 4241.8
+step 331    epoch 2/3 batch 81/250 loss 4.366211 accuracy 0.0548 lr 5.974e-04 sec/step 0.004 samples/sec 4008.9
+step 351    epoch 2/3 batch 101/250 loss 4.362565 accuracy 0.0507 lr 5.558e-04 sec/step 0.004 samples/sec 3840.5
+step 371    epoch 2/3 batch 121/250 loss 4.369065 accuracy 0.0506 lr 5.137e-04 sec/step 0.004 samples/sec 3828.9
+step 391    epoch 2/3 batch 141/250 loss 4.365269 accuracy 0.0496 lr 4.716e-04 sec/step 0.004 samples/sec 4005.8
+step 411    epoch 2/3 batch 161/250 loss 4.368383 accuracy 0.0485 lr 4.296e-04 sec/step 0.004 samples/sec 3830.2
+step 431    epoch 2/3 batch 181/250 loss 4.372317 accuracy 0.0470 lr 3.882e-04 sec/step 0.004 samples/sec 3945.5
+step 451    epoch 2/3 batch 201/250 loss 4.370009 accuracy 0.0448 lr 3.475e-04 sec/step 0.004 samples/sec 3791.7
+step 471    epoch 2/3 batch 221/250 loss 4.371663 accuracy 0.0441 lr 3.079e-04 sec/step 0.004 samples/sec 3576.9
+step 491    epoch 2/3 batch 241/250 loss 4.368983 accuracy 0.0454 lr 2.697e-04 sec/step 0.004 samples/sec 3971.2
+[validation] epoch=2 loss=4.359515 accuracy=0.0420 seconds=2.299
+[checkpoint] saved new best model: D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\best.npz (357972 bytes)
+[epoch] 2/3 train_loss=4.370665 train_accuracy=0.0455 seconds=19.624 samples/sec=203.8
+step 501    epoch 3/3 batch 1/250 loss 4.155401 accuracy 0.0625 lr 2.512e-04 sec/step 0.005 samples/sec 3258.2
+step 521    epoch 3/3 batch 21/250 loss 4.300038 accuracy 0.0476 lr 2.156e-04 sec/step 0.004 samples/sec 3843.6
+step 541    epoch 3/3 batch 41/250 loss 4.293338 accuracy 0.0549 lr 1.819e-04 sec/step 0.004 samples/sec 3830.2
+step 561    epoch 3/3 batch 61/250 loss 4.290673 accuracy 0.0645 lr 1.506e-04 sec/step 0.005 samples/sec 3093.3
+step 581    epoch 3/3 batch 81/250 loss 4.295120 accuracy 0.0610 lr 1.217e-04 sec/step 0.004 samples/sec 3714.4
+step 601    epoch 3/3 batch 101/250 loss 4.281929 accuracy 0.0619 lr 9.549e-05 sec/step 0.004 samples/sec 3857.9
+step 621    epoch 3/3 batch 121/250 loss 4.290569 accuracy 0.0584 lr 7.217e-05 sec/step 0.004 samples/sec 3725.8
+step 641    epoch 3/3 batch 141/250 loss 4.289591 accuracy 0.0567 lr 5.189e-05 sec/step 0.004 samples/sec 3800.3
+step 661    epoch 3/3 batch 161/250 loss 4.293733 accuracy 0.0555 lr 3.480e-05 sec/step 0.004 samples/sec 3875.3
+step 681    epoch 3/3 batch 181/250 loss 4.290556 accuracy 0.0570 lr 2.102e-05 sec/step 0.004 samples/sec 3810.4
+step 701    epoch 3/3 batch 201/250 loss 4.289250 accuracy 0.0553 lr 1.064e-05 sec/step 0.004 samples/sec 3721.2
+step 721    epoch 3/3 batch 221/250 loss 4.290448 accuracy 0.0563 lr 3.734e-06 sec/step 0.004 samples/sec 3797.9
+step 741    epoch 3/3 batch 241/250 loss 4.291078 accuracy 0.0568 lr 3.600e-07 sec/step 0.004 samples/sec 3805.2
+[validation] epoch=3 loss=4.351494 accuracy=0.0400 seconds=2.274
+[epoch] 3/3 train_loss=4.287860 train_accuracy=0.0570 seconds=19.585 samples/sec=204.2
+[test] loading best validation checkpoint: D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\best.npz
+[test] loss=4.374642 accuracy=0.0440 images=500 seconds=2.497
+----------------------------------------------------------------------------------------
+Run completed:             2026-08-30T09:55:18.990310+00:00
+Total run time:            80.729 seconds
+Best validation accuracy: 0.042
+Test accuracy:            0.044
+Result summary:           D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\result.json
+Artifact manifest:        D:\GNR 650\work_repo\assignment_1\experiments\outputs\data_scaling_smoke\frac010-uniform-seed0\manifest.json
+========================================================================================

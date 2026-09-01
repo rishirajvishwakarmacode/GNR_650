@@ -1,0 +1,7 @@
+{
+    "status": "failed",
+    "timestamp": "2026-08-31T07:05:52.864744+00:00",
+    "run_id": "frac010-uniform-seed0",
+    "error_type": "ImportError",
+    "error": "DLL load failed while importing cublas: The specified module could not be found."
+}

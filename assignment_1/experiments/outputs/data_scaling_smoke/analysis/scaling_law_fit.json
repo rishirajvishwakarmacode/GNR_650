@@ -1,0 +1,5 @@
+{
+  "power_law_exponent": -0.035845757977193485,
+  "power_law_coefficient": 1.283003947853484,
+  "interpretation": "error ~= a * N^(-b). Larger |b| (more negative exponent) means accuracy gains saturate faster as data grows (diminishing returns); small |b| means the model is still in a data-hungry regime."
+}
