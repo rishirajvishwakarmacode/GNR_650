@@ -1,0 +1,514 @@
+[
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac010-uniform-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 0.1,
+            "sampling_mode": "uniform"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac010-uniform-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac010-random-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 0.1,
+            "sampling_mode": "random"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac010-random-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac025-uniform-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 0.25,
+            "sampling_mode": "uniform"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac025-uniform-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac025-random-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 0.25,
+            "sampling_mode": "random"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac025-random-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac050-uniform-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 0.5,
+            "sampling_mode": "uniform"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac050-uniform-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac050-random-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 0.5,
+            "sampling_mode": "random"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac050-random-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac100-uniform-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 1.0,
+            "sampling_mode": "uniform"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-uniform-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    },
+    {
+        "experiment": {
+            "name": "data_scaling",
+            "description": "Core Component 3: data-scaling sweep (fractions x sampling modes) with a small architecture and few epochs, for pipeline verification only.",
+            "output_dir": "assignment_1/experiments/outputs/data_scaling_smoke",
+            "run_id": "frac100-random-seed0"
+        },
+        "dataset": {
+            "path": "D:\\GNR 650\\Assignment 1\\train",
+            "image_size": 32,
+            "train_fraction": 0.8,
+            "validation_fraction": 0.1,
+            "test_fraction": 0.1,
+            "split_seed": 42,
+            "augment": true,
+            "fraction": 1.0,
+            "sampling_mode": "random"
+        },
+        "model": {
+            "patch_size": 8,
+            "embed_dim": 32,
+            "num_layers": 2,
+            "num_heads": 2,
+            "mlp_ratio": 2
+        },
+        "optimizer": {
+            "learning_rate": 0.001,
+            "beta1": 0.9,
+            "beta2": 0.999,
+            "epsilon": 1e-08
+        },
+        "scheduler": {
+            "warmup_steps": 5,
+            "minimum_learning_rate": 0.0
+        },
+        "training": {
+            "batch_size": 16,
+            "epochs": 3,
+            "seed": 0
+        },
+        "checkpoint": {
+            "every_epochs": 10,
+            "directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling_smoke\\frac100-random-seed0",
+            "resume": null
+        },
+        "logging": {
+            "step_every": 20
+        },
+        "sweep": {
+            "fractions": [
+                0.1,
+                0.25,
+                0.5,
+                1.0
+            ],
+            "sampling_modes": [
+                "uniform",
+                "random"
+            ],
+            "seeds": [
+                0
+            ]
+        }
+    }
+]

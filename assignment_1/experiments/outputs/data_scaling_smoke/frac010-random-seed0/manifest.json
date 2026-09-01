@@ -1,0 +1,34 @@
+{
+    "run_id": "frac010-random-seed0",
+    "created_at": "2026-08-30T09:56:39.386398+00:00",
+    "artifacts": [
+        {
+            "path": "best.npz",
+            "size_bytes": 357972
+        },
+        {
+            "path": "config.json",
+            "size_bytes": 1674
+        },
+        {
+            "path": "last.npz",
+            "size_bytes": 357972
+        },
+        {
+            "path": "metrics.jsonl",
+            "size_bytes": 14773
+        },
+        {
+            "path": "resolved_config.json",
+            "size_bytes": 817
+        },
+        {
+            "path": "result.json",
+            "size_bytes": 11074
+        },
+        {
+            "path": "train.log",
+            "size_bytes": 7721
+        }
+    ]
+}

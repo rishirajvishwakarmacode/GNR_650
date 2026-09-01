@@ -1,0 +1,33 @@
+{
+    "experiment": "data_scaling",
+    "started_from_config": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\config\\data_scaling.json",
+    "completed_at": "2026-08-31T17:35:18.678415+00:00",
+    "number_of_runs": 1,
+    "fractions": [
+        0.1
+    ],
+    "sampling_modes": [
+        "uniform"
+    ],
+    "seeds": [
+        0
+    ],
+    "runs": [
+        {
+            "run_id": "frac010-uniform-seed0",
+            "status": "completed",
+            "data_fraction": 0.1,
+            "sampling_mode": "uniform",
+            "train_images": 4000,
+            "validation_images": 500,
+            "test_images": 500,
+            "best_epoch": 24,
+            "best_train_accuracy": 0.98825,
+            "best_validation_accuracy": 0.184,
+            "test_accuracy": 0.156,
+            "total_training_time_seconds": 36287.91208267212,
+            "total_run_time_seconds": 36951.375113248825,
+            "output_directory": "D:\\GNR 650\\work_repo\\assignment_1\\experiments\\outputs\\data_scaling\\frac010-uniform-seed0"
+        }
+    ]
+}
