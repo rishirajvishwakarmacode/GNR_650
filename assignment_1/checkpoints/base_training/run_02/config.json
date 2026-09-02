@@ -1,0 +1,50 @@
+{
+    "experiment": {
+        "name": "Base Model Training",
+        "run_id": "run_02"
+    },
+    "dataset": {
+        "path": "/janaki/common/rishiraj/train",
+        "image_size": 224,
+        "fraction": 1.0,
+        "sampling_mode": "uniform",
+        "train_fraction": 0.85,
+        "validation_fraction": 0.1,
+        "test_fraction": 0.05,
+        "split_seed": 42,
+        "augment": true
+    },
+    "model": {
+        "patch_size": 16,
+        "embed_dim": 384,
+        "num_layers": 6,
+        "num_heads": 4,
+        "mlp_ratio": 4
+    },
+    "optimizer": {
+        "learning_rate": 0.0003,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08
+    },
+    "scheduler": {
+        "warmup_steps": 500,
+        "minimum_learning_rate": 0.0
+    },
+    "training": {
+        "batch_size": 64,
+        "epochs": 50,
+        "seed": 0
+    },
+    "checkpoint": {
+        "directory": "assignment_1/checkpoints/base_training/run_02",
+        "every_epochs": 10,
+        "resume": null
+    },
+    "logging": {
+        "step_every": 10,
+        "run_log": "train.log",
+        "metrics_file": "metrics.jsonl",
+        "result_file": "result.json"
+    }
+}

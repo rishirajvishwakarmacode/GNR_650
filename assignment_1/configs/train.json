@@ -1,7 +1,7 @@
 {
     "experiment": {
         "name": "Base Model Training",
-        "run_id": "run_02"
+        "run_id": "run_03"
     },
     "dataset": {
         "path": null,
@@ -37,7 +37,7 @@
         "seed": 0
     },
     "checkpoint": {
-        "directory": "checkpoints/base_training/run_02",
+        "directory": "assignment_1/checkpoints/base_training/run_02",
         "every_epochs": 10,
         "resume": null
     },
