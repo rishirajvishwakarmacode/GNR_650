@@ -59,6 +59,7 @@ def parse_args(argv=None):
     parser.add_argument("--resume", default=None)
     parser.add_argument("--augment", action="store_true", default=True)
     parser.add_argument("--no-augment", dest="augment", action="store_false")
+    parser.add_argument("--run-id", default=os.environ.get("SLURM_JOB_ID"),)
     return parser.parse_args(argv)
 
 

@@ -6,3 +6,4 @@ __pycache__
 assignment_1/assignment_1_env
 assignment_1/assignment_1_env/
 *.npz
+jobs/*

@@ -20,6 +20,11 @@ def main():
         config = json.load(f)
 
     config.setdefault("dataset", {})["path"] = args.data_path
+    job_id = os.environ.get("SLURM_JOB_ID")
+    if job_id:
+        config.setdefault("experiment", {})["run_id"] = job_id
+        checkpoint = config.setdefault("checkpoint", {})
+        checkpoint["directory"] = os.path.join(checkpoint["directory"], job_id)
 
     train(config)
 
