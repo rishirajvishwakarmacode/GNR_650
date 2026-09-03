@@ -10,6 +10,7 @@ sys.path.insert(0, _here)
 sys.path.insert(0, os.path.join(_here, "src"))
 
 import numpy as np
+from huggingface_hub import hf_hub_download
 
 from src.vit import ViT
 from utility.checkpoint import load_checkpoint
@@ -19,12 +20,19 @@ from utility.metrics import accuracy_count
 from utility.optimizer import Adam, collect_modules
 from utility.profile import profile_model, format_profile
 
+def load_weights_hf(model, repo_id = "RishirajVishwakarma/GNR_650_assignment_1_model_1", filename="best_384_6.npz", token=None):
+    print(f"[load_weights_hf] downloading {filename} from {repo_id} \n")
+    local_path = hf_hub_download(repo_id=repo_id, filename=filename, token=token) if token else hf_hub_download(repo_id=repo_id, filename=filename)
+    print(f"[load_weights_hf] loading checkpoint {local_path} \n")
+    optimizer = Adam(collect_modules(model), lr=0.0)
+    epoch, step, best_val_acc = load_checkpoint(local_path, model, optimizer)
+    print(f"[load_weights_hf] best_val_acc={best_val_acc}")
+    return epoch, step, best_val_acc
+
 
 def load_training_metadata(checkpoint_path, config_override=None, result_override=None):
-    ckpt_dir = Path(checkpoint_path).parent
-
-    config_path = Path(config_override) if config_override else (ckpt_dir / "test_config.json")
-    result_path = Path(result_override) if result_override else (ckpt_dir / "test_result.json")
+    config_path = os.path.join(_here, "test_config.json")
+    result_path = os.makedirs(os.path.join(_here, "results"), exist_ok=True)
 
     if not config_path.exists():
         raise FileNotFoundError(
@@ -104,10 +112,7 @@ def main():
 
     model = build_model(flat_config, num_classes)
 
-    optimizer = Adam(collect_modules(model), lr=0.0)
-    print(f"[eval] loading checkpoint {args.checkpoint}")
-    epoch, step, best_val_acc = load_checkpoint(args.checkpoint, model, optimizer)
-    print(f"[eval] loaded epoch={epoch} step={step} best_val_acc={best_val_acc}")
+    epoch, step, best_val_acc = load_weights_hf(model)
 
     profile = profile_model(model, batch_size=args.batch_size)
     print("[profile]")

@@ -16,7 +16,7 @@
     },
     "model": {
         "patch_size": 16,
-        "embed_dim": 384,
+        "embed_dim": 512,
         "num_layers": 6,
         "num_heads": 4,
         "mlp_ratio": 4
@@ -32,13 +32,13 @@
         "minimum_learning_rate": 0.0
     },
     "training": {
-        "batch_size": 64,
-        "epochs": 50,
+        "batch_size": 128,
+        "epochs": 35,
         "seed": 0
     },
     "checkpoint": {
-        "directory": "assignment_1/checkpoints/base_training/run_02",
-        "every_epochs": 10,
+        "directory": "assignment_1/checkpoints/base_training/run_05",
+        "every_epochs": 16,
         "resume": null
     },
     "logging": {
