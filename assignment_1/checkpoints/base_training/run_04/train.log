@@ -1,0 +1,42 @@
+
+========================================================================================
+Run:                      run_03
+Started:                  2026-09-02T20:10:12.832990+00:00
+Output directory:         /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/run_04
+Dataset path:             /janaki/common/rishiraj/train
+Python executable:        /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/assignment_1_env/bin/python3
+Compute backend:          CuPy
+Config snapshot:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/run_04/config.json
+Resolved config:          /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/run_04/resolved_config.json
+Metrics stream:           /users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/run_04/metrics.jsonl
+========================================================================================
+[data] indexing dataset from /janaki/common/rishiraj/train
+[data] total=50000 selected=50000 classes=100 train=42500 validation=5000 test=2500
+[data] computing normalization statistics on the training split
+[data] channel_mean=[0.4747083783149719, 0.4499645233154297, 0.4023585319519043] channel_std=[0.27944064140319824, 0.2695617079734802, 0.28477683663368225]
+[model] ViT image=224 patch=16 embed=384 layers=6 heads=4 mlp_ratio=4
+[model] trainable_parameters=11,057,380 parameter_memory=42.181 MiB
+[profile]
+  batch_size:        64
+  sequence_length:   197
+  parameters:        11,057,380 (11.057M)
+  MACs (total):      149,004,091,392 (149.004G)
+  FLOPs (total):     299,939,306,752 (299.939G)
+  MACs per sample:   2,328,188,928 (2.328G)
+  FLOPs per sample:  4,686,551,668 (4.687G)
+  
+  per-module (totals):
+    tokeniser: MACs=3.699G FLOPs=7.408G
+    encoder:   MACs=145.302G FLOPs=292.526G (6 blocks)
+    head:      MACs=2.458M FLOPs=4.922M
+[optimizer] Adam lr=3.000e-04 betas=(0.9, 0.999) epsilon=1.0e-08
+[scheduler] WarmupCosine warmup_steps=500 total_steps=33250 min_lr=0.000e+00
+[training] epochs=50 batch_size=64 steps_per_epoch=665 total_steps=33250 seed=0
+step 1      epoch 1/50 batch 1/665 loss 5.372719 accuracy 0.0156 lr 6.000e-07 sec/step 1.279 samples/sec 50.0
+step 11     epoch 1/50 batch 11/665 loss 5.406121 accuracy 0.0128 lr 6.600e-06 sec/step 0.960 samples/sec 66.7
+step 21     epoch 1/50 batch 21/665 loss 5.226781 accuracy 0.0119 lr 1.260e-05 sec/step 0.962 samples/sec 66.5
+step 31     epoch 1/50 batch 31/665 loss 5.099840 accuracy 0.0166 lr 1.860e-05 sec/step 0.962 samples/sec 66.5
+step 41     epoch 1/50 batch 41/665 loss 5.014954 accuracy 0.0175 lr 2.460e-05 sec/step 0.961 samples/sec 66.6
+step 51     epoch 1/50 batch 51/665 loss 4.907471 accuracy 0.0221 lr 3.060e-05 sec/step 0.963 samples/sec 66.5
+step 61     epoch 1/50 batch 61/665 loss 4.832843 accuracy 0.0261 lr 3.660e-05 sec/step 0.963 samples/sec 66.4
+step 71     epoch 1/50 batch 71/665 loss 4.781991 accuracy 0.0282 lr 4.260e-05 sec/step 0.962 samples/sec 66.5

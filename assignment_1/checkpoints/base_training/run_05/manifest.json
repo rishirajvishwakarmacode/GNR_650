@@ -1,0 +1,42 @@
+{
+    "run_id": "run_03",
+    "created_at": "2026-09-03T11:17:35.172163+00:00",
+    "artifacts": [
+        {
+            "path": "best.npz",
+            "size_bytes": 233620740
+        },
+        {
+            "path": "config.json",
+            "size_bytes": 1174
+        },
+        {
+            "path": "epoch_16.npz",
+            "size_bytes": 233620740
+        },
+        {
+            "path": "epoch_32.npz",
+            "size_bytes": 233620740
+        },
+        {
+            "path": "last.npz",
+            "size_bytes": 233620740
+        },
+        {
+            "path": "metrics.jsonl",
+            "size_bytes": 399451
+        },
+        {
+            "path": "resolved_config.json",
+            "size_bytes": 879
+        },
+        {
+            "path": "result.json",
+            "size_bytes": 20495
+        },
+        {
+            "path": "train.log",
+            "size_bytes": 144576
+        }
+    ]
+}
