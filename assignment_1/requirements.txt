@@ -3,3 +3,4 @@ pillow
 matplotlib
 pandas
 seaborn
+huggingface-hub
