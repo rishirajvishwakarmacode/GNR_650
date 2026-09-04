@@ -35,7 +35,7 @@ void softmax_fwd_kernel(const float* __restrict__ x,
     const float* xr = x + row * N;
     float* yr = y + row * N;
 
-    float thread_max = -INFINITY;
+    float thread_max = __int_as_float(0xff800000);
     for (int i = tid; i < N; i += bs) {
         thread_max = fmaxf(thread_max, xr[i]);
     }
