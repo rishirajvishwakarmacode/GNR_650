@@ -11,9 +11,11 @@ sys.path.insert(0, os.path.join(_here, "src"))
 
 import train as _train_module
 from src.vit_fused import ViTFused
+from utility.dataloader_fast import PrefetchDataLoader
 
 
 _train_module.ViT = ViTFused
+_train_module.DataLoader = PrefetchDataLoader
 
 
 def main():
