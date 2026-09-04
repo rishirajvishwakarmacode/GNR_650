@@ -20,15 +20,15 @@
     "warmup_steps": 500,
     "min_lr": 0.0,
     "batch_size": 128,
-    "epochs": 35,
+    "epochs": 50,
     "seed": 0,
     "ckpt_dir": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/run_05",
     "ckpt_every": 16,
-    "resume": null,
+    "resume": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/run_05/last.npz",
     "log_every": 10,
-    "run_log": "train.log",
-    "metrics_file": "metrics.jsonl",
-    "result_file": "result.json",
+    "run_log": "train2.log",
+    "metrics_file": "metrics2.jsonl",
+    "result_file": "result2.json",
     "experiment_name": "Base Model Training",
-    "run_id": "run_03"
+    "run_id": "run_05"
 }
