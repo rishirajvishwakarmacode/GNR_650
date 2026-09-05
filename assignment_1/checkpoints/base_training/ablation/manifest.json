@@ -1,0 +1,34 @@
+{
+    "run_id": "bonus_3",
+    "created_at": "2026-09-05T13:28:40.499891+00:00",
+    "artifacts": [
+        {
+            "path": "best.npz",
+            "size_bytes": 18513936
+        },
+        {
+            "path": "config.json",
+            "size_bytes": 1164
+        },
+        {
+            "path": "last.npz",
+            "size_bytes": 18513936
+        },
+        {
+            "path": "metrics.jsonl",
+            "size_bytes": 34921
+        },
+        {
+            "path": "resolved_config.json",
+            "size_bytes": 869
+        },
+        {
+            "path": "result.json",
+            "size_bytes": 11104
+        },
+        {
+            "path": "train.log",
+            "size_bytes": 15157
+        }
+    ]
+}

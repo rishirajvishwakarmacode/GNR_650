@@ -17,7 +17,7 @@
     "model": {
         "patch_size": 16,
         "embed_dim": 384,
-        "num_layers": 6,
+        "num_layers": 8,
         "num_heads": 4,
         "mlp_ratio": 4
     },
@@ -37,7 +37,7 @@
         "seed": 0
     },
     "checkpoint": {
-        "directory": "assignment_1/checkpoints/base_training/run_08_fused_run",
+        "directory": "assignment_1/checkpoints/base_training/run_10_384_8",
         "every_epochs": 25,
         "resume": null
     },
