@@ -2,7 +2,7 @@ from huggingface_hub import HfApi
 import os
  
 
-token = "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"
+token = ""
 current_directory = os.path.dirname(os.path.abspath(__file__))
 
 api = HfApi()
