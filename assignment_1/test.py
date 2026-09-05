@@ -1,6 +1,8 @@
+import os
+os.environ.setdefault("CUPY_TF32", "1")
+
 import argparse
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -12,7 +14,7 @@ sys.path.insert(0, os.path.join(_here, "src"))
 import numpy as np
 from huggingface_hub import hf_hub_download
 
-from src.vit import ViT
+from src.vit_fused import ViTFused
 from utility.checkpoint import load_checkpoint
 from utility.config import flatten_training_config
 from utility.dataloader import ImageFolderDataset, DataLoader
@@ -23,7 +25,7 @@ from utility.profile import profile_model, format_profile
 
 BATCH_SIZE = 32
 HF_REPO_ID = "RishirajVishwakarma/GNR_650_assignment_1_model_1"
-HF_CHECKPOINT_FILENAME = "best_384_6.npz"
+HF_CHECKPOINT_FILENAME = "best_384_6_fused.npz"
 TEST_CONFIG_PATH = Path(_here) / "test_config.json"
 
 
@@ -43,9 +45,7 @@ def load_weights_hf(model, repo_id=HF_REPO_ID, filename=HF_CHECKPOINT_FILENAME, 
 
 def load_test_config():
     if not TEST_CONFIG_PATH.exists():
-        raise FileNotFoundError(
-            f"Missing bundled test config at {TEST_CONFIG_PATH}"
-        )
+        raise FileNotFoundError(f"Missing bundled test config at {TEST_CONFIG_PATH}")
     with open(TEST_CONFIG_PATH, "r", encoding="utf-8") as f:
         raw_config = json.load(f)
 
@@ -53,9 +53,7 @@ def load_test_config():
     dataset_section = raw_config.get("dataset", {})
 
     if "channel_mean" not in dataset_section or "channel_std" not in dataset_section:
-        raise RuntimeError(
-            "test_config.json must contain dataset.channel_mean and dataset.channel_std"
-        )
+        raise RuntimeError("test_config.json must contain dataset.channel_mean and dataset.channel_std")
     mean = np.array(dataset_section["channel_mean"], dtype=np.float32)
     std = np.array(dataset_section["channel_std"], dtype=np.float32)
 
@@ -67,7 +65,7 @@ def load_test_config():
 
 
 def build_model(flat_config, num_classes):
-    return ViT(
+    return ViTFused(
         img_size=flat_config["image_size"],
         patch_size=flat_config["patch_size"],
         embed_dim=flat_config["embed_dim"],
@@ -80,7 +78,7 @@ def build_model(flat_config, num_classes):
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Evaluate a trained ViT checkpoint on a test dataset.")
+    parser = argparse.ArgumentParser(description="Evaluate a trained fused ViT checkpoint on a test dataset.")
     parser.add_argument("--test-path", required=True, help="Path to the test dataset (ImageFolder layout)")
     return parser.parse_args()
 
@@ -131,7 +129,7 @@ def main():
 
     print()
     print("=" * 72)
-    print(f"test_accuracy:            {100*accuracy:.2f}%")
+    print(f"test_accuracy:            {100 * accuracy:.2f}%")
     print(f"total_inference_time:     {elapsed:.3f} seconds")
     print(f"inference_throughput:     {throughput:.2f} samples/sec")
     print(f"trainable_parameters:     {profile['parameters']:,}")
