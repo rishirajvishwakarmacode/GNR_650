@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "name": "pruned_keep_25",
+    "run_id": "bonus_3"
+  },
+  "dataset": {
+    "path": "/janaki/common/rishiraj/train",
+    "image_size": 224,
+    "fraction": 0.3,
+    "sampling_mode": "uniform",
+    "train_fraction": 0.85,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.05,
+    "split_seed": 42,
+    "augment": true
+  },
+  "model": {
+    "patch_size": 16,
+    "embed_dim": 192,
+    "num_layers": 3,
+    "num_heads": 3,
+    "mlp_ratio": 1.0
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "warmup_steps": 500,
+    "minimum_learning_rate": 0.0
+  },
+  "training": {
+    "batch_size": 64,
+    "epochs": 5,
+    "seed": 0
+  },
+  "checkpoint": {
+    "directory": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_025",
+    "every_epochs": 25,
+    "resume": null
+  },
+  "logging": {
+    "step_every": 10,
+    "run_log": "train.log",
+    "metrics_file": "metrics.jsonl",
+    "result_file": "result.json"
+  }
+}

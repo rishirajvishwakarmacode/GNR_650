@@ -1,0 +1,51 @@
+{
+  "source_config": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/ablation/config.json",
+  "source_checkpoint": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/base_training/ablation/best.npz",
+  "variants": [
+    {
+      "keep_ratio": 0.9,
+      "original_hidden_dim": 768,
+      "new_hidden_dim": 691,
+      "new_mlp_ratio": 3.5989583333333335,
+      "checkpoint_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_090/pruned.npz",
+      "config_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_090/config.json",
+      "checkpoint_size_bytes": 5816168
+    },
+    {
+      "keep_ratio": 0.75,
+      "original_hidden_dim": 768,
+      "new_hidden_dim": 576,
+      "new_mlp_ratio": 3.0,
+      "checkpoint_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_075/pruned.npz",
+      "config_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_075/config.json",
+      "checkpoint_size_bytes": 5284868
+    },
+    {
+      "keep_ratio": 0.5,
+      "original_hidden_dim": 768,
+      "new_hidden_dim": 384,
+      "new_mlp_ratio": 2.0,
+      "checkpoint_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_050/pruned.npz",
+      "config_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_050/config.json",
+      "checkpoint_size_bytes": 4397828
+    },
+    {
+      "keep_ratio": 0.25,
+      "original_hidden_dim": 768,
+      "new_hidden_dim": 192,
+      "new_mlp_ratio": 1.0,
+      "checkpoint_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_025/pruned.npz",
+      "config_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_025/config.json",
+      "checkpoint_size_bytes": 3510788
+    },
+    {
+      "keep_ratio": 0.1,
+      "original_hidden_dim": 768,
+      "new_hidden_dim": 77,
+      "new_mlp_ratio": 0.4010416666666667,
+      "checkpoint_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_010/pruned.npz",
+      "config_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_010/config.json",
+      "checkpoint_size_bytes": 2979488
+    }
+  ]
+}

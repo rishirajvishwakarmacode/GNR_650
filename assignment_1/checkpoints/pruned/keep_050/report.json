@@ -1,0 +1,9 @@
+{
+  "keep_ratio": 0.5,
+  "original_hidden_dim": 768,
+  "new_hidden_dim": 384,
+  "new_mlp_ratio": 2.0,
+  "checkpoint_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_050/pruned.npz",
+  "config_path": "/users/student/pg/pg25/rishiraj/project/GNR_650/assignment_1/checkpoints/pruned/keep_050/config.json",
+  "checkpoint_size_bytes": 4397828
+}

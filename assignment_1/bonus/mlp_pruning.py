@@ -5,8 +5,8 @@ import os
 import sys
 from pathlib import Path
 
-_here = os.path.dirname(os.path.abspath(__file__))
-_assignment_root = os.path.dirname(_here)
+_here = os.path.dirname(os.path.abspath(__file__)) #bonus
+_assignment_root = os.path.dirname(_here) #assignment_1
 sys.path.insert(0, _assignment_root)
 sys.path.insert(0, os.path.join(_assignment_root, "src"))
 
@@ -152,46 +152,34 @@ def prune_and_save(source_model, source_config, source_flat, num_classes, keep_r
     )
     return report
 
-
-def parse_args():
-    p = argparse.ArgumentParser(description="Structural MLP pruning for a fused ViT.")
-    p.add_argument("--config", required=True, help="Path to training config.json")
-    p.add_argument("--checkpoint", required=True, help="Path to trained checkpoint .npz")
-    p.add_argument(
-        "--output-dir",
-        default=str(Path(_assignment_root) / "checkpoints" / "pruned"),
-        help="Directory where pruned variants are written",
-    )
-    p.add_argument("--keep-ratios", nargs="+", type=float, default=[0.75, 0.5, 0.25])
-    return p.parse_args()
-
-
 def main():
-    args = parse_args()
-
-    print(f"[prune] source config:     {args.config}")
-    print(f"[prune] source checkpoint: {args.checkpoint}")
-    print(f"[prune] output directory:  {args.output_dir}")
-    print(f"[prune] keep ratios:       {args.keep_ratios}")
+    data_path = "/janaki/common/rishiraj/train"
+    config_file_path = Path(_assignment_root) / "checkpoints" / "base_training" / "ablation" / "config.json"
+    checkpoint_file_path = Path(_assignment_root) / "checkpoints" / "base_training" / "ablation" / "best.npz"
+    output_dir_path = Path(_assignment_root) / "checkpoints" / "pruned"
+    keep_ratios_list = [0.9, 0.75, 0.5, 0.25, 0.1]
+    print(f"[prune] source config:     {config_file_path}")
+    print(f"[prune] source checkpoint: {checkpoint_file_path}")
+    print(f"[prune] output directory:  {output_dir_path}")
+    print(f"[prune] keep ratios:       {keep_ratios_list}")
     print()
 
-    source_model, source_config, source_flat, num_classes = load_source(args.config, args.checkpoint)
+    source_model, source_config, source_flat, num_classes = load_source(config_file_path, checkpoint_file_path)
 
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir_path.mkdir(parents=True, exist_ok=True)
 
     reports = []
-    for keep_ratio in args.keep_ratios:
+    for keep_ratio in keep_ratios_list:
         reports.append(
-            prune_and_save(source_model, source_config, source_flat, num_classes, keep_ratio, output_dir)
+            prune_and_save(source_model, source_config, source_flat, num_classes, keep_ratio, output_dir_path)
         )
 
-    summary_path = output_dir / "summary.json"
+    summary_path = output_dir_path / "summary.json"
     with open(summary_path, "w", encoding="utf-8") as f:
         json.dump(
             {
-                "source_config": str(Path(args.config).resolve()),
-                "source_checkpoint": str(Path(args.checkpoint).resolve()),
+                "source_config": str(config_file_path.resolve()),
+                "source_checkpoint": str(checkpoint_file_path.resolve()),
                 "variants": reports,
             },
             f,
