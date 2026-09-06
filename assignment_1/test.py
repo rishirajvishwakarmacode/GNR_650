@@ -23,7 +23,7 @@ from utility.optimizer import Adam, collect_modules
 from utility.profile import profile_model, format_profile
 
 
-BATCH_SIZE = 32
+BATCH_SIZE = 64
 HF_REPO_ID = "RishirajVishwakarma/GNR_650_assignment_1_model_1"
 HF_CHECKPOINT_FILENAME = "best_384_6_fused.npz"
 TEST_CONFIG_PATH = Path(_here) / "test_config.json"

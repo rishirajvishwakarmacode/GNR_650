@@ -37,7 +37,7 @@
         "seed": 0
     },
     "checkpoint": {
-        "directory": "assignment_1/checkpoints/base_training/ablation",
+        "directory": "assignment_1/checkpoints/base_training/reproduce/ablation",
         "every_epochs": 25,
         "resume": null
     },

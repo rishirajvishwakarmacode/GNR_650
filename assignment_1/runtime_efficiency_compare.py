@@ -26,11 +26,11 @@ from utility.dataloader import ImageFolderDataset, DataLoader
 from utility.optimizer import Adam, collect_modules
 
 
-BASELINE_CHECKPOINT = Path(_here) / "checkpoints" / "base_training" / "baseline" / "best.npz"
-BASELINE_CONFIG    = Path(_here) / "checkpoints" / "base_training" / "baseline" / "config.json"
+BASELINE_CHECKPOINT = Path(_here) / "checkpoints" / "base_training" / "run_02" / "best.npz"
+BASELINE_CONFIG    = Path(_here) / "checkpoints" / "base_training" / "run_02" / "config.json"
 
-FUSED_CHECKPOINT   = Path(_here) / "checkpoints" / "base_training" / "ablation" / "best.npz"
-FUSED_CONFIG       = Path(_here) / "checkpoints" / "base_training" / "ablation" / "config.json"
+FUSED_CHECKPOINT   = Path(_here) / "checkpoints" / "base_training" / "run_08_fused_run" / "best.npz"
+FUSED_CONFIG       = Path(_here) / "checkpoints" / "base_training" / "run_08_fused_run" / "config.json"
 
 BATCH_SIZE = 1
 SUBSET_FRACTION = 0.1
