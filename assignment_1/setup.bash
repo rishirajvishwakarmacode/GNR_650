@@ -57,4 +57,6 @@ else
     fi
 fi
 
+echo "Please run source assignment/bin/activate to activate the created environment"
+
 echo "===============================Setup complete====================================="
