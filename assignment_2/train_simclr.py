@@ -142,6 +142,7 @@ def main():
         std=std,
         crop_scale=tuple(config["crop_scale"]),
         jitter_strength=config["jitter_strength"],
+        prefetch_factor=config.get("prefetch_factor", 4),
     )
     logger.info(f"dataset {len(loader.dataset)} images | {len(loader)} batches")
 

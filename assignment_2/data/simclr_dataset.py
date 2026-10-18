@@ -61,7 +61,8 @@ def build_simclr_dataloader(root, image_size=128, batch_size=256,
                             num_workers=8, mean=None, std=None,
                             crop_scale=(0.2, 1.0), jitter_strength=1.0,
                             shuffle=True, drop_last=True, pin_memory=True,
-                            persistent_workers=True, stats_cache="data/norm_stats.json"):
+                            persistent_workers=True, prefetch_factor=4,
+                            stats_cache="data/norm_stats.json"):
     """
     Build a DataLoader yielding ``(view1, view2)`` batches, each
     ``[batch_size, 3, image_size, image_size]``.
@@ -81,16 +82,18 @@ def build_simclr_dataloader(root, image_size=128, batch_size=256,
 
     dataset = UnlabelledImageDataset(root, transform=transform)
 
-    loader = DataLoader(
-        dataset,
+    loader_kwargs = dict(
         batch_size=batch_size,
         shuffle=shuffle,
         num_workers=num_workers,
         pin_memory=pin_memory,
         drop_last=drop_last,
-        persistent_workers=persistent_workers and num_workers > 0,
     )
-    return loader
+    if num_workers > 0:
+        loader_kwargs["persistent_workers"] = persistent_workers
+        loader_kwargs["prefetch_factor"] = prefetch_factor
+
+    return DataLoader(dataset, **loader_kwargs)
 
 
 if __name__ == "__main__":
