@@ -144,7 +144,9 @@ def main():
 
     print(json.dumps(result, indent=2))
     if args.output is not None:
-        Path(args.output).write_text(json.dumps(result, indent=2))
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
