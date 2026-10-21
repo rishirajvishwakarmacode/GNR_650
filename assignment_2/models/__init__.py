@@ -11,6 +11,12 @@ from models.resnet import (
 from models.model_stats import count_parameters, format_count
 from models.projection_head import ProjectionHead
 from models.simclr import SimCLRModel, build_encoder, build_simclr_model
+from models.moco import (
+    MoCoModel,
+    SplitBatchNorm,
+    build_moco_model,
+    convert_splitbn,
+)
 
 __all__ = [
     "BasicBlock",
@@ -25,4 +31,8 @@ __all__ = [
     "SimCLRModel",
     "build_encoder",
     "build_simclr_model",
+    "MoCoModel",
+    "SplitBatchNorm",
+    "build_moco_model",
+    "convert_splitbn",
 ]
