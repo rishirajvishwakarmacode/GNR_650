@@ -1,6 +1,6 @@
 # PyTorch CUDA 12.8 build index
 --extra-index-url https://download.pytorch.org/whl/cu128
 
-torch==2.8.0
+torch==2.8.0+cu128
 numpy==2.1.2
 pillow==11.0.0
