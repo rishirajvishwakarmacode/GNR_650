@@ -12,4 +12,5 @@ jobs/*
 
 assignment_2/agent
 assignment_2/results
+assignment_2/checkpoints
 .gitignore

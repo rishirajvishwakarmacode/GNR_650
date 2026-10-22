@@ -47,7 +47,8 @@ def _accuracy(logits, labels):
 
 def train_linear_classifier(train_feats, train_labels, val_feats, val_labels,
                             num_classes, epochs=100, lr=1e-3, weight_decay=0.0,
-                            batch_size=256, device="cpu", seed=0):
+                            batch_size=256, device="cpu", seed=0,
+                            standardize=True):
     device = torch.device(device)
     torch.manual_seed(seed)
 
@@ -61,6 +62,12 @@ def train_linear_classifier(train_feats, train_labels, val_feats, val_labels,
     train_labels = train_labels.to(device)
     val_feats = val_feats.to(device)
     val_labels = val_labels.to(device)
+
+    if standardize:
+        mu = train_feats.mean(dim=0, keepdim=True)
+        sigma = train_feats.std(dim=0, keepdim=True).clamp_min(1e-6)
+        train_feats = (train_feats - mu) / sigma
+        val_feats = (val_feats - mu) / sigma
 
     n = train_feats.shape[0]
     best_val = 0.0

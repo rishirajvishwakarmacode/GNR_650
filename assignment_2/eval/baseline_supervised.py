@@ -66,6 +66,88 @@ def evaluate(model, loader, device):
     return correct / max(1, total)
 
 
+def train_baseline(data_root, encoder="resnet18", image_size=128, epochs=100,
+                   batch_size=128, lr=0.1, weight_decay=5e-4, momentum=0.9,
+                   warmup_epochs=5, val_frac=0.2, num_workers=4,
+                   device="cpu", seed=0, mean=None, std=None, verbose=True):
+    device = torch.device(device) if isinstance(device, str) else device
+    set_seed(seed)
+
+    if mean is None or std is None:
+        mean, std = load_or_compute_stats(
+            data_root, image_size=image_size,
+            cache_path="data/norm_stats_labelled.json")
+
+    train_tf = SupervisedTrainTransform(image_size, mean, std)
+    eval_tf = EvalTransform(image_size, mean, std)
+    train_ds = LabelledImageDataset(data_root, transform=train_tf)
+    eval_ds = LabelledImageDataset(data_root, transform=eval_tf)
+
+    train_idx, val_idx = stratified_split(
+        train_ds.targets, val_frac=val_frac, seed=seed)
+    num_classes = train_ds.num_classes
+
+    pin = device.type == "cuda"
+    train_loader = DataLoader(
+        Subset(train_ds, train_idx), batch_size=batch_size, shuffle=True,
+        num_workers=num_workers, pin_memory=pin, drop_last=True)
+    val_loader = DataLoader(
+        Subset(eval_ds, val_idx), batch_size=batch_size, shuffle=False,
+        num_workers=num_workers, pin_memory=pin)
+    train_eval_loader = DataLoader(
+        Subset(eval_ds, train_idx), batch_size=batch_size, shuffle=False,
+        num_workers=num_workers, pin_memory=pin)
+
+    model = SupervisedClassifier(build_encoder(encoder), num_classes).to(device)
+    total, trainable = count_parameters(model)
+    if verbose:
+        print(f"baseline backbone: {encoder} random init (Kaiming He normal, fan_out)")
+        print(f"params total {format_count(total)} trainable {format_count(trainable)}")
+
+    optimizer = torch.optim.SGD(
+        model.parameters(), lr=lr, momentum=momentum,
+        weight_decay=weight_decay, nesterov=True)
+    steps_per_epoch = len(train_loader)
+    scheduler = CosineWarmupScheduler(
+        optimizer, base_lr=lr,
+        warmup_steps=warmup_epochs * steps_per_epoch,
+        total_steps=epochs * steps_per_epoch)
+    criterion = nn.CrossEntropyLoss()
+
+    t0 = time.time()
+    best_val = 0.0
+    for epoch in range(epochs):
+        model.train()
+        for images, labels in train_loader:
+            images = images.to(device, non_blocking=True)
+            labels = labels.to(device, non_blocking=True)
+            logits = model(images)
+            loss = criterion(logits, labels)
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+            scheduler.step()
+
+        val_acc = evaluate(model, val_loader, device)
+        best_val = max(best_val, val_acc)
+        if verbose:
+            print(f"epoch {epoch} loss {loss.item():.4f} val_acc {val_acc:.4f} "
+                  f"best {best_val:.4f}")
+
+    final_train_acc = evaluate(model, train_eval_loader, device)
+    return {
+        "experiment": f"baseline_{encoder}_{image_size}",
+        "mode": "supervised_scratch",
+        "best_val_acc": best_val,
+        "final_train_acc": final_train_acc,
+        "num_classes": num_classes,
+        "image_size": image_size,
+        "train_size": len(train_idx),
+        "val_size": len(val_idx),
+        "elapsed": time.time() - t0,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description="Supervised-from-scratch baseline.")
     parser.add_argument("--data-root", required=True)
@@ -89,71 +171,13 @@ def main():
     else:
         device = torch.device(args.device)
 
-    set_seed(args.seed)
+    result = train_baseline(
+        data_root=args.data_root, encoder=args.encoder, image_size=args.image_size,
+        epochs=args.epochs, batch_size=args.batch_size, lr=args.lr,
+        weight_decay=args.weight_decay, momentum=args.momentum,
+        warmup_epochs=args.warmup_epochs, val_frac=args.val_frac,
+        num_workers=args.num_workers, device=device, seed=args.seed)
 
-    mean, std = load_or_compute_stats(
-        args.data_root, image_size=args.image_size,
-        cache_path="data/norm_stats_labelled.json")
-
-    train_tf = SupervisedTrainTransform(args.image_size, mean, std)
-    eval_tf = EvalTransform(args.image_size, mean, std)
-    train_ds = LabelledImageDataset(args.data_root, transform=train_tf)
-    val_ds = LabelledImageDataset(args.data_root, transform=eval_tf)
-
-    train_idx, val_idx = stratified_split(
-        train_ds.targets, val_frac=args.val_frac, seed=args.seed)
-    num_classes = train_ds.num_classes
-
-    pin = device.type == "cuda"
-    train_loader = DataLoader(
-        Subset(train_ds, train_idx), batch_size=args.batch_size, shuffle=True,
-        num_workers=args.num_workers, pin_memory=pin, drop_last=True)
-    val_loader = DataLoader(
-        Subset(val_ds, val_idx), batch_size=args.batch_size, shuffle=False,
-        num_workers=args.num_workers, pin_memory=pin)
-
-    model = SupervisedClassifier(build_encoder(args.encoder), num_classes).to(device)
-    total, trainable = count_parameters(model)
-    print(f"params total {format_count(total)} trainable {format_count(trainable)}")
-
-    optimizer = torch.optim.SGD(
-        model.parameters(), lr=args.lr, momentum=args.momentum,
-        weight_decay=args.weight_decay, nesterov=True)
-    steps_per_epoch = len(train_loader)
-    scheduler = CosineWarmupScheduler(
-        optimizer, base_lr=args.lr,
-        warmup_steps=args.warmup_epochs * steps_per_epoch,
-        total_steps=args.epochs * steps_per_epoch)
-    criterion = nn.CrossEntropyLoss()
-
-    t0 = time.time()
-    best_val = 0.0
-    for epoch in range(args.epochs):
-        model.train()
-        for images, labels in train_loader:
-            images = images.to(device, non_blocking=True)
-            labels = labels.to(device, non_blocking=True)
-            logits = model(images)
-            loss = criterion(logits, labels)
-            optimizer.zero_grad(set_to_none=True)
-            loss.backward()
-            optimizer.step()
-            scheduler.step()
-
-        val_acc = evaluate(model, val_loader, device)
-        best_val = max(best_val, val_acc)
-        print(f"epoch {epoch} loss {loss.item():.4f} val_acc {val_acc:.4f} "
-              f"best {best_val:.4f}")
-
-    result = {
-        "experiment": f"baseline_{args.encoder}_{args.image_size}",
-        "best_val_acc": best_val,
-        "num_classes": num_classes,
-        "image_size": args.image_size,
-        "train_size": len(train_idx),
-        "val_size": len(val_idx),
-        "elapsed": time.time() - t0,
-    }
     print(json.dumps(result, indent=2))
     if args.output is not None:
         out_path = Path(args.output)
