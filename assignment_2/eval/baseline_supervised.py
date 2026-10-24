@@ -26,12 +26,12 @@ from models.model_stats import count_parameters, format_count
 from utility.schedulers import CosineWarmupScheduler
 
 
-def build_encoder(name):
+def build_encoder(name, stem="cifar"):
     name = name.lower()
     if name in ("resnet18", "resnet18_custom"):
-        return resnet18_custom()
+        return resnet18_custom(stem=stem)
     if name in ("resnet34", "resnet34_custom"):
-        return resnet34_custom()
+        return resnet34_custom(stem=stem)
     raise ValueError(f"unknown encoder '{name}'")
 
 
@@ -69,7 +69,8 @@ def evaluate(model, loader, device):
 def train_baseline(data_root, encoder="resnet18", image_size=128, epochs=100,
                    batch_size=128, lr=0.1, weight_decay=5e-4, momentum=0.9,
                    warmup_epochs=5, val_frac=0.2, num_workers=4,
-                   device="cpu", seed=0, mean=None, std=None, verbose=True):
+                   device="cpu", seed=0, mean=None, std=None, verbose=True,
+                   stem="cifar"):
     device = torch.device(device) if isinstance(device, str) else device
     set_seed(seed)
 
@@ -98,10 +99,11 @@ def train_baseline(data_root, encoder="resnet18", image_size=128, epochs=100,
         Subset(eval_ds, train_idx), batch_size=batch_size, shuffle=False,
         num_workers=num_workers, pin_memory=pin)
 
-    model = SupervisedClassifier(build_encoder(encoder), num_classes).to(device)
+    model = SupervisedClassifier(build_encoder(encoder, stem=stem), num_classes).to(device)
     total, trainable = count_parameters(model)
     if verbose:
-        print(f"baseline backbone: {encoder} random init (Kaiming He normal, fan_out)")
+        print(f"baseline backbone: {encoder} stem {stem} random init "
+              f"(Kaiming He normal, fan_out)")
         print(f"params total {format_count(total)} trainable {format_count(trainable)}")
 
     optimizer = torch.optim.SGD(
@@ -152,6 +154,7 @@ def main():
     parser = argparse.ArgumentParser(description="Supervised-from-scratch baseline.")
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--encoder", default="resnet18")
+    parser.add_argument("--stem", default="cifar", choices=["cifar", "half", "imagenet"])
     parser.add_argument("--image-size", type=int, default=128)
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=128)
@@ -176,7 +179,8 @@ def main():
         epochs=args.epochs, batch_size=args.batch_size, lr=args.lr,
         weight_decay=args.weight_decay, momentum=args.momentum,
         warmup_epochs=args.warmup_epochs, val_frac=args.val_frac,
-        num_workers=args.num_workers, device=device, seed=args.seed)
+        num_workers=args.num_workers, device=device, seed=args.seed,
+        stem=args.stem)
 
     print(json.dumps(result, indent=2))
     if args.output is not None:

@@ -151,7 +151,9 @@ def main():
         proj_hidden_dim=config["proj_hidden_dim"],
         proj_out_dim=config["proj_out_dim"],
         zero_init_residual=config["zero_init_residual"],
+        stem=config.get("stem", "cifar"),
     ).to(device)
+    logger.info(f"encoder {config['encoder']} | stem {config.get('stem', 'cifar')}")
 
     total, trainable = count_parameters(model)
     enc_total, _ = count_parameters(model.encoder)

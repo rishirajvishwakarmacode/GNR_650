@@ -102,6 +102,7 @@ def main():
     ckpt = torch.load(args.ssl_checkpoint, map_location="cpu")
     image_size = ckpt["config"]["image_size"]
     encoder_name = ckpt["config"].get("encoder", "resnet18")
+    stem = ckpt["config"].get("stem", "cifar")
     del ckpt
 
     output_dir = Path(args.output_dir)
@@ -125,7 +126,7 @@ def main():
             weight_decay=args.baseline_weight_decay,
             warmup_epochs=args.baseline_warmup_epochs,
             val_frac=args.val_frac, num_workers=args.num_workers,
-            device=device, seed=seed, verbose=False)
+            device=device, seed=seed, verbose=False, stem=stem)
         print(f"  baseline best_val {baseline['best_val_acc']:.4f}")
 
         entry = {
@@ -147,6 +148,7 @@ def main():
         "setup": {
             "ssl_checkpoint": args.ssl_checkpoint,
             "encoder": encoder_name,
+            "stem": stem,
             "image_size": image_size,
             "seeds": args.seeds,
             "val_frac": args.val_frac,

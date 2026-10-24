@@ -122,6 +122,13 @@ class CustomResNet(nn.Module):
         residual branch starts as an identity mapping. This is a documented,
         opt-in strategy that often eases optimisation of deep residual nets and
         self-supervised training. Default False (standard BN init).
+    stem : str
+        ``"cifar"`` (default): 3x3 stride-1 conv, no pooling -- no downsampling.
+        ``"half"``: 3x3 stride-1 conv + 3x3 stride-2 max-pool -- 2x downsampling.
+        ``"imagenet"``: 7x7 stride-2 conv + 3x3 stride-2 max-pool -- 4x
+        downsampling (the standard ResNet / SimCLRv2 stem for inputs > 32px).
+        The stem changes the state_dict only for ``"imagenet"`` (7x7 kernel), so
+        the stem must always be rebuilt from the checkpoint config.
 
     The forward pass maps ``[B, in_channels, H, W] -> [B, feature_dim]``. The same
     instance handles 128x128 and 160x160 inputs unchanged because the final
@@ -131,12 +138,16 @@ class CustomResNet(nn.Module):
     # Stage output widths are fixed by the conventional ResNet design.
     _stage_channels = (64, 128, 256, 512)
 
+    _stems = ("cifar", "half", "imagenet")
+
     def __init__(self, layers=(2, 2, 2, 2), in_channels=3, feature_dim=512,
-                 stem_channels=64, zero_init_residual=False):
+                 stem_channels=64, zero_init_residual=False, stem="cifar"):
         super().__init__()
 
         if len(layers) != 4:
             raise ValueError(f"`layers` must have 4 entries, got {len(layers)}")
+        if stem not in self._stems:
+            raise ValueError(f"`stem` must be one of {self._stems}, got '{stem}'")
 
         final_width = self._stage_channels[-1] * BasicBlock.expansion
         if feature_dim != final_width:
@@ -149,14 +160,20 @@ class CustomResNet(nn.Module):
         self.feature_dim = feature_dim
         self._layers = tuple(layers)
         self._zero_init_residual = zero_init_residual
+        self.stem_type = stem
 
-        # Stem: 3x3 conv, stride 1, no max-pool (keeps spatial detail for small images).
-        self.stem = nn.Sequential(
-            nn.Conv2d(in_channels, stem_channels, kernel_size=3,
-                      stride=1, padding=1, bias=False),
-            nn.BatchNorm2d(stem_channels),
-            nn.ReLU(inplace=True),
-        )
+        # Stem. "cifar": 3x3/s1, no pool. "half": + 3x3/s2 max-pool.
+        # "imagenet": 7x7/s2 conv + 3x3/s2 max-pool.
+        if stem == "imagenet":
+            stem_conv = nn.Conv2d(in_channels, stem_channels, kernel_size=7,
+                                  stride=2, padding=3, bias=False)
+        else:
+            stem_conv = nn.Conv2d(in_channels, stem_channels, kernel_size=3,
+                                  stride=1, padding=1, bias=False)
+        stem_layers = [stem_conv, nn.BatchNorm2d(stem_channels), nn.ReLU(inplace=True)]
+        if stem in ("half", "imagenet"):
+            stem_layers.append(nn.MaxPool2d(kernel_size=3, stride=2, padding=1))
+        self.stem = nn.Sequential(*stem_layers)
 
         # Residual stages. Stage 1 keeps resolution; stages 2-4 downsample by 2.
         self._in_channels = stem_channels
