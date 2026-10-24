@@ -1,0 +1,183 @@
+{
+  "setup": {
+    "ssl_checkpoint": "/users/student/pg/pg25/rishiraj/GNR_650/assignment_2/checkpoints/encoder_final.pt",
+    "encoder": "resnet18",
+    "image_size": 128,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "val_frac": 0.1,
+    "shared": "same backbone, same linear head, same stratified split (seed, val_frac), same image_size, same noisy labels",
+    "probe_normalization": "SSL encoder's native mean/std (from checkpoint)",
+    "baseline_normalization": "labelled-data mean/std (from-scratch setup)",
+    "probe": {
+      "epochs": 50,
+      "lr": 0.001,
+      "batch_size": 256,
+      "feature_standardization": true
+    },
+    "baseline": {
+      "epochs": 50,
+      "optimizer": "sgd_nesterov",
+      "lr": 0.1,
+      "weight_decay": 0.0005,
+      "warmup_epochs": 5,
+      "batch_size": 128,
+      "init": "random (Kaiming He normal, fan_out)"
+    }
+  },
+  "ssl_frozen_probe_val_acc": {
+    "mean": 0.3515625,
+    "std": 0.019918044974971814,
+    "min": 0.3203125,
+    "max": 0.3671875
+  },
+  "supervised_scratch_val_acc": {
+    "mean": 0.140625,
+    "std": 0.014615849167085708,
+    "min": 0.125,
+    "max": 0.15625
+  },
+  "ssl_minus_baseline_pp": {
+    "mean": 21.09375,
+    "std": 2.1395412402545553,
+    "min": 18.75,
+    "max": 24.21875
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "ssl_frozen_probe": {
+        "experiment": "simclr_a_128",
+        "mode": "ssl_frozen_probe",
+        "best_val_acc": 0.359375,
+        "final_train_acc": 0.8319112658500671,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 22.493215322494507
+      },
+      "supervised_scratch": {
+        "experiment": "baseline_resnet18_128",
+        "mode": "supervised_scratch",
+        "best_val_acc": 0.1484375,
+        "final_train_acc": 0.9914675767918089,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 235.50469541549683
+      },
+      "ssl_minus_baseline_pp": 21.09375
+    },
+    {
+      "seed": 1,
+      "ssl_frozen_probe": {
+        "experiment": "simclr_a_128",
+        "mode": "ssl_frozen_probe",
+        "best_val_acc": 0.34375,
+        "final_train_acc": 0.8191125988960266,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 4.7957398891448975
+      },
+      "supervised_scratch": {
+        "experiment": "baseline_resnet18_128",
+        "mode": "supervised_scratch",
+        "best_val_acc": 0.15625,
+        "final_train_acc": 0.9872013651877133,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 232.17421412467957
+      },
+      "ssl_minus_baseline_pp": 18.75
+    },
+    {
+      "seed": 2,
+      "ssl_frozen_probe": {
+        "experiment": "simclr_a_128",
+        "mode": "ssl_frozen_probe",
+        "best_val_acc": 0.3671875,
+        "final_train_acc": 0.8267917633056641,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 5.138162136077881
+      },
+      "supervised_scratch": {
+        "experiment": "baseline_resnet18_128",
+        "mode": "supervised_scratch",
+        "best_val_acc": 0.125,
+        "final_train_acc": 0.985494880546075,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 265.3477838039398
+      },
+      "ssl_minus_baseline_pp": 24.21875
+    },
+    {
+      "seed": 3,
+      "ssl_frozen_probe": {
+        "experiment": "simclr_a_128",
+        "mode": "ssl_frozen_probe",
+        "best_val_acc": 0.3203125,
+        "final_train_acc": 0.8242320418357849,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 5.396171569824219
+      },
+      "supervised_scratch": {
+        "experiment": "baseline_resnet18_128",
+        "mode": "supervised_scratch",
+        "best_val_acc": 0.125,
+        "final_train_acc": 0.9914675767918089,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 244.28075313568115
+      },
+      "ssl_minus_baseline_pp": 19.53125
+    },
+    {
+      "seed": 4,
+      "ssl_frozen_probe": {
+        "experiment": "simclr_a_128",
+        "mode": "ssl_frozen_probe",
+        "best_val_acc": 0.3671875,
+        "final_train_acc": 0.8284982442855835,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 5.375039339065552
+      },
+      "supervised_scratch": {
+        "experiment": "baseline_resnet18_128",
+        "mode": "supervised_scratch",
+        "best_val_acc": 0.1484375,
+        "final_train_acc": 0.9863481228668942,
+        "num_classes": 50,
+        "image_size": 128,
+        "train_size": 1172,
+        "val_size": 128,
+        "elapsed": 231.15894675254822
+      },
+      "ssl_minus_baseline_pp": 21.875
+    }
+  ]
+}

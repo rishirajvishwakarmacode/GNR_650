@@ -1,0 +1,26 @@
+{
+  "seed": 0,
+  "ssl_frozen_probe": {
+    "experiment": "simclr_a_128",
+    "mode": "ssl_frozen_probe",
+    "best_val_acc": 0.359375,
+    "final_train_acc": 0.8319112658500671,
+    "num_classes": 50,
+    "image_size": 128,
+    "train_size": 1172,
+    "val_size": 128,
+    "elapsed": 22.493215322494507
+  },
+  "supervised_scratch": {
+    "experiment": "baseline_resnet18_128",
+    "mode": "supervised_scratch",
+    "best_val_acc": 0.1484375,
+    "final_train_acc": 0.9914675767918089,
+    "num_classes": 50,
+    "image_size": 128,
+    "train_size": 1172,
+    "val_size": 128,
+    "elapsed": 235.50469541549683
+  },
+  "ssl_minus_baseline_pp": 21.09375
+}

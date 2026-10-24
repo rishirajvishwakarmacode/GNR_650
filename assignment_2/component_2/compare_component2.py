@@ -78,7 +78,7 @@ def main():
     parser.add_argument("--ssl-checkpoint", required=True)
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
-    parser.add_argument("--val-frac", type=float, default=0.2)
+    parser.add_argument("--val-frac", type=float, default=0.1)
     parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     parser.add_argument("--output-dir", default="results/component_2")
