@@ -30,8 +30,9 @@ class SimCLRModel(nn.Module):
 
 
 def build_simclr_model(encoder_name="resnet18", proj_hidden_dim=512,
-                       proj_out_dim=128, zero_init_residual=False):
-    encoder = build_encoder(encoder_name, zero_init_residual=zero_init_residual)
+                       proj_out_dim=128, zero_init_residual=False, stem="cifar"):
+    encoder = build_encoder(
+        encoder_name, zero_init_residual=zero_init_residual, stem=stem)
     head = ProjectionHead(
         in_dim=encoder.feature_dim,
         hidden_dim=proj_hidden_dim,

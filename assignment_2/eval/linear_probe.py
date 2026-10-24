@@ -20,10 +20,11 @@ from models.model_stats import count_parameters
 def build_encoder_from_config(config):
     name = config.get("encoder", "resnet18").lower()
     zir = config.get("zero_init_residual", False)
+    stem = config.get("stem", "cifar")
     if name in ("resnet18", "resnet18_custom"):
-        return resnet18_custom(zero_init_residual=zir)
+        return resnet18_custom(zero_init_residual=zir, stem=stem)
     if name in ("resnet34", "resnet34_custom"):
-        return resnet34_custom(zero_init_residual=zir)
+        return resnet34_custom(zero_init_residual=zir, stem=stem)
     raise ValueError(f"unknown encoder '{name}'")
 
 
