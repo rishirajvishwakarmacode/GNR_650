@@ -154,8 +154,14 @@ def main():
         proj_out_dim=config["proj_out_dim"],
         zero_init_residual=config["zero_init_residual"],
         stem=config.get("stem", "cifar"),
+        proj_layers=config.get("proj_layers", 2),
+        proj_bn_out=config.get("proj_bn_out", False),
+        proj_init=config.get("proj_init", "kaiming"),
     ).to(device)
     logger.info(f"encoder {config['encoder']} | stem {config.get('stem', 'cifar')}")
+    logger.info(f"projection head layers {config.get('proj_layers', 2)} | "
+                f"bn_out {config.get('proj_bn_out', False)} | "
+                f"init {config.get('proj_init', 'kaiming')}")
 
     total, trainable = count_parameters(model)
     enc_total, _ = count_parameters(model.encoder)
@@ -217,7 +223,8 @@ def main():
                             optimizer, scheduler, scaler, epoch, config, mean, std)
 
     torch.save(
-        {"encoder_state": model.encoder.state_dict(), "config": config,
+        {"encoder_state": model.encoder.state_dict(),
+         "head_state": model.projection_head.state_dict(), "config": config,
          "mean": mean, "std": std},
         output_dir / "encoder_final.pt")
     logger.info("training complete")
