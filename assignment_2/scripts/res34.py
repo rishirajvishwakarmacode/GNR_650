@@ -30,7 +30,7 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
-from torch.cuda.amp import GradScaler, autocast
+from torch.amp import GradScaler, autocast
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -41,6 +41,7 @@ from data.stats import load_or_compute_stats
 from losses.nt_xent import NTXentLoss
 from models.simclr import build_simclr_model
 from utility.optim import build_optimizer
+from utility.workers import cap_workers
 
 NUM_UNLABELLED = 25000
 
@@ -177,7 +178,7 @@ def measure(stem, image_size, batch, args, mean, std, device, poller):
         model = build_model(stem).to(device)
         optimizer = build_optimizer(
             model, name="lars", lr=1.2, weight_decay=1e-6, momentum=0.9, eta=0.001)
-        scaler = GradScaler(enabled=args.amp)
+        scaler = GradScaler("cuda", enabled=args.amp)
         criterion = NTXentLoss(temperature=args.temperature)
         model.train()
 
@@ -192,7 +193,7 @@ def measure(stem, image_size, batch, args, mean, std, device, poller):
             t1 = time.perf_counter()
             images = torch.cat([view1, view2], dim=0).to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
-            with autocast(enabled=args.amp):
+            with autocast("cuda", enabled=args.amp):
                 _, projections = model(images)
                 loss = criterion(projections[:batch], projections[batch:])
             scaler.scale(loss).backward()
@@ -273,7 +274,7 @@ def main():
     print(f"Device: {torch.cuda.get_device_name(device)} | total {total_gb:.1f} GB | "
           f"amp {args.amp} | nvidia-smi {'on' if poller.available else 'unavailable'}")
     print(f"Budget: {args.safety_frac:.0%} of total = {budget_gb:.1f} GB (torch reserved)")
-    print(f"Real data: {args.data_root} | workers {args.num_workers} | "
+    print(f"Real data: {args.data_root} | workers {cap_workers(args.num_workers)} | "
           f"steps {args.warmup_steps} warmup + {args.steps} timed\n")
 
     header = (f"{'batch':>6}{'status':>8}{'alloc':>8}{'resv':>8}{'smi':>8}"

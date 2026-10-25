@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch.cuda.amp import GradScaler, autocast
+from torch.amp import GradScaler, autocast
 
 REPO_ROOT = Path(__file__).resolve().parent
 if str(REPO_ROOT) not in sys.path:
@@ -21,6 +21,7 @@ from models.model_stats import count_parameters, format_count
 from utility.logging import AverageMeter, RunLogger
 from utility.optim import build_optimizer
 from utility.schedulers import CosineWarmupScheduler
+from utility.workers import cap_workers
 
 
 def load_config(path, overrides):
@@ -71,7 +72,7 @@ def train_one_epoch(model, loader, criterion, optimizer, scheduler, scaler,
         images = torch.cat([view1, view2], dim=0).to(device, non_blocking=True)
 
         optimizer.zero_grad(set_to_none=True)
-        with autocast(enabled=amp):
+        with autocast("cuda", enabled=amp):
             _, projections = model(images)
             z1, z2 = projections[:batch_size], projections[batch_size:]
             loss = criterion(z1, z2)
@@ -144,7 +145,8 @@ def main():
         jitter_strength=config["jitter_strength"],
         prefetch_factor=config.get("prefetch_factor", 4),
     )
-    logger.info(f"dataset {len(loader.dataset)} images | {len(loader)} batches")
+    logger.info(f"dataset {len(loader.dataset)} images | {len(loader)} batches | "
+                f"workers {cap_workers(config['num_workers'])}")
 
     model = build_simclr_model(
         encoder_name=config["encoder"],
@@ -178,7 +180,7 @@ def main():
         total_steps=config["epochs"] * steps_per_epoch,
         final_lr=config["final_lr"],
     )
-    scaler = GradScaler(enabled=amp)
+    scaler = GradScaler("cuda", enabled=amp)
     criterion = NTXentLoss(temperature=config["temperature"])
 
     start_epoch = 0

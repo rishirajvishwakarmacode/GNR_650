@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 from data.labelled_dataset import EvalTransform, LabelledImageDataset, stratified_split
 from models.resnet import resnet18_custom, resnet34_custom
 from models.model_stats import count_parameters
+from utility.workers import cap_workers
 
 
 def build_encoder_from_config(config):
@@ -33,7 +34,7 @@ def extract_features(encoder, dataset, indices, device, batch_size, num_workers)
     encoder.eval()
     loader = DataLoader(
         Subset(dataset, indices), batch_size=batch_size, shuffle=False,
-        num_workers=num_workers, pin_memory=(device.type == "cuda"))
+        num_workers=cap_workers(num_workers), pin_memory=(device.type == "cuda"))
     feats, labels = [], []
     for images, targets in loader:
         images = images.to(device, non_blocking=True)

@@ -76,7 +76,7 @@ def random_horizontal_flip(img, p=0.5):
 
 def to_tensor(img):
     """PIL RGB image -> float tensor [3, H, W] in [0, 1]."""
-    t = torch.frombuffer(img.tobytes(), dtype=torch.uint8)
+    t = torch.frombuffer(bytearray(img.tobytes()), dtype=torch.uint8)
     t = t.view(img.size[1], img.size[0], 3)  # H, W, C
     return t.permute(2, 0, 1).float().div(255.0).contiguous()
 

@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 import torch
-from torch.cuda.amp import GradScaler, autocast
+from torch.amp import GradScaler, autocast
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -48,7 +48,7 @@ def _run_steps(model, optimizer, scaler, criterion, batch, image_size, steps,
         v2 = torch.randn(batch, 3, image_size, image_size, device=device)
         images = torch.cat([v1, v2], dim=0)
         optimizer.zero_grad(set_to_none=True)
-        with autocast(enabled=amp):
+        with autocast("cuda", enabled=amp):
             _, projections = model(images)
             loss = criterion(projections[:batch], projections[batch:])
         scaler.scale(loss).backward()
@@ -71,7 +71,7 @@ def measure(encoder, image_size, batch, steps, temperature, opt_cfg, amp, device
             model, name="lars", lr=opt_cfg["base_lr"],
             weight_decay=opt_cfg["weight_decay"], momentum=opt_cfg["momentum"],
             eta=opt_cfg["eta"])
-        scaler = GradScaler(enabled=amp)
+        scaler = GradScaler("cuda", enabled=amp)
         criterion = NTXentLoss(temperature=temperature)
         _run_steps(model, optimizer, scaler, criterion, batch, image_size,
                    steps, amp, device)
