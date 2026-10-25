@@ -15,7 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from data.simclr_dataset import build_simclr_dataloader
 from data.stats import load_or_compute_stats
-from losses.nt_xent import NTXentLoss
+from losses.contrastive import build_contrastive_loss
 from models.simclr import build_simclr_model
 from models.model_stats import count_parameters, format_count
 from utility.logging import AverageMeter, RunLogger
@@ -181,7 +181,8 @@ def main():
         final_lr=config["final_lr"],
     )
     scaler = GradScaler("cuda", enabled=amp)
-    criterion = NTXentLoss(temperature=config["temperature"])
+    criterion = build_contrastive_loss(config)
+    logger.info(f"loss {config.get('loss', 'ntxent')} | temperature {config['temperature']}")
 
     start_epoch = 0
     if args.resume is not None and Path(args.resume).exists():
