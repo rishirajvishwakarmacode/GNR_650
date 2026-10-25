@@ -24,6 +24,7 @@ from data.stats import load_or_compute_stats
 from models.resnet import resnet18_custom, resnet34_custom
 from models.model_stats import count_parameters, format_count
 from utility.schedulers import CosineWarmupScheduler
+from utility.workers import cap_workers
 
 
 def build_encoder(name, stem="cifar"):
@@ -88,6 +89,7 @@ def train_baseline(data_root, encoder="resnet18", image_size=128, epochs=100,
         train_ds.targets, val_frac=val_frac, seed=seed)
     num_classes = train_ds.num_classes
 
+    num_workers = cap_workers(num_workers)
     pin = device.type == "cuda"
     train_loader = DataLoader(
         Subset(train_ds, train_idx), batch_size=batch_size, shuffle=True,

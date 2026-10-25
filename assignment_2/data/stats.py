@@ -47,7 +47,7 @@ def compute_mean_std(root, image_size=128, max_samples=4000, seed=0):
         with Image.open(path) as img:
             img = img.convert("RGB").resize(
                 (image_size, image_size), Image.Resampling.BILINEAR)
-            t = torch.frombuffer(img.tobytes(), dtype=torch.uint8)
+            t = torch.frombuffer(bytearray(img.tobytes()), dtype=torch.uint8)
             t = t.view(image_size, image_size, 3).double().div(255.0)
         channel_sum += t.sum(dim=(0, 1))
         channel_sq += (t ** 2).sum(dim=(0, 1))

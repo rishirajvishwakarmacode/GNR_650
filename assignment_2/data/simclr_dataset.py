@@ -15,6 +15,7 @@ from torch.utils.data import DataLoader, Dataset
 
 from data.transforms import SimCLRTransform, TwoViewTransform
 from data.stats import load_or_compute_stats
+from utility.workers import cap_workers
 
 VALID_EXTENSIONS = (".png", ".jpg", ".jpeg", ".bmp")
 
@@ -81,6 +82,7 @@ def build_simclr_dataloader(root, image_size=128, batch_size=256,
     transform = TwoViewTransform(base)
 
     dataset = UnlabelledImageDataset(root, transform=transform)
+    num_workers = cap_workers(num_workers)
 
     loader_kwargs = dict(
         batch_size=batch_size,
