@@ -1,0 +1,33 @@
+{
+  "experiment": "simclr_r34_half_r1_dcl_128_512",
+  "encoder": "resnet34",
+  "stem": "half",
+  "image_size": 128,
+  "batch_size": 512,
+  "epochs": 100,
+  "warmup_epochs": 10,
+  "optimizer": "lars",
+  "base_lr": 1.7,
+  "final_lr": 0.0,
+  "weight_decay": 1e-06,
+  "momentum": 0.9,
+  "lars_eta": 0.001,
+  "loss": "dcl",
+  "temperature": 0.2,
+  "proj_hidden_dim": 512,
+  "proj_out_dim": 128,
+  "zero_init_residual": true,
+  "crop_scale": [
+    0.08,
+    1.0
+  ],
+  "jitter_strength": 1.0,
+  "num_workers": 8,
+  "prefetch_factor": 4,
+  "amp": true,
+  "seed": 0,
+  "data_root": null,
+  "output_dir": "checkpoints/simclr_r34_half_r1_dcl_128_512",
+  "log_interval": 10,
+  "save_interval": 20
+}

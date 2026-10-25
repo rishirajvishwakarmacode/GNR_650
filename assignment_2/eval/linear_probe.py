@@ -15,6 +15,9 @@ if str(REPO_ROOT) not in sys.path:
 from data.labelled_dataset import EvalTransform, LabelledImageDataset, stratified_split
 from models.resnet import resnet18_custom, resnet34_custom
 from models.model_stats import count_parameters
+from models.simclr import build_projection_head_from_config
+
+FEATURE_LAYERS = ("encoder", "proj1")
 from utility.workers import cap_workers
 
 
@@ -27,6 +30,36 @@ def build_encoder_from_config(config):
     if name in ("resnet34", "resnet34_custom"):
         return resnet34_custom(zero_init_residual=zir, stem=stem)
     raise ValueError(f"unknown encoder '{name}'")
+
+
+def _head_state(ckpt):
+    if "head_state" in ckpt:
+        return ckpt["head_state"]
+    prefix = "projection_head."
+    model_state = ckpt.get("model_state", {})
+    state = {k[len(prefix):]: v for k, v in model_state.items() if k.startswith(prefix)}
+    if not state:
+        raise ValueError(
+            "checkpoint has no projection head weights (no 'head_state' or "
+            "'model_state'); use feature_layer='encoder' or a ckpt_epNNN.pt file")
+    return state
+
+
+def build_feature_model(ckpt, feature_layer="encoder"):
+    if feature_layer not in FEATURE_LAYERS:
+        raise ValueError(f"feature_layer must be one of {FEATURE_LAYERS}")
+    config = ckpt["config"]
+    encoder = build_encoder_from_config(config)
+    encoder.load_state_dict(ckpt["encoder_state"])
+    if feature_layer == "encoder":
+        model = encoder
+    else:
+        head = build_projection_head_from_config(config, encoder.feature_dim)
+        head.load_state_dict(_head_state(ckpt))
+        model = nn.Sequential(encoder, head.first_block())
+    for p in model.parameters():
+        p.requires_grad = False
+    return model.eval()
 
 
 @torch.no_grad()
@@ -106,6 +139,7 @@ def main():
     parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+    parser.add_argument("--feature-layer", default="encoder", choices=FEATURE_LAYERS)
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
 
@@ -119,11 +153,7 @@ def main():
     image_size = config["image_size"]
     mean, std = ckpt["mean"], ckpt["std"]
 
-    encoder = build_encoder_from_config(config)
-    encoder.load_state_dict(ckpt["encoder_state"])
-    for p in encoder.parameters():
-        p.requires_grad = False
-    encoder.to(device)
+    encoder = build_feature_model(ckpt, args.feature_layer).to(device)
 
     _, trainable = count_parameters(encoder)
     assert trainable == 0
@@ -148,6 +178,7 @@ def main():
     result["num_classes"] = dataset.num_classes
     result["image_size"] = image_size
     result["experiment"] = config.get("experiment")
+    result["feature_layer"] = args.feature_layer
     result["train_size"] = len(train_idx)
     result["val_size"] = len(val_idx)
 
