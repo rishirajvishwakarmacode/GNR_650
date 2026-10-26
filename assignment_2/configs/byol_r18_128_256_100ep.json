@@ -1,0 +1,43 @@
+{
+  "experiment": "byol_r18_128_256_100ep",
+  "method": "byol",
+  "encoder": "resnet18",
+  "stem": "cifar",
+  "image_size": 128,
+  "batch_size": 256,
+  "epochs": 100,
+  "warmup_epochs": 10,
+  "optimizer": "lars",
+  "base_lr": 2.0,
+  "lr_scaling": "linear",
+  "final_lr": 0.0,
+  "weight_decay": 1e-06,
+  "momentum": 0.9,
+  "lars_eta": 0.001,
+  "base_target_ema": 0.99,
+  "proj_hidden_dim": 4096,
+  "proj_out_dim": 256,
+  "pred_hidden_dim": 4096,
+  "zero_init_residual": true,
+  "crop_scale": [
+    0.08,
+    1.0
+  ],
+  "jitter_strength": 1.0,
+  "blur_p": [
+    1.0,
+    0.1
+  ],
+  "solarize_p": [
+    0.0,
+    0.2
+  ],
+  "num_workers": 16,
+  "prefetch_factor": 6,
+  "amp": true,
+  "seed": 0,
+  "data_root": null,
+  "output_dir": "checkpoints/byol_r18_128_256_100ep",
+  "log_interval": 20,
+  "save_interval": 20
+}

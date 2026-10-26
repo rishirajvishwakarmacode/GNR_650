@@ -240,6 +240,13 @@ def gaussian_blur(x, kernel_size, sigma=None, p=0.5):
     return xb.squeeze(0)
 
 
+def solarize(x, p=0.2, threshold=0.5):
+    """Invert pixels at or above ``threshold`` with probability ``p`` (BYOL)."""
+    if random.random() < p:
+        return torch.where(x >= threshold, 1.0 - x, x)
+    return x
+
+
 def normalize(x, mean, std):
     """Per-channel normalisation; ``mean``/``std`` are length-3 sequences."""
     mean_t = torch.as_tensor(mean, dtype=x.dtype, device=x.device).view(3, 1, 1)
@@ -258,8 +265,9 @@ class SimCLRTransform:
 
     def __init__(self, image_size, mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5),
                  crop_scale=(0.2, 1.0), jitter_strength=1.0,
-                 color_jitter_p=0.8, grayscale_p=0.2, blur_p=0.5):
+                 color_jitter_p=0.8, grayscale_p=0.2, blur_p=0.5, solarize_p=0.0):
         self.image_size = image_size
+        self.solarize_p = solarize_p
         self.mean = mean
         self.std = std
         self.crop_scale = crop_scale
@@ -283,6 +291,8 @@ class SimCLRTransform:
         x = color_jitter(x, b, c, sat, hue, p=self.color_jitter_p)
         x = random_grayscale(x, p=self.grayscale_p)
         x = gaussian_blur(x, self.blur_kernel, p=self.blur_p)
+        if self.solarize_p > 0:
+            x = solarize(x, p=self.solarize_p)
         x = normalize(x, self.mean, self.std)
         return x
 
@@ -295,3 +305,14 @@ class TwoViewTransform:
 
     def __call__(self, img):
         return self.base(img), self.base(img)
+
+
+class AsymmetricTwoViewTransform:
+    """Emit two views from two different single-view transforms (BYOL)."""
+
+    def __init__(self, transform1, transform2):
+        self.transform1 = transform1
+        self.transform2 = transform2
+
+    def __call__(self, img):
+        return self.transform1(img), self.transform2(img)
