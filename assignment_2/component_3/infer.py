@@ -28,7 +28,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from component_3.ood import SCORERS, calibrate_threshold, compute_scores, standardize
 from data.labelled_dataset import EvalTransform
-from eval.linear_probe import build_encoder_from_config
+from eval.linear_probe import build_feature_model
 from utility.workers import cap_workers
 
 DEFAULT_BUNDLE = REPO_ROOT / "component_3" / "artifacts" / "ood_bundle.pt"
@@ -79,16 +79,22 @@ def write_predictions(output_dir, ids, paths, labels):
     return out_file
 
 
+def linear_from_state(state, device):
+    layer = nn.Linear(state["weight"].shape[1], state["weight"].shape[0])
+    layer.load_state_dict(state)
+    return layer.eval().to(device)
+
+
 def load_bundle(path, device):
     bundle = torch.load(path, map_location="cpu", weights_only=False)
-    encoder = build_encoder_from_config(bundle["encoder_config"])
-    encoder.load_state_dict(bundle["encoder_state"])
-    encoder.eval().to(device)
-    probe_state = bundle["probe_state"]
-    probe = nn.Linear(probe_state["weight"].shape[1], probe_state["weight"].shape[0])
-    probe.load_state_dict(probe_state)
-    probe.eval().to(device)
-    return bundle, encoder, probe
+    ckpt = {"config": bundle["encoder_config"], "encoder_state": bundle["encoder_state"]}
+    if bundle.get("head_state") is not None:
+        ckpt["head_state"] = bundle["head_state"]
+    encoder = build_feature_model(ckpt, bundle.get("feature_layer", "encoder")).to(device)
+    probe = linear_from_state(bundle["probe_state"], device)
+    ood_state = bundle.get("ood_probe_state")
+    ood_probe = linear_from_state(ood_state, device) if ood_state is not None else probe
+    return bundle, encoder, probe, ood_probe
 
 
 def resolve_threshold(bundle, scorer, quantile, threshold):
@@ -100,7 +106,7 @@ def resolve_threshold(bundle, scorer, quantile, threshold):
 
 
 @torch.inference_mode()
-def predict(bundle, encoder, probe, loader, n, device, scorer, threshold):
+def predict(bundle, encoder, probe, ood_probe, loader, n, device, scorer, threshold):
     unknown = int(bundle["unknown_label"])
     mu = bundle["mu"].to(device)
     sigma = bundle["sigma"].to(device)
@@ -112,7 +118,7 @@ def predict(bundle, encoder, probe, loader, n, device, scorer, threshold):
         feats = encoder(images.to(device, non_blocking=True)).float()
         feats_std = standardize(feats, mu, sigma)
         logits = probe(feats_std)
-        scores = compute_scores(feats_std, logits, centroids, energy_t)[scorer]
+        scores = compute_scores(feats_std, ood_probe(feats_std), centroids, energy_t)[scorer]
         preds = logits.argmax(dim=1)
         preds[scores > threshold] = unknown
         preds = preds.cpu()
@@ -141,7 +147,7 @@ def main(argv=None):
     else:
         device = torch.device(args.device)
 
-    bundle, encoder, probe = load_bundle(args.bundle, device)
+    bundle, encoder, probe, ood_probe = load_bundle(args.bundle, device)
     scorer = args.scorer or bundle["scorer"]
     threshold = resolve_threshold(bundle, scorer, args.quantile, args.threshold)
 
@@ -155,14 +161,17 @@ def main(argv=None):
                         pin_memory=(device.type == "cuda"))
 
     if n > 0:
-        labels, failed = predict(bundle, encoder, probe, loader, n, device, scorer, threshold)
+        labels, failed = predict(bundle, encoder, probe, ood_probe, loader, n, device, scorer,
+                                 threshold)
     else:
         labels, failed = torch.empty(0, dtype=torch.long), 0
 
     out_file = write_predictions(args.output_path, ids, paths, labels.tolist())
     unknown = int(bundle["unknown_label"])
     n_unknown = int((labels == unknown).sum()) if n else 0
-    print(f"device {device} | scorer {scorer} | threshold {threshold:.4f} | "
+    print(f"device {device} | features {bundle.get('feature_layer', 'encoder')} | "
+          f"OOD probe {'separate' if ood_probe is not probe else 'shared'} | "
+          f"scorer {scorer} | threshold {threshold:.4f} | "
           f"{n} images | {n_unknown} labelled unknown ({unknown}) | "
           f"{failed} unreadable | {time.time() - t0:.1f}s")
     print(f"predictions written to {out_file}")
