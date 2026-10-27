@@ -1,4 +1,4 @@
-\documentclass[9pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[margin=2.2cm]{geometry}
 \usepackage[T1]{fontenc}
@@ -33,20 +33,23 @@
 \title{GNR650 Assignment 2\\[2pt]
 \large Learning from Unlabelled Pictures, Noisy Labels and Unknown Classes}
 \author{\todo{name, roll number}}
-\date{\todo{date}}
+\date{28 October 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 We build a picture classifier in three steps. First, a neural network learns to describe
-pictures \emph{without any labels}, using a method called SimCLR. Second, we freeze this
-network and train a single linear layer on top of it, using a small labelled set in which
-many labels are wrong. Third, the system learns to say ``I don't know'' (label $K=50$) for
-pictures that belong to none of the 50 training classes. Everything is trained from scratch
-on the provided data only. Our final model is a ResNet-18 with \ParamsInferenceH{}
-parameters that needs \MacsInferenceH{} multiply--add operations per picture.
-\todo{one sentence with the final leaderboard / held-out numbers}
+pictures \emph{without labels}, using SimCLR. Second, a frozen encoder supports linear
+classification on a small labelled set with potentially incorrect labels. Third, the final
+pipeline adds label auditing, a robust classifier and distance-based rejection for unknown
+pictures (label $K=50$). The selected backbone is a ResNet-34 with a half-resolution stem,
+trained from scratch on $224\times224$ pictures for 400 epochs. SSL training uses
+\TrainableSSL{} trainable parameters. The executed inference model has
+\ParamsInference{} parameters and a measured subtotal of \MacsInferenceH{} MACs
+(\FlopsInferenceH{} FLOPs) per picture. NCM achieves AUROC 0.8454 against patch-shuffled
+unknown proxies. A separate 38-image evaluation gives 68.42\% overall accuracy and detects
+5 of 9 unknown images. These small-sample and proxy results are reported separately.
 \end{abstract}
 
 \tableofcontents
@@ -58,9 +61,9 @@ parameters that needs \MacsInferenceH{} multiply--add operations per picture.
 
 We are given two folders of pictures:
 \begin{itemize}
-  \item \textbf{Unlabelled pictures} (\todo{number}): we know nothing about them.
+  \item \textbf{Unlabelled pictures} (25{,}000): no class labels are provided.
   \item \textbf{Labelled pictures} (1{,}300 pictures, 50 classes): each picture sits in a
-        folder named after its class (\texttt{class\_0} \dots{} \texttt{class\_49}).
+        folder named after its class (\texttt{class\_00} \dots{} \texttt{class\_49}).
         But some pictures are in the \emph{wrong} folder, so their label is wrong.
 \end{itemize}
 At test time the system receives new pictures. Some belong to the 50 known classes; others
@@ -84,7 +87,7 @@ other.}
 \section{The whole system at a glance}
 %=====================================================================
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
@@ -93,8 +96,8 @@ other.}
   box/.default=white,
   arr/.style={-{Stealth[length=2.5mm]}, thick},
   node distance=6mm and 7mm]
-  \node[box=blue!8] (img) {picture\\ $128\times128$};
-  \node[box=blue!8, right=of img] (enc) {ResNet-18\\ encoder\\ \footnotesize(frozen)};
+  \node[box=blue!8] (img) {picture\\ $224\times224$};
+  \node[box=blue!8, right=of img] (enc) {ResNet-34\\ half stem\\ \footnotesize(frozen)};
   \node[box=blue!8, right=of enc] (p1) {first layer of\\ projection head\\ \footnotesize(frozen, ``proj1'')};
   \node[box=gray!10, right=of p1] (std) {standardise\\ \footnotesize 512 numbers};
   \node[box=green!10, above right=4mm and 8mm of std] (lin) {linear layer\\ \footnotesize$512\to50$};
@@ -112,9 +115,10 @@ other.}
   \draw[arr] (cls) -- (out);
   \draw[arr] (thr) -- node[below right, font=\scriptsize, pos=0.35]{yes $\Rightarrow$ 50} (out);
 \end{tikzpicture}}
-\caption{What happens to one test picture. Blue parts were learned without labels
-(Part~1). The green part names the class (Part~2). The orange part decides whether the
-picture is unknown (Part~3).}
+\caption{Final test-time pipeline. Blue parts were learned without labels (Part~1).
+The green part is the final robust linear classifier; the orange part rejects unknowns
+(Part~3). The separate Part~2 comparison uses encoder-only features. The auxiliary OOD
+probe is executed by the implementation but does not determine the NCM decision.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -122,10 +126,10 @@ picture is unknown (Part~3).}
 \section{Architectural choices and why we made them}
 %=====================================================================
 
-This section lists every design choice of the final system. For each one we say
-\emph{what} we chose and \emph{why}. The experiments that support these choices are in
-Section~\ref{sec:experiments}, and the choices that did \emph{not} work are in
-Section~\ref{sec:failed}.
+This section describes the final system and the reasoning behind its components.
+Measured results are in Section~\ref{sec:experiments}; an unsuccessful alternative is
+discussed in Section~\ref{sec:failed}. Design motivations are distinguished from
+comparisons for which experiment records are still missing.
 
 \subsection{Choice 1 --- Self-supervised method: SimCLR}
 
@@ -143,9 +147,9 @@ learn what the photo actually shows, not its colour or exact position.}
   \item It needs only \emph{one} network, which makes it simple to build from scratch and
         easy to check for bugs.
   \item It is well studied, so good settings are known.
-  \item We also tried MoCo~\cite{moco}, BYOL~\cite{byol} and two changes to the SimCLR
-        loss (DCL~\cite{dcl}, HCL~\cite{hcl}). None of them beat plain SimCLR on our data
-        (Section~\ref{sec:failed}).
+  \item MoCo~\cite{moco}, BYOL~\cite{byol}, DCL~\cite{dcl} and HCL~\cite{hcl} are
+        alternative designs. Their exploratory comparisons require supporting records
+        before conclusions about relative performance can be included.
 \end{itemize}
 
 \textbf{Loss.} The NT-Xent loss~\cite{simclr} with temperature $\tau=0.2$. For a batch of
@@ -162,25 +166,27 @@ $N$ pictures we have $2N$ views; for a view $i$ whose partner is view $j$,
 ones''. The loss is small when the right partner wins clearly. The temperature $\tau$
 controls how strict the game is: a small $\tau$ punishes near-misses harder.}
 
-\subsection{Choice 2 --- Backbone: ResNet-18 with a small ``CIFAR'' stem, at $128\times128$}
+\subsection{Choice 2 --- Backbone: ResNet-34 with a half stem, at 224 x 224}
 
-\textbf{What.} A ResNet-18~\cite{resnet} written from scratch (no model libraries), with
-random starting weights. The first layer (the \emph{stem}) is a $3\times3$ convolution with
-stride~1 and \emph{no} max-pooling. Pictures are resized to $128\times128$. The network
-outputs a 512-number feature vector.
+\textbf{What.} A ResNet-34~\cite{resnet} written from standard PyTorch layers, with
+random starting weights. Its \emph{half stem} is a $3\times3$ stride-1 convolution,
+batch normalisation, ReLU, and a $3\times3$ stride-2 max pool. Four stages contain
+$(3,4,6,3)$ residual blocks. Inputs are $224\times224$ RGB pictures; adaptive average
+pooling produces a 512-number feature vector, without a classifier inside the encoder.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
-Stage & What it does & Output size (for $128\times128$ input) & Blocks \\
+Stage & What it does & Output size ($C\times H\times W$) & Blocks \\
 \midrule
-Stem    & $3\times3$ conv, 64 filters, stride 1 & $64\times128\times128$ & -- \\
-Stage 1 & residual blocks, 64 filters  & $64\times128\times128$  & 2 \\
-Stage 2 & residual blocks, 128 filters & $128\times64\times64$   & 2 \\
-Stage 3 & residual blocks, 256 filters & $256\times32\times32$   & 2 \\
-Stage 4 & residual blocks, 512 filters & $512\times16\times16$   & 2 \\
+Stem conv & $3\times3$ conv, 64 filters, stride 1 & $64\times224\times224$ & -- \\
+Stem pool & $3\times3$ max pool, stride 2 & $64\times112\times112$ & -- \\
+Stage 1 & residual blocks, 64 filters  & $64\times112\times112$ & 3 \\
+Stage 2 & residual blocks, 128 filters & $128\times56\times56$ & 4 \\
+Stage 3 & residual blocks, 256 filters & $256\times28\times28$ & 6 \\
+Stage 4 & residual blocks, 512 filters & $512\times14\times14$ & 3 \\
 Pool    & average over the picture     & $512$                   & -- \\
 \bottomrule
 \end{tabular}
@@ -195,60 +201,58 @@ networks much easier to train.}
 
 \textbf{Why.}
 \begin{itemize}
-  \item \textbf{ResNet-18 instead of a bigger network.} We also trained a ResNet-34 with the
-        same recipe. It was not better on our data (a tie within noise), but it is
-        about twice as slow. With a limited GPU budget, the smaller network let us train
-        for more epochs, which helped more.
-  \item \textbf{Small stem, no early shrinking.} The usual ResNet stem shrinks the picture
-        $4\times$ right at the start. On our $128\times128$ pictures this throws away
-        fine detail. We compared three stems (no shrinking, $2\times$, $4\times$) and the
-        one with no shrinking gave the best features.
-  \item \textbf{$128\times128$ pictures.} Bigger pictures cost much more computation
-        (the cost grows with the number of pixels) but did not give better features in
-        our tests. \todo{one sentence on the original picture sizes in the dataset}
+  \item \textbf{Depth and residual connections.} The 34-layer design provides additional
+        processing capacity, while residual shortcuts support optimisation. This is a
+        design motivation, not evidence that depth alone improved validation accuracy.
+  \item \textbf{Half-resolution stem.} Early pooling reduces computation relative to
+        retaining the full spatial resolution throughout the first stage. The stem
+        shrinks the input by $2\times$, compared with $4\times$ for the implemented
+        ImageNet stem, preserving more early spatial detail.
+  \item \textbf{$224\times224$ inputs.} The selected run retains a larger input grid than
+        the earlier 128-pixel configuration, at increased computational cost. A controlled
+        resolution comparison is needed to attribute any accuracy difference to this change.
   \item \textbf{Starting weights.} Kaiming initialisation~\cite{kaiming} for all
-        convolutions (suited to ReLU networks). The last batch-norm in every residual block
-        starts at zero (``zero-init residual''~\cite{goyal}), so each block first behaves
-        like a shortcut, which makes early training more stable.
+        convolutions (suited to ReLU networks). The scale of the last batch-norm in every
+        residual block starts at zero (``zero-init residual''~\cite{goyal}), so the residual branch
+        initially contributes zero; the shortcut can include a projection when shapes change.
 \end{itemize}
+\todo{Add the author's model-selection rationale and the validation comparison that
+motivated ResNet-34/half/224 rather than an earlier candidate.}
 
 \subsection{Choice 3 --- Projection head, and which layer we take features from}
 
 \textbf{What.} During SimCLR training, a small \emph{projection head} sits on top of the
 encoder: Linear ($512\to512$) $\to$ batch norm $\to$ ReLU $\to$ Linear ($512\to128$). The
-SimCLR loss is computed on its 128-number output. After training, we do \emph{not} use that
+SimCLR loss is computed on its 128-number output. The final submission does \emph{not} use that
 final output. We use the output of the head's \emph{first} block (Linear + batch norm +
 ReLU, 512 numbers), which we call \textbf{proj1}.
 
-\simple{The very last layer becomes too specialised for the ``find the partner'' game and
-throws away things that matter for naming classes, such as colour. Taking the numbers one
-layer into the head keeps that information but still benefits from extra learned
-processing. On our data this middle point worked best.}
+\simple{The last layer is optimised for matching augmented views. Using an earlier layer
+provides a different representation for classification. Whether it is better than the
+encoder output needs to be checked with a matched comparison.}
 
-\textbf{Why.} SimCLRv2~\cite{simclrv2} showed that features from \emph{inside} the
-projection head can be better than the encoder output. We measured this on our data:
-proj1 features improved linear-probe accuracy from 34.0\% to 37.4\% (+3.4 points, better in
-5 out of 5 random seeds). We also tried a deeper 3-layer head, as in SimCLRv2; it did not
-help (Section~\ref{sec:failed}).
+\textbf{Why.} Features from inside the projection head are motivated by
+SimCLRv2~\cite{simclrv2}. The selected bundle confirms that \texttt{proj1} is used.
+\todo{Attach the checkpoint, split and per-seed records for the earlier claimed
+34.0\% to 37.4\% improvement and the deeper-head comparison; these are not yet
+established as results for the selected ResNet-34 model.}
 
 \subsection{Choice 4 --- SimCLR training recipe}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 Setting & Value and reason \\
 \midrule
-Batch size & 768 pictures (1{,}536 views). Contrastive learning works better when each
-             picture is compared against many others. \\
+Batch size & 512 pictures (1{,}024 views), giving 1{,}022 negatives per anchor. \\
 Optimiser  & LARS~\cite{lars} with momentum 0.9 and weight decay $10^{-6}$; batch-norm and
              bias weights are not decayed. LARS keeps training stable with very large
              batches by scaling each layer's step to the size of its weights. \\
-Learning rate & base 2.55; 10 warm-up epochs (start small, grow), then a cosine curve down
+Learning rate & base 2.1; 10 warm-up epochs (start small, grow), then a cosine curve down
              to 0. \\
-Epochs     & 300. Accuracy was still rising slowly at the end
-             (Section~\ref{sec:experiments}). \\
+Epochs     & 400, confirmed by training metrics for zero-based epochs 0--399. \\
 Augmentations & random crop (keeping 8--100\% of the picture), horizontal flip, colour
              jitter (strength 2.0, applied 80\% of the time), grayscale (20\%), Gaussian
              blur (50\%). Strong colour changes stop the network from ``cheating'' by
@@ -260,178 +264,374 @@ Precision  & 16-bit mixed precision on the GPU, to save memory and time. \\
 \label{tab:recipe}
 \end{table}
 
-\subsection{Choice 5 --- The classifier: one linear layer on frozen features (Part 2)}
+\subsection{Choice 5 --- The final classifier: one linear layer on frozen features}
 
 \textbf{What.} The encoder and proj1 are frozen (never changed again). Each picture's 512
 proj1 numbers are \emph{standardised} (we subtract the average and divide by the spread of
 each number, computed on the training pictures). Then a single linear layer
 ($512\to50$) gives one score per class; the highest score wins.
 
+This describes the robust classifier used in the final Part~3 bundle. The separate
+Part~2 comparison script uses encoder-only features and an ordinary cross-entropy
+linear probe, compared with a supervised backbone trained from scratch.
+
 \textbf{How it is trained.}
 \begin{itemize}
   \item Adam optimiser~\cite{adam}, learning rate $10^{-3}$, batch 256, label smoothing
         0.1~\cite{labelsmoothing}.
-  \item \textbf{Short training, chosen automatically.} With wrong labels, a linear layer
-        first learns the general pattern of each class, then starts to memorise the wrong
-        labels, and its accuracy on new pictures goes \emph{down}. So we split the
-        training pictures into 5 parts, measure accuracy on the held-back part after every
-        epoch, and stop at the best epoch.
-  \item \textbf{A loss that ignores loud mistakes.} We use Generalized Cross-Entropy
-        (GCE)~\cite{gce} instead of the usual cross-entropy. When the layer strongly
-        disagrees with a label (which usually means the label is wrong), GCE gives that
-        picture only a small say, so it cannot drag the class boundary towards itself.
+  \item \textbf{Training duration chosen automatically.} We use five-fold validation,
+        evaluating on the selected CLEAN held-out examples. The code chooses the earliest
+        epoch within 0.0025 accuracy (0.25 percentage points) of the mean peak. The selected
+        duration is \textbf{38 epochs}. This limits training duration without assuming
+        that the final epoch gives the best validation result.
+  \item \textbf{A noise-robust loss.} We use Generalized Cross-Entropy
+        (GCE)~\cite{gce}, with $q=0.7$ and label smoothing 0.1. It reduces the influence
+        of low-probability target labels relative to cross-entropy. Those labels may be
+        incorrect or may belong to difficult correct examples; disagreement is not proof
+        of a labelling error. Weight decay is zero in the recorded fit.
   \item \textbf{Averaging 5 runs.} We train the layer 5 times with different random seeds
-        and average their weights. Each run memorises a slightly different bit of noise;
-        averaging cancels it. The average of linear layers is still one linear layer, so
-        testing is no slower.
+        and average their weights and biases. This can reduce seed-dependent variation.
+        The resulting logits equal the mean of the five probes' logits, while inference
+        requires only one classification layer.
 \end{itemize}
+The bundle also contains a separately fitted 500-epoch OOD probe with label smoothing
+0.1. This auxiliary probe supplies the confidence scores; NCM itself uses class centres.
 
 \simple{A linear layer is like 50 weighted checklists, one per class. It adds up the 512
 numbers with different weights for each class and picks the class with the highest total.}
 
 \subsection{Choice 6 --- Cleaning the wrong labels before training}
 
-\textbf{What.} Before the linear layer is trained, every labelled picture is checked in two
-independent ways:
+\textbf{What.} Before the linear layer is trained, every labelled picture is checked with
+two complementary signals:
 \begin{enumerate}
-  \item \textbf{Neighbour vote.} We find the 10 most similar pictures (by the angle between
-        their proj1 fingerprints) and look at their labels.
+  \item \textbf{Neighbour vote.} We find up to 10 most similar pictures using cosine
+        similarity of standardised, unit-length proj1 features and inspect their labels.
+        The image itself is excluded from its neighbours.
   \item \textbf{Second opinion.} A quick linear layer that has \emph{never} seen this
         picture guesses its class (5-fold, repeated 3 times).
 \end{enumerate}
 The two opinions are averaged into a score $q$ for each class. Each picture is then marked
 as one of:
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabularx}{\linewidth}{@{}lXl@{}}
 \toprule
 Mark & Rule (first match wins) & What we do with it \\
 \midrule
-OUTLIER   & far from all other pictures and no class gets $q\ge0.4$ & not used \\
+OUTLIER   & mean neighbour similarity below its 3rd percentile and maximum $q<0.4$ & not used \\
 CLEAN     & its folder label is the top guess, or gets $q\ge0.3$ & used as is \\
 RELABEL   & one other class gets $q\ge0.6$, its own label gets $q<0.15$, and both
-            opinions agree on that class & moved to that class \\
+            opinions agree on that class & label reassigned \\
 AMBIGUOUS & everything else & not used by the classifier \\
 \bottomrule
 \end{tabularx}
-\caption{Label-cleaning rules. Safety rules: at most half of a folder may be moved away,
-and every class keeps at least 8 trusted pictures.}
+\caption{Initial label-audit rules. Relabeling is capped at half of each source folder.
+A class-support guard promotes uncertain examples toward a target of 8 trusted examples
+per class when candidates are available; it promoted 16 examples in the final audit.}
 \label{tab:cleaning}
 \end{table}
 
-\textbf{Why.} The SSL network never saw a label, so its fingerprints are not fooled by the
-wrong labels: a cat photo filed under ``dog'' still sits next to other cat photos. This idea
---- judge labels using self-supervised features and the opinion of a model that did not
-train on that picture --- follows confident learning~\cite{confidentlearning},
-C2D~\cite{c2d} and deep $k$-NN filtering~\cite{deepknn}. Splitting the bad pictures into
-``wrong known class'' and ``no class at all'' follows EvidentialMix~\cite{evidentialmix} and
-ENCOFA~\cite{encofa}.
+\textbf{Why.} Since SSL training does not use folder labels, its features provide an
+additional signal for detecting potentially incorrect labels. This motivation is related
+to confident learning~\cite{confidentlearning}, C2D~\cite{c2d} and deep $k$-NN
+filtering~\cite{deepknn}. Distinguishing a wrong known-class label from a possible
+open-set example is also studied by EvidentialMix~\cite{evidentialmix} and
+ENCOFA~\cite{encofa}; the implemented audit is a heuristic, not a reproduction of those
+algorithms. Neither the audit nor its CLEAN label constitutes verified ground truth.
+Audits are recomputed inside training folds. The classifier uses CLEAN and RELABEL
+examples; the auxiliary OOD probe also uses AMBIGUOUS examples with soft targets,
+while excluding final OUTLIER assignments.
 
 \subsection{Choice 7 --- Detecting unknown pictures (Part 3)}
 
 \textbf{What.} Nearest class mean (NCM) with cosine distance. For each of the 50 classes we
-average the (standardised, unit-length) fingerprints of its CLEAN pictures; this average is
-the class \emph{centre}. For a test picture we compute
+average the standardised, unit-length features of its CLEAN pictures and normalise the
+result to obtain a class \emph{centre}. If a class has no usable CLEAN centre, the code
+falls back to trusted CLEAN and RELABEL examples. For a test picture we compute
 \[
   \text{unknown score} = 1 - \max_{c} \cos(\text{picture},\ \text{centre}_c).
 \]
 If the score is above a threshold, the answer is 50 (unknown); otherwise it is the linear
-layer's class. The threshold is chosen so that 95\% of trusted known pictures pass. These
-scores are measured on pictures the model did not train on (5-fold).
+layer's class. The threshold is the 0.95 quantile of five-fold out-of-fold scores for
+745 trusted examples, giving \textbf{0.624980}. The scoring heads do not train on the
+held-out image. This quantile does not guarantee a 5\% rejection rate on future images.
 
 \simple{Every class has a ``home'' in fingerprint space. If a new picture is far from every
 home, it probably belongs to none of them.}
 
-\textbf{Why.} We first used the \emph{energy score}~\cite{energy}, which looks at how
-confident the linear layer is. On our hand-checked test it caught \emph{none} of 9 unknown
-pictures, while NCM caught 6 (Section~\ref{sec:failed}). A large study of unknown detection
-with noisy labels~\cite{noisyelephant} also found that methods using distances between
-fingerprints hold up better than methods using classifier confidence. NCM is also
-cheap: 50 dot products per picture.
+\textbf{Why.} NCM measures feature-space similarity rather than classifier confidence.
+For this ResNet-34 bundle, its patch-shuffled-proxy AUROC is 0.8454, compared with
+0.6329 for energy~\cite{energy} and 0.8311 for maximum softmax probability (MSP).
+The build fixes NCM before this evaluation; these figures describe the recorded comparison,
+not a significance test. NCM detects \textbf{5 of 9} unknowns in the separate 38-image
+evaluation. Noise robustness is a relevant concern for OOD detection~\cite{noisyelephant}.
+NCM adds 50 feature--centroid dot products per picture.
 
 %=====================================================================
 \section{Model size and cost}
 \label{sec:cost}
 %=====================================================================
 
-All numbers below are measured from the real model by
-\texttt{report/scripts/model\_cost.py} (for one $128\times128$ picture). A MAC is one
-multiply followed by one add; we count FLOPs as $2\times$ MACs. Only convolution and
-linear layers are counted; batch norm, ReLU and pooling add \ElemInferenceH{} simple
-operations (under 1\%).
+Counts are obtained from the selected bundle's architecture using shape-only tensors,
+and reproduced by \texttt{report/scripts/model\_cost.py}. The profiled input is one
+$3\times224\times224$ picture (batch size 1). A MAC is one multiply--accumulate;
+we use $\mathrm{FLOPs}=2\,\mathrm{MACs}$. Forward hooks count convolutions and linear
+layers; the 50 centroid dot products are added analytically for inference.
+These are \textbf{operation subtotals}: batch normalisation, activations, pooling,
+residual and bias additions, standardisation, normalisation, softmax, log-sum-exp and
+reductions are excluded. No percentage estimate for these excluded operations is claimed.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabularx}{\linewidth}{@{}Xrl@{}}
 \toprule
-Part & Parameters & Trainable when \\
+Part & Parameters & Fitting phase \\
 \midrule
-ResNet-18 encoder              & \ParamsEncoder  & Part 1 only \\
+ResNet-34 encoder              & \ParamsEncoder  & SSL only \\
 Projection head (all of it)    & \ParamsHead     & Part 1 only \\
 \quad of which proj1 (used later) & \ParamsProjOne & Part 1 only \\
-Linear classifier ($512\to50$) & \ParamsProbe    & Part 2 \\
+Linear classifier ($512\to50$) & \ParamsProbe    & Probe fitting \\
 Second linear layer for the energy score (computed, but not used in the final
-decision)                      & \ParamsOODProbe & Part 3 \\
-Class centres (NCM)            & \ParamsCentroids & computed, not trained \\
+decision)                      & \ParamsOODProbe & Auxiliary fit \\
 \midrule
 \textbf{Trainable in Part 1 (SimCLR)}          & \textbf{\TrainableSSL}   & \\
-\textbf{Trainable in Parts 2--3 (encoder frozen)} & \textbf{\TrainableProbe} & \\
-\textbf{Total stored for testing}              & \textbf{\ParamsInference} & \\
+Frozen encoder + proj1 & \ParamsFeatures & 0 trainable \\
+Sum across both separately fitted probes & \TrainableProbe & Separate fits \\
+\textbf{Active inference parameters} & \textbf{\ParamsInference} & No updates \\
 \bottomrule
 \end{tabularx}
-\caption{Parameter counts.}
+\caption{Parameter counts. The proj1 row is a subset of the full projection head.
+Each fitted probe has 25{,}650 trainable parameters; they are not jointly optimised.}
 \label{tab:params}
 \end{table}
 
-\begin{table}[h]
+The 50 NCM centres contain \ParamsCentroids{} non-trainable values, separate from model
+parameters. The bundle occupies \textbf{82.87 MiB}; it includes the full projection-head
+state, normalisation statistics and calibration information. Its stored contents therefore
+differ from the modules executed at inference. The auxiliary OOD probe remains executed
+even though the selected NCM decision does not use its logits.
+
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}
 \toprule
 Model & MACs per picture & FLOPs per picture \\
 \midrule
-ResNet-18 encoder               & \MacsEncoderH   & \FlopsEncoderH \\
-SimCLR training network (encoder + head), forward pass & \MacsSSLH & \FlopsSSLH \\
+ResNet-34 encoder               & \MacsEncoder   & \FlopsEncoder \\
+SSL network, single-image forward & \MacsSSL & \FlopsSSL \\
 \textbf{Final test-time model} (encoder + proj1 + both linear layers + NCM)
-                                & \textbf{\MacsInferenceH} & \textbf{\FlopsInferenceH} \\
+                                & \textbf{\MacsInference} & \textbf{\FlopsInference} \\
 \bottomrule
 \end{tabularx}
-\caption{Compute cost. Almost all of it is the encoder's convolutions; everything after the
-encoder costs less than 0.01\%.}
+\caption{Forward compute subtotals per image. Final inference uses approximately
+14.27 GMACs or 28.54 GFLOPs under the stated convention. SSL training processes two
+views and includes a contrastive loss and backward pass, whose costs are not shown.}
 \label{tab:macs}
 \end{table}
 
-\todo{test-time speed: pictures per second and total time on the grading GPU / our GPU}
+The diagnostic machine has an NVIDIA L40S, Python 3.12.15, PyTorch 2.8.0+cu128 and
+a CUDA 12.8 PyTorch build. The 38-image smoke command reports 3.4 seconds including
+startup and model loading, with no unreadable images. This is not an isolated model
+latency measurement and does not establish the pretraining GPU type.
+\todo{Add warmed-up inference latency/throughput, peak memory and confirmed pretraining hardware.}
 
 %=====================================================================
 \section{Experiments and results}
 \label{sec:experiments}
 %=====================================================================
 
-\todo{to be written next: (1) SSL training curve and probe accuracy vs epochs (34.2, 39.3,
-40.8, 41.1\% at epochs 100/200/260/300); (2) Part 2: frozen SSL + linear layer vs the
-supervised baseline trained from scratch; (3) label-cleaning statistics; (4) classifier
-variants A--D; (5) unknown detection: energy vs NCM, thresholds 0.90/0.95/0.97.}
+\subsection{Protocol and evidence}
+Results below come from the ResNet-34 bundle records and the saved pretraining metrics.
+The bundle report, build metadata and evaluation logs are in
+\texttt{component\_3/}\allowbreak\texttt{artifacts\_r34/}. The source checkpoint is:
+\begin{quote}\small
+\path{/janaki/common/rishiraj/checkpoints/final/encoder_final.pt}
+\end{quote}
+The build confirms the ResNet-34/half/224 configuration. The training log contains 400 epochs;
+the exported encoder itself has no explicit epoch field in the build metadata.
+Folder labels are noisy, so agreement with them is distinguished from evaluation against
+the separate 38-image ground-truth file. Five fitted classifier seeds are averaged into
+one model; this is not five independent repeats of the complete evaluation.
+
+\subsection{Part 1: self-supervised pretraining}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lr}
+\toprule
+Indicator & Value \\
+\midrule
+Logged epochs & 400 \\
+Initial mean epoch NT-Xent loss & 6.7458 \\
+Final mean epoch NT-Xent loss & 2.6751 \\
+Minimum mean epoch NT-Xent loss & 2.6702 \\
+Mean / median epoch duration & 80.81 / 80.77 seconds \\
+Sum of logged epoch durations & 8.98 hours \\
+\bottomrule
+\end{tabular}
+\caption{Final-run training statistics. Summed epoch durations exclude checkpoint-saving
+overhead; they are not a complete wall-clock or GPU-hour measurement.}
+\label{tab:ssl-results}
+\end{table}
+The loss decreases substantially, indicating improvement on the contrastive objective.
+This alone does not establish better downstream classification or isolate the effect of
+depth, resolution or the stem. \todo{Add a training curve and matched frozen-probe
+accuracy versus epoch for this final run. Earlier 100/200/260/300-epoch probe figures
+require their original checkpoint and protocol before being attributed to this model.}
+
+\subsection{Part 2: comparison with supervised training from scratch}
+The implemented comparison freezes the SSL encoder, standardises its features, and fits
+a linear classifier with ordinary cross-entropy. The baseline trains the same backbone
+and a linear head from random initialisation, using matched stratified splits. This
+comparison is distinct from the robust, cleaned \texttt{proj1} classifier below.
+No JSON comparison results were found in \texttt{results/component\_2/}.
+\todo{Insert per-seed SSL and supervised accuracies, mean and standard deviation, paired
+differences, actual split sizes and training settings. No advantage over supervised
+training is claimed until these results are supplied.}
+
+\subsection{Label-audit outcomes}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Assignment & Images & Fraction of 1{,}300 \\
+\midrule
+CLEAN & 662 & 50.92\% \\
+RELABEL & 83 & 6.38\% \\
+AMBIGUOUS & 517 & 39.77\% \\
+OUTLIER & 38 & 2.92\% \\
+\midrule
+Trusted (CLEAN + RELABEL) & 745 & 57.31\% \\
+\bottomrule
+\end{tabular}
+\caption{Final all-data audit. Fractions are rounded; these assignments are proposals,
+not manually verified ground-truth corrections.}
+\label{tab:audit-results}
+\end{table}
+The audit's detection probe uses 18 epochs. The class-support guard promotes 16 examples;
+no relabel proposals are removed by the per-folder cap. The final classifier is fitted
+on the 745 trusted examples. The auxiliary OOD probe uses the non-OUTLIER examples,
+with soft-target mixing coefficient 0.5.
+
+\subsection{Part 3: out-of-fold classification and proxy unknown detection}
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Classification measure & Images & Accuracy \\
+\midrule
+Out-of-fold agreement with folder labels, before rejection & 1{,}300 & 49.38\% \\
+Out-of-fold agreement on the selected CLEAN subset & 662 & 90.18\% \\
+Out-of-fold agreement with folder labels, after rejection & 1{,}300 & 45.85\% \\
+\bottomrule
+\end{tabularx}
+\caption{Recorded classification results. The 90.18\% value describes a selected subset,
+not all-image accuracy or accuracy against independently verified labels.}
+\label{tab:oof-results}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Unknown scorer & Proxy AUROC & Known-score 0.95 quantile \\
+\midrule
+MSP & 0.8311 & $-0.133520$ \\
+Energy & 0.6329 & $-4.495378$ \\
+NCM (selected) & \textbf{0.8454} & $0.624980$ \\
+\bottomrule
+\end{tabular}
+\caption{OOD score comparison for 745 trusted out-of-fold known scores versus 1{,}300
+patch-shuffled proxy images. AUROC is reported on $[0,1]$.}
+\label{tab:ood-results}
+\end{table}
+NCM has the highest reported proxy AUROC, although the difference from MSP is modest
+and no uncertainty estimate is available. The audit's 38 OUTLIER examples have an
+86.84\% NCM rejection rate; this measures agreement between two automatic decisions,
+not recall on verified semantic unknown classes.
+
+\subsection{Separate 38-image evaluation}
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Measure & Count & Rate \\
+\midrule
+Overall correct predictions & $26/38$ & 68.42\% \\
+Known images correctly classified after rejection & $21/29$ & 72.41\% \\
+Known images incorrectly rejected & $3/29$ & 10.34\% \\
+Known images assigned a wrong known class & $5/29$ & 17.24\% \\
+Unknown images correctly rejected & $5/9$ & 55.56\% \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluation against the separate ground-truth file: 29 known and 9 unknown images.
+Counts are consistent with the rounded evaluation log; 8 images were predicted unknown.}
+\label{tab:small-eval}
+\end{table}
+This is a small evaluation and is separate from the patch-shuffled AUROC experiment.
+Its known accuracy includes rejection errors and is not a pre-rejection closed-set score.
+\todo{Document how these 38 images and their labels were obtained, whether the unknowns
+are genuine unseen classes, and whether this set influenced model or threshold selection.}
+
+\textbf{Limits of the evidence.} Proxy images do not establish detection performance on
+real unseen semantic classes. The CLEAN evaluation subset is selected using an audit
+over the labelled data, so its accuracy should not be treated as an independent test
+estimate. Epoch selection and threshold calibration also reuse development data. Data
+overlap with encoder pretraining, independent test performance, repeated-run uncertainty,
+and the supervised comparison remain to be documented.
 
 %=====================================================================
 \section{What did not work, and what we learned}
 \label{sec:failed}
 %=====================================================================
 
-\todo{to be written next: energy score (0 of 9 unknowns), BYOL ($-7.5$ points), HCL ($-6.6$),
-DCL (no real gain), MoCo, SimCLRv2 3-layer head, ResNet-34, bigger stems and 160px pictures,
-long linear-probe training (overfitting to wrong labels), and the unfair MoCo-vs-SimCLR
-comparison that taught us to change only one thing at a time.}
+\subsection{Energy confidence as the unknown detector}
+\textbf{Decision and intended outcome.} A candidate detector uses the energy of the
+auxiliary classifier's logits, with a threshold calibrated from known examples. The aim
+is to separate known images from unknowns using classifier confidence.
+
+\textbf{Observed limitation.} On the recorded ResNet-34 proxy evaluation, energy achieves
+AUROC \textbf{0.6329}, compared with \textbf{0.8454} for NCM and 0.8311 for MSP
+(Table~\ref{tab:ood-results}). Energy is therefore the weakest of these three scorers on
+this task. It is above chance, but provides substantially poorer score separation than
+the selected detector. These results do not establish its recall on the 9 unknown images
+in the separate evaluation; an earlier claim of 0/9 has not been verified for this model.
+
+\textbf{Why it may not have worked as intended.} The classifier is fitted with noisy
+labels, and its confidence need not track whether an image belongs to a known class.
+Patch shuffling can also preserve cues that produce confident logits. These are plausible
+explanations, not experimentally isolated causes of the measured difference.
+
+\textbf{What was learned.} A confidence-based OOD score should be evaluated rather than
+assumed to work. Comparing scores under the same recorded feature/head pipeline exposed
+the limitation of energy here. The final decision uses NCM's feature-space distance,
+while known-only calibration controls the development rejection quantile. Broader testing
+on genuine unknowns and threshold sensitivity is still needed.
+
+\subsection{Other exploratory designs requiring records}
+\todo{Attach the original runs for BYOL, HCL, DCL, MoCo, deeper projection heads, stems,
+input resolutions, long probe training, and classifier variants A--D. State their
+checkpoints, splits and changed variables before including numerical wins or failures.
+The earlier 6/9 NCM result must not replace this final model's measured 5/9 result.}
 
 %=====================================================================
 \section{Sources}
 %=====================================================================
 
-\todo{list every tutorial, documentation page and AI tool used, e.g.\ Claude Code (Anthropic)
-for code writing and this report's drafting}
+Numerical values are based on the terminal-only diagnostic output supplied by the author,
+the selected bundle, and the saved logs. The model-cost generator reads
+\texttt{component\_3/artifacts\_r34/ood\_bundle.pt}; its \texttt{--print-only} option
+reproduces counts without writing generated files. The saved configuration, rather than
+the misleading run-directory name, determines the input size and training recipe.
+
+OpenAI Codex assisted with implementation inspection, preparation of the diagnostic
+command, consistency checking, and report editing.
+\todo{Complete author name/roll number, confirm the submission date, and list any other
+AI tools, tutorials, documentation or external code actually used.}
 
 \begin{thebibliography}{99}\small
 \bibitem{simclr} T.~Chen, S.~Kornblith, M.~Norouzi, G.~Hinton. A Simple Framework for

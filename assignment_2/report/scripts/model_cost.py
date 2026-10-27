@@ -1,14 +1,15 @@
 """
-Parameter counts, MACs and FLOPs of the submitted model, measured from the real modules
-(not hand-computed), written as LaTeX macros for the report.
+Parameter counts and forward MAC/FLOP subtotals for the selected submission bundle.
 
     python report/scripts/model_cost.py
+    python -B report/scripts/model_cost.py --print-only
 
-MACs = multiply-accumulates of convolution and linear layers for ONE image, counted with
-forward hooks. FLOPs = 2 x MACs (one multiply + one add). BatchNorm, ReLU, pooling and the
-residual additions are element-wise and reported separately (they are < 1% of the total).
+Uses shape-only tensors and reads the architecture from the existing ResNet-34 bundle.
+Counts Conv2d/Linear MACs with forward hooks and adds NCM dot products analytically.
+FLOPs = 2 x MACs. Other operators are excluded, not estimated from output element counts.
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -23,24 +24,18 @@ if str(REPO_ROOT) not in sys.path:
 
 from models.simclr import build_simclr_model
 
-IMAGE_SIZE = 128
-NUM_CLASSES = 50
-CONFIG = {"encoder": "resnet18", "stem": "cifar", "image_size": IMAGE_SIZE,
-          "proj_hidden_dim": 512, "proj_out_dim": 128}
+DEFAULT_BUNDLE = REPO_ROOT / "component_3" / "artifacts_r34" / "ood_bundle.pt"
 
 
 def count_macs(model, x):
-    macs = {"conv": 0, "linear": 0, "elementwise": 0}
+    macs = {"conv": 0, "linear": 0}
 
     def conv_hook(m, inp, out):
         k = m.kernel_size[0] * m.kernel_size[1] * (m.in_channels // m.groups)
         macs["conv"] += out.numel() // out.shape[0] * k
 
     def linear_hook(m, inp, out):
-        macs["linear"] += m.in_features * m.out_features
-
-    def elem_hook(m, inp, out):
-        macs["elementwise"] += out.numel() // out.shape[0]
+        macs["linear"] += out.numel() // out.shape[0] * m.in_features
 
     hooks = []
     for m in model.modules():
@@ -48,12 +43,12 @@ def count_macs(model, x):
             hooks.append(m.register_forward_hook(conv_hook))
         elif isinstance(m, nn.Linear):
             hooks.append(m.register_forward_hook(linear_hook))
-        elif isinstance(m, (nn.BatchNorm1d, nn.BatchNorm2d, nn.ReLU, nn.AdaptiveAvgPool2d)):
-            hooks.append(m.register_forward_hook(elem_hook))
-    with torch.no_grad():
-        model(x)
-    for h in hooks:
-        h.remove()
+    try:
+        with torch.inference_mode():
+            model(x)
+    finally:
+        for h in hooks:
+            h.remove()
     return macs
 
 
@@ -72,57 +67,100 @@ def human(n):
 
 
 def main():
-    torch.manual_seed(0)
-    simclr = build_simclr_model("resnet18", proj_hidden_dim=512, proj_out_dim=128,
-                                zero_init_residual=True, stem="cifar").eval()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bundle", type=Path, default=DEFAULT_BUNDLE)
+    parser.add_argument("--print-only", action="store_true",
+                        help="print JSON to the terminal without writing generated files")
+    args = parser.parse_args()
+    # The bundle is produced by this repository, rather than an untrusted download.
+    bundle = torch.load(args.bundle, map_location="meta", weights_only=False)
+    config = bundle["encoder_config"]
+    image_size = int(bundle["image_size"])
+    with torch.device("meta"):
+        simclr = build_simclr_model(
+            encoder_name=config["encoder"],
+            stem=config.get("stem", "cifar"),
+            proj_hidden_dim=config.get("proj_hidden_dim", 512),
+            proj_out_dim=config.get("proj_out_dim", 128),
+            proj_layers=config.get("proj_layers", 2),
+            proj_bn_out=config.get("proj_bn_out", False),
+            proj_init=config.get("proj_init", "kaiming"),
+            zero_init_residual=config.get("zero_init_residual", False),
+        ).eval()
+        x = torch.empty(1, 3, image_size, image_size)
     encoder, head = simclr.encoder, simclr.projection_head
     proj1 = head.first_block()
-    probe = nn.Linear(512, NUM_CLASSES)
-    ood_probe = nn.Linear(512, NUM_CLASSES)
-    x = torch.randn(2, 3, IMAGE_SIZE, IMAGE_SIZE)
-
-    feature_model = nn.Sequential(encoder, proj1).eval()
-    inference = nn.Sequential(feature_model, nn.ModuleList([probe, ood_probe]))
+    feature_layer = bundle.get("feature_layer", "encoder")
+    if feature_layer not in ("encoder", "proj1"):
+        raise ValueError(f"unsupported feature layer: {feature_layer}")
+    feature_model = (nn.Sequential(encoder, proj1).eval()
+                     if feature_layer == "proj1" else encoder)
+    probe_state = bundle["probe_state"]
+    ood_state = bundle.get("ood_probe_state")
+    probe_params = sum(t.numel() for t in probe_state.values())
+    ood_params = sum(t.numel() for t in ood_state.values()) if ood_state else 0
     m_enc = count_macs(encoder, x)
     m_feat = count_macs(feature_model, x)
     m_ssl = count_macs(simclr, x)
-    probe_macs = probe.in_features * probe.out_features
-    ncm_macs = 512 * NUM_CLASSES
-    inference_macs = m_feat["conv"] + m_feat["linear"] + 2 * probe_macs + ncm_macs
+    probe_macs = probe_state["weight"].numel()
+    # infer.py invokes both classifiers, even if the OOD probe is shared.
+    ood_macs = (ood_state or probe_state)["weight"].numel()
+    ncm_macs = bundle["centroids"].numel()
+    inference_macs = m_feat["conv"] + m_feat["linear"] + probe_macs + ood_macs + ncm_macs
 
     stats = {
-        "image_size": IMAGE_SIZE,
+        "source_bundle": str(args.bundle.resolve()),
+        "encoder": config["encoder"],
+        "stem": config.get("stem", "cifar"),
+        "image_size": image_size,
+        "batch_size_profiled": 1,
+        "feature_layer": feature_layer,
         "params_encoder": params(encoder),
         "params_head": params(head),
         "params_proj1": params(proj1),
         "params_ssl_total": params(simclr),
-        "params_probe": params(probe),
-        "params_ood_probe": params(ood_probe),
-        "params_ncm_centroids": NUM_CLASSES * 512,
-        "params_inference_total": params(feature_model) + params(probe) + params(ood_probe),
+        "params_feature_extractor": params(feature_model),
+        "params_probe": probe_params,
+        "params_ood_probe": ood_params,
+        "params_ncm_centroids": bundle["centroids"].numel(),
+        "params_inference_total": params(feature_model) + probe_params + ood_params,
         "macs_encoder": m_enc["conv"] + m_enc["linear"],
         "macs_ssl_forward": m_ssl["conv"] + m_ssl["linear"],
         "macs_inference": inference_macs,
-        "elementwise_inference": m_feat["elementwise"],
+        "macs_feature_extractor": m_feat["conv"] + m_feat["linear"],
+        "macs_classification_probe": probe_macs,
+        "macs_ood_probe": ood_macs,
+        "macs_ncm_dot_products": ncm_macs,
+        "excluded_operators": [
+            "batch normalization", "activations", "pooling", "residual additions",
+            "bias additions", "standardization", "normalization", "softmax",
+            "logsumexp", "reductions",
+        ],
+        "centroids_are_trainable_parameters": False,
+        "bundle_file_size_mib": args.bundle.stat().st_size / 1024 ** 2,
     }
     stats["flops_encoder"] = 2 * stats["macs_encoder"]
     stats["flops_ssl_forward"] = 2 * stats["macs_ssl_forward"]
     stats["flops_inference"] = 2 * stats["macs_inference"]
-    stats["trainable_ssl"] = stats["params_ssl_total"]
+    stats["trainable_ssl"] = sum(p.numel() for p in simclr.parameters() if p.requires_grad)
     stats["trainable_probe_stage"] = stats["params_probe"] + stats["params_ood_probe"]
 
+    print(json.dumps(stats, indent=2))
+    if args.print_only:
+        return
     out_dir = REPORT_DIR / "generated"
     out_dir.mkdir(exist_ok=True)
     (out_dir / "model_cost.json").write_text(json.dumps(stats, indent=2))
     names = {
         "params_encoder": "ParamsEncoder", "params_head": "ParamsHead",
         "params_proj1": "ParamsProjOne", "params_ssl_total": "ParamsSSL",
+        "params_feature_extractor": "ParamsFeatures",
         "params_probe": "ParamsProbe", "params_ood_probe": "ParamsOODProbe",
         "params_ncm_centroids": "ParamsCentroids", "params_inference_total": "ParamsInference",
         "macs_encoder": "MacsEncoder", "macs_ssl_forward": "MacsSSL",
         "macs_inference": "MacsInference", "flops_encoder": "FlopsEncoder",
         "flops_ssl_forward": "FlopsSSL", "flops_inference": "FlopsInference",
-        "elementwise_inference": "ElemInference", "trainable_ssl": "TrainableSSL",
+        "trainable_ssl": "TrainableSSL",
         "trainable_probe_stage": "TrainableProbe",
     }
     lines = ["% generated by report/scripts/model_cost.py -- do not edit by hand"]
@@ -131,8 +169,6 @@ def main():
         lines.append(f"\\newcommand{{\\{macro}}}{{{v:,}}}".replace(",", "{,}"))
         lines.append(f"\\newcommand{{\\{macro}H}}{{{human(v)}}}")
     (out_dir / "model_cost.tex").write_text("\n".join(lines) + "\n")
-    for k, v in stats.items():
-        print(f"{k:<26}{v:>16,}")
 
 
 if __name__ == "__main__":

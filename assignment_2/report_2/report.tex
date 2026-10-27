@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newcommand{\pending}[1]{\textcolor{red!65!black}{\textbf{Pending:} #1}}
+\newcommand{\codepath}[1]{\texttt{\path{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{GNR 650 --- Assignment 2\\
+Self-Supervised Representation Learning, Noisy-Label Classification,\\
+and Unknown-Class Detection\\[0.4em]
+\large Preliminary Report}
+\author{\pending{Author name(s) and roll number(s)}}
+\date{28 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We implement a SimCLR pipeline using a ResNet backbone built from standard
+PyTorch layers and initialized from scratch. The selected final backbone is a
+ResNet-34 with a half-resolution stem, trained on $224\times224$ images for
+400 epochs. The implementation also supports a frozen linear-probe comparison
+against supervised training from scratch, and a submission pipeline combining
+label-noise handling with unknown-class rejection. This preliminary report
+documents the inspected implementation and available experiment records.
+Final-model evaluation results and exact computational measurements remain
+explicitly marked where evidence is not yet available.
+\end{abstract}
+
+\noindent\textbf{Draft status.}
+The final backbone, resolution, stem, and training duration were confirmed by
+the author. Architectural motivations below are technical interpretations of
+the code until the author confirms the experimental reasoning. Existing OOD
+reports describe earlier experiments, not the selected 400-epoch model.
+All repository paths below are relative to \codepath{assignment_2/}.
+
+\section{Model Architecture and Rationale}
+\label{sec:architecture}
+
+\subsection{Final encoder}
+The encoder in \codepath{models/resnet.py} uses BasicBlocks with stage depths
+$(3,4,6,3)$ and stage widths $(64,128,256,512)$. Each block applies two
+$3\times3$ convolutions with batch normalization, a residual addition, and
+ReLU activation. A $1\times1$ convolution with batch normalization projects
+the shortcut when the channel count or spatial resolution changes.
+Convolutional biases are disabled where batch normalization follows.
+
+The selected \texttt{half} stem consists of a $3\times3$, stride-1 convolution,
+batch normalization, ReLU, and a $3\times3$, stride-2 max pool. Adaptive global
+average pooling produces a 512-dimensional representation $h=f_\theta(x)$.
+The backbone contains no classification layer.
+
+\begin{table}[htbp]
+\centering
+\caption{Final encoder shapes for one $3\times224\times224$ image.}
+\begin{tabular}{llll}
+\toprule
+Component & Configuration & Channels & Spatial size \\
+\midrule
+Stem convolution & $3\times3$, stride 1 & 64 & $224\times224$ \\
+Stem max pool & $3\times3$, stride 2 & 64 & $112\times112$ \\
+Stage 1 & 3 BasicBlocks & 64 & $112\times112$ \\
+Stage 2 & 4 BasicBlocks; first stride 2 & 128 & $56\times56$ \\
+Stage 3 & 6 BasicBlocks; first stride 2 & 256 & $28\times28$ \\
+Stage 4 & 3 BasicBlocks; first stride 2 & 512 & $14\times14$ \\
+Global average pool & Adaptive $1\times1$ & 512 & $1\times1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Residual connections support optimization of the deeper encoder. The half
+stem preserves more early spatial detail than the implemented ImageNet stem
+($7\times7$/stride 2 followed by stride-2 pooling), while reducing the feature
+map size relative to the CIFAR stem without pooling. This is a plausible
+tradeoff between detail and computation; its empirical advantage requires a
+controlled comparison. Global pooling gives a fixed-size feature vector and
+allows the same encoder implementation to accept different resolutions.
+
+Convolutions use Kaiming-normal initialization. Batch-normalization scales and
+biases start at one and zero, respectively, except that the selected
+configuration zeros the last batch-normalization scale in every residual
+branch. No pretrained model weights are used.
+
+\noindent\pending{Explain why ResNet-34/half/224 was selected over ResNet-18,
+other stems, and lower resolutions. Identify the deciding validation result
+and any hardware constraint. Do not infer superiority from training loss alone.}
+
+\subsection{SimCLR projection head and training objective}
+The selected configuration uses a two-layer projection head:
+\[
+ h\in\mathbb{R}^{512}
+ \longrightarrow \operatorname{Linear}_{512\to512}
+ \longrightarrow \operatorname{BN}\longrightarrow\operatorname{ReLU}
+ \longrightarrow \operatorname{Linear}_{512\to128}
+ =z.
+\]
+The two linear layers have no bias in this configuration; there is no output
+batch normalization. The projection head separates the representation used
+downstream from the representation optimized by the contrastive objective.
+
+Two independent augmented views of each image form a positive pair. For a
+batch of $B$ original images, the loss processes $2B$ normalized projections.
+Writing $p(i)$ for the paired view and $\tau$ for temperature, the implemented
+NT-Xent objective is
+\[
+ \mathcal{L}=\frac{1}{2B}\sum_{i=1}^{2B}
+ -\log\frac{\exp(\operatorname{sim}(z_i,z_{p(i)})/\tau)}
+ {\sum_{k\ne i}\exp(\operatorname{sim}(z_i,z_k)/\tau)}.
+\]
+Self-similarities are masked. Each anchor has one positive and $2B-2$
+negatives; with $B=512$, this gives 1,022 negatives per anchor.
+
+\subsection{Downstream classification and unknown-class detection}
+Component 2 freezes the encoder and fits a $512\to50$ linear classifier. Its
+comparison script trains the same backbone and a linear head from random
+initialization on the labelled data, using matched stratified splits.
+
+The current Component 3 build script specifies a different downstream recipe:
+\begin{itemize}
+\item \texttt{proj1} features: the frozen encoder followed by the projection
+head's first linear--BN--ReLU block, yielding 512 features.
+\item A label audit combining nearest-neighbor votes and out-of-fold probe
+probabilities into CLEAN, RELABEL, AMBIGUOUS, and OUTLIER assignments.
+The classifier uses trusted CLEAN and RELABEL examples.
+\item A linear classifier with generalized cross entropy (default $q=0.7$).
+Five probes are averaged into a single linear layer, so inference does not
+require five encoder passes. Probe epochs are selected from a cross-validation
+curve rather than assumed to be 500.
+\item Nearest-class-mean (NCM) rejection using cosine distance in standardized
+feature space. The threshold is the 0.95 quantile of trusted out-of-fold known
+scores. A score above the threshold receives unknown label 50; otherwise the
+linear classifier predicts a known class in $\{0,\ldots,49\}$.
+\end{itemize}
+For normalized feature $u$ and normalized class centroids $c_k$,
+\[
+ s_{\mathrm{NCM}}(u)=1-\max_{k\in\{0,\ldots,49\}}u^\top c_k.
+\]
+The fitter also trains a separate OOD probe and supports MSP and energy
+scores. The inference implementation currently computes all three scores even
+when NCM is selected; this matters when measuring complete inference cost.
+These settings describe \codepath{component_3/build_submission.py}; a saved
+final bundle was not found in the inspected local artifact directory.
+\pending{Confirm that this recipe is used for the final submission.}
+
+\section{Total Number of Trainable Parameters}
+\label{sec:parameters}
+Parameter counts must distinguish SSL pretraining, frozen feature extraction,
+probe fitting, and inference. Batch-normalization running statistics are
+buffers, not trainable parameters. For $P$ scalar parameter tensors,
+\[
+ N_{\mathrm{all}}=\sum_{p\in P}\operatorname{numel}(p),\qquad
+ N_{\mathrm{train}}=\sum_{p\in P:\,p.\mathrm{requires\_grad}}
+ \operatorname{numel}(p).
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter evidence available at drafting time. M denotes million;
+log values are rounded. Analytic head counts follow directly from the code.}
+\begin{tabularx}{\linewidth}{Yrr}
+\toprule
+Component / phase & Total parameters & Trainable parameters \\
+\midrule
+Final ResNet-34 encoder, SSL phase & $\approx21.28$M & $\approx21.28$M \\
+Complete ResNet-34 SimCLR, SSL phase & $\approx21.61$M & $\approx21.61$M \\
+Two-layer projection head & 328,704 & 328,704 in SSL \\
+First projection block & 263,168 & 0 when frozen \\
+One $512\to50$ probe (including bias) & 25,650 & 25,650 when fitted \\
+Frozen feature extractor & \pending{Exact count} & 0 \\
+Complete final inference model & \pending{Exact count} & \pending{Check flags} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The full head count is $512\cdot512+2\cdot512+512\cdot128=328{,}704$;
+one probe has $512\cdot50+50=25{,}650$ parameters. Averaging the five classifier
+probes retains one probe's parameter count. A separately stored OOD probe
+adds another 25,650 parameters. Feature means, standard deviations, centroids,
+and calibration scores should be recorded separately as inference state.
+Inference performs no parameter updates, but this does not itself set
+\texttt{requires\_grad=False}: the loader freezes the feature extractor while
+the reconstructed linear probes retain their default parameter flags.
+Report those flags separately from the absence of optimization at inference.
+
+\noindent\pending{Use \codepath{models/model_stats.py} on the selected checkpoint
+and loaded final bundle to replace rounded backbone totals with exact counts.
+Count instantiated inference modules separately from all tensors stored in the
+bundle, which may include unused projection layers. Profiling was not executed
+during this draft.}
+
+\section{MACs and FLOPs of the Final Model}
+\label{sec:compute}
+Report a single forward pass at batch size 1 with a
+$1\times3\times224\times224$ RGB input. Use one multiply--accumulate as one MAC
+and two floating-point operations, so $\mathrm{FLOPs}=2\,\mathrm{MACs}$ for the
+convolution/linear subtotal. For a convolution with output dimensions
+$H_o\times W_o$, kernel $K_h\times K_w$, $C_i$ input channels, $C_o$ output
+channels, and $g$ groups,
+\[
+ \mathrm{MACs}_{\mathrm{conv}}=
+ H_oW_oC_o\frac{C_i}{g}K_hK_w,
+ \qquad
+ \mathrm{MACs}_{\mathrm{linear}}=d_{\mathrm{in}}d_{\mathrm{out}}.
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Required final measurements; values remain unmeasured.}
+\begin{tabularx}{\linewidth}{Yll}
+\toprule
+Forward path & MACs / image & FLOPs / image \\
+\midrule
+ResNet-34 encoder only & \pending{Measure} & \pending{Measure} \\
+Encoder + full SSL projection head & \pending{Measure} & \pending{Measure} \\
+Encoder + \texttt{proj1} + classifier & \pending{Measure} & \pending{Measure} \\
+Complete submitted inference path & \pending{Measure} & \pending{Measure} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The complete inference path includes feature standardization, the classifier,
+the separate OOD probe when present, centroid comparisons, and rejection.
+One $512\to50$ linear map costs 25,600 MACs, excluding bias addition;
+comparison with 50 centroids of dimension 512 also costs 25,600 MACs,
+excluding normalization and reduction. Explicitly state whether batch
+normalization, activations, pooling, residual additions, softmax, and
+log-sum-exp are counted. A convolution/linear subtotal must not be presented
+as a complete operator-level FLOP measurement. SSL training uses two views
+and backward computation, so its cost differs from one-image inference.
+
+\noindent\pending{Record measurement tool/version, operator coverage,
+precision, checkpoint, and exact totals. Verify that the measured forward
+path matches \codepath{component_3/infer.py}.}
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Data and experimental protocol}
+The training logs report 25,000 unlabelled images. Existing labelled-data
+audit records describe 1,300 images across 50 original classes. These folder
+labels may be noisy. The implementation normalizes RGB images using
+resolution-specific statistics estimated from the unlabelled data; the
+statistics cache records a maximum sample count of 4,000 and seed 0.
+
+SimCLR augmentations include random resized cropping (area scale
+$[0.08,1]$ in the selected run), horizontal flipping, color jitter with
+strength 2, grayscale conversion, and Gaussian blur. Evaluation resizes the
+shorter side and takes a center crop. Augmentation code uses PIL and tensor
+operations rather than pretrained vision models.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected final pretraining configuration, read from the saved
+checkpoint configuration and training logs.}
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Backbone / stem & ResNet-34 / half \\
+Image size / original-image batch size & $224\times224$ / 512 \\
+Epochs / warmup epochs & 400 / 10 \\
+Optimizer & LARS, momentum 0.9, trust coefficient 0.001 \\
+Base / final learning rate & 2.1 / 0, cosine schedule after warmup \\
+Weight decay / NT-Xent temperature & $10^{-6}$ / 0.2 \\
+Projection dimensions & $512\to512\to128$ \\
+Random seed / CUDA mixed precision & 0 / enabled \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Component 1: representation learning}
+\begin{table}[htbp]
+\centering
+\caption{Available completed pretraining runs. These losses are not a
+controlled measure of downstream representation quality.}
+\begin{tabular}{lrrrrr}
+\toprule
+Encoder / stem & Input & Batch & Epochs & Initial loss & Final loss \\
+\midrule
+ResNet-18 / CIFAR & 128 & 768 & 300 & 7.2152 & 3.3205 \\
+ResNet-34 / half & 224 & 512 & 400 & 6.7458 & 2.6751 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The loss values come from the first and last entries of the corresponding
+\codepath{checkpoints/*/metrics.jsonl} files (zero-based epochs 0--299 and
+0--399). Depth, stem, resolution, batch size, learning rate, and training
+duration change together. Therefore the lower ResNet-34 loss cannot isolate
+an architectural effect or establish superior classification performance.
+\pending{Add frozen-probe validation accuracy and any controlled ablations.}
+
+\subsection{Component 2: SSL versus supervised training from scratch}
+\codepath{component_2/compare_component2.py} implements matched stratified
+train/validation splits (default validation fraction 0.2) over seeds
+$\{0,1,2,3,4\}$. The SSL arm freezes the encoder and trains a linear probe;
+the supervised arm trains the same backbone and classifier end to end from
+random initialization. The script uses checkpoint-native normalization for
+SSL and labelled-data normalization for the supervised baseline. Report
+this preprocessing difference alongside optimizer and augmentation settings.
+
+\begin{table}[htbp]
+\centering
+\caption{Required Component 2 comparison for the selected final backbone.}
+\begin{tabularx}{\linewidth}{Yll}
+\toprule
+Method & Validation accuracy (mean $\pm$ SD) & Seeds \\
+\midrule
+Frozen SSL encoder + linear probe & \pending{Results} & \pending{Confirm} \\
+Supervised backbone from scratch & \pending{Results} & \pending{Confirm} \\
+SSL minus supervised (percentage points) & \pending{Paired difference} & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+No saved Component 2 comparison summary was found in the inspected results.
+The file \codepath{scripts/average.txt} reports 41.08\% validation and 81.08\%
+training accuracy over 12 runs, but it does not identify the checkpoint,
+protocol, seeds, or per-run values. It is not used as a final-model result.
+
+\subsection{Component 3: available earlier OOD experiments}
+\begin{table}[htbp]
+\centering
+\caption{Earlier 100-image proxy evaluations (50 known, 50 patch-shuffled
+unknown proxies), using the energy scorer selected before evaluation.
+All accuracy and rate columns are percentages; AUROC is on $[0,1]$.}
+\begin{tabular}{lrrrrr}
+\toprule
+Run & Known accuracy & AUROC & OOD recall & Known FRR & Open-set accuracy \\
+\midrule
+E1 & 34.0 & 0.6552 & 22.0 & 12.0 & 27.0 \\
+E2 & 36.0 & 0.5860 & 8.0 & 12.0 & 21.0 \\
+E3 & 26.0 & 0.6768 & 4.0 & 4.0 & 15.0 \\
+E4 & 32.0 & 0.7672 & 26.0 & 4.0 & 29.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Here known accuracy is closed-set accuracy before rejection. FRR is the
+fraction of known images rejected. Open-set accuracy counts correct known
+classifications after rejection and correctly rejected unknowns over all
+test images.
+
+E1 uses \texttt{simclr\_c\_128\_384} with original labels and a 100-epoch
+probe; E2 uses \texttt{simclr\_r34\_half\_128\_512} with the same stated probe
+duration. E3 uses that earlier ResNet-34 checkpoint with the relabelled and
+filtered export and a 500-epoch probe. E4 uses
+\texttt{simclr\_c\_128\_768\_jit2\_300ep} with that export and a 500-epoch
+probe. E1/E2 report 962 fitting and 238 calibration images; E3/E4 report
+582 fitting and 145 calibration images.
+
+These runs change the dataset, checkpoint, and sometimes probe duration;
+they are descriptive records rather than controlled ablations. They do not
+measure the current \texttt{proj1}/GCE/five-probe/NCM submission recipe.
+Patch-shuffled images test a synthetic proxy task, not detection of genuine
+unseen semantic classes. The reports also leave encoder-pretraining overlap
+unverified. Label cleaning performed before splitting may create additional
+dependence that must be checked before claiming an independent evaluation.
+
+\noindent\pending{Insert final-model known accuracy, accuracy after rejection,
+OOD AUROC, OOD recall, known FRR, balanced detection accuracy, and open-set
+accuracy. Identify checkpoint/epoch, split IDs, sample counts, label source,
+threshold calibration, and whether unknowns are genuine unseen classes.
+Report repeated-run uncertainty when available.}
+
+\section{Additional Key Indicators}
+\label{sec:indicators}
+\begin{table}[htbp]
+\centering
+\caption{Indicators relevant to the implemented architecture and components.}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Indicator & Current evidence or required addition \\
+\midrule
+Representation dimensions & Encoder 512; SSL projection 128; \texttt{proj1} 512. \\
+Contrastive batch & 512 original images; 1,024 views; 1,022 negatives per anchor. \\
+Class coverage & 50 known classes; unknown output label 50. \\
+Label-audit quality & \pending{Final counts by action, class coverage, promoted examples, and manual verification.} \\
+Threshold & Build recipe fixes NCM and quantile 0.95; \pending{actual threshold from final bundle.} \\
+Cross-validation & \pending{Actual folds, chosen probe epochs, and per-fold accuracy; defaults are not results.} \\
+Training resources & CUDA and AMP recorded; \pending{GPU model, GPU-hours, peak memory.} \\
+Inference efficiency & \pending{Latency, throughput, hardware, precision, batch size, warmup protocol.} \\
+Artifact size & \pending{Final bundle size and distinction between stored and executed parameters.} \\
+Reproducibility & \pending{Final checkpoint path/epoch, code revision, dependency versions, split/seed records.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The 0.95 calibration quantile is a calibration-set choice, not a guarantee of
+5\% known rejection on future data. Likewise, accuracy on automatically
+selected CLEAN examples describes a selected subset and should be reported
+alongside all-image accuracy and independent ground-truth evaluation.
+
+\section{Failed Design Decision or Experiment and Lessons Learned}
+\label{sec:failure}
+\subsection{Provisional case: retaining only confident density clusters}
+\textbf{Design and intended purpose.}
+The saved label-cleaning sweep varies cosine similarity, minimum cluster
+size, purity, and voting margin. A plausible aim was to retain coherent
+groups and correct noisy labels using cluster consensus.
+\pending{Confirm the original hypothesis and whether this approach was abandoned.}
+
+\textbf{Observed failure mode.}
+In \codepath{results/one_at_a_time_v1/comparison_review.csv}, the setting
+similarity 0.85, minimum samples 2, purity 0.55, and margin 0.10 retained
+114 of 1,300 images (8.77\%) across only 28 classes. It therefore omitted
+22 of the 50 known classes from the retained subset and marked 1,104 images
+as outlier candidates. At similarity 0.75 with the same other settings,
+the largest cluster contained 950 images, while only 68 images across
+14 classes were retained. These are candidate cluster/audit outcomes,
+not verified ground-truth corrections or measured classifier accuracies.
+
+\textbf{Why this did not meet the goal.}
+Using the strict retained subset alone would sacrifice most training examples
+and class coverage. The low-threshold run exhibits a very large cluster,
+whereas the strict run leaves many points outside accepted clusters.
+These observations are consistent with threshold sensitivity and inadequate
+separation in the feature space; they do not prove that every rejected image
+is mislabeled or that the representation has collapsed.
+
+\textbf{What was learned and the implementation response.}
+Cleaning should balance confidence with retained data and per-class support.
+The current audit uses both neighbor votes and out-of-fold predictions,
+caps relabeling, and includes a minimum trusted-example guard per class.
+This avoids relying exclusively on accepted density clusters. Forced
+promotions can still admit uncertain labels and should be counted and
+checked. \pending{Confirm whether the failed cluster experiment motivated
+these changes, and provide a downstream before/after result if available.}
+
+\appendix
+\section{Evidence and Remaining Inputs}
+\begin{itemize}
+\item Final architecture: \codepath{models/resnet.py},
+\codepath{models/projection_head.py}, and \codepath{models/simclr.py}.
+\item Selected training configuration and logs:
+\codepath{checkpoints/simclr_r34_half_128_1024_jit2_300ep/}.
+Despite its name, the saved configuration specifies 224 pixels, batch 512,
+and 400 epochs. The metrics reach zero-based epoch 399.
+\item Earlier OOD tables: \codepath{results/simclr_c/ood_100/report.json},
+\codepath{results/simclr_r34/ood_100/report.json},
+\codepath{results/ood_100_relabelled_member080/report.json}, and
+\codepath{results/simclr_c_jit/ood_100_relabelled_member080/report.json}.
+\item Submission recipe: \codepath{component_3/build_submission.py},
+\codepath{component_3/fit_submission.py}, \codepath{component_3/noise.py},
+\codepath{component_3/probe.py}, and \codepath{component_3/infer.py}.
+\item Missing author inputs: author/roll numbers, page limit, final checkpoint
+identity, model-selection rationale, Component 2 comparison results,
+final Component 3 results and artifact, and confirmation of the failed
+experiment narrative. Exact profiling measurements are also pending.
+\end{itemize}
+
+\end{document}
