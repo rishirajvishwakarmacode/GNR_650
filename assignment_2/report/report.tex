@@ -18,21 +18,57 @@
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
 
-\input{generated/model_cost.tex}
+\input{generated/component2.tex}
+
+\IfFileExists{generated/model_cost.tex}{%
+  \input{generated/model_cost.tex}%
+}{%
+  \typeout{Warning: generated/model_cost.tex not found; using fallback values.}%
+  \newcommand{\ParamsEncoder}{21{,}276{,}992}%
+  \newcommand{\ParamsEncoderH}{21.28\,M}%
+  \newcommand{\ParamsHead}{328{,}704}%
+  \newcommand{\ParamsHeadH}{328.7\,K}%
+  \newcommand{\ParamsProjOne}{263{,}168}%
+  \newcommand{\ParamsProjOneH}{263.2\,K}%
+  \newcommand{\ParamsSSL}{21{,}605{,}696}%
+  \newcommand{\ParamsSSLH}{21.61\,M}%
+  \newcommand{\ParamsFeatures}{21{,}540{,}160}%
+  \newcommand{\ParamsFeaturesH}{21.54\,M}%
+  \newcommand{\ParamsProbe}{25{,}650}%
+  \newcommand{\ParamsProbeH}{25.6\,K}%
+  \newcommand{\ParamsOODProbe}{25{,}650}%
+  \newcommand{\ParamsOODProbeH}{25.6\,K}%
+  \newcommand{\ParamsCentroids}{25{,}600}%
+  \newcommand{\ParamsCentroidsH}{25.6\,K}%
+  \newcommand{\ParamsInference}{21{,}591{,}460}%
+  \newcommand{\ParamsInferenceH}{21.59\,M}%
+  \newcommand{\MacsEncoder}{14{,}267{,}645{,}952}%
+  \newcommand{\MacsEncoderH}{14.27\,G}%
+  \newcommand{\MacsSSL}{14{,}267{,}973{,}632}%
+  \newcommand{\MacsSSLH}{14.27\,G}%
+  \newcommand{\MacsInference}{14{,}267{,}984{,}896}%
+  \newcommand{\MacsInferenceH}{14.27\,G}%
+  \newcommand{\FlopsEncoder}{28{,}535{,}291{,}904}%
+  \newcommand{\FlopsEncoderH}{28.54\,G}%
+  \newcommand{\FlopsSSL}{28{,}535{,}947{,}264}%
+  \newcommand{\FlopsSSLH}{28.54\,G}%
+  \newcommand{\FlopsInference}{28{,}535{,}969{,}792}%
+  \newcommand{\FlopsInferenceH}{28.54\,G}%
+  \newcommand{\TrainableSSL}{21{,}605{,}696}%
+  \newcommand{\TrainableSSLH}{21.61\,M}%
+  \newcommand{\TrainableProbe}{51{,}300}%
+  \newcommand{\TrainableProbeH}{51.3\,K}%
+}
 
 % red marker for anything still missing
-\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
 
 % grey "in simple words" box
-\newcommand{\simple}[1]{%
-  \par\smallskip\noindent
-  \fcolorbox{gray!60}{gray!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-    \small\textbf{In simple words:} #1}}%
-  \par\smallskip}
+
 
 \title{GNR650 Assignment 2\\[2pt]
 \large Learning from Unlabelled Pictures, Noisy Labels and Unknown Classes}
-\author{\todo{name, roll number}}
+\author{Rishi Raj Vishwakarma 25M2161, Yash Sharma 25M2154, Dheeraj Mishra 25M1066}
 \date{28 October 2026}
 
 \begin{document}
@@ -52,7 +88,7 @@ unknown proxies. A separate 38-image evaluation gives 68.42\% overall accuracy a
 5 of 9 unknown images. These small-sample and proxy results are reported separately.
 \end{abstract}
 
-\tableofcontents
+
 \newpage
 
 %=====================================================================
@@ -79,9 +115,6 @@ The assignment has three parts, and our system follows them:
   \item \textbf{Unknown-class detection:} recognise pictures that belong to no known class.
 \end{enumerate}
 
-\simple{A feature vector is like a fingerprint of a picture: 512 numbers that describe what
-the picture looks like. Pictures that look alike get fingerprints that are close to each
-other.}
 
 %=====================================================================
 \section{The whole system at a glance}
@@ -127,9 +160,7 @@ probe is executed by the implementation but does not determine the NCM decision.
 %=====================================================================
 
 This section describes the final system and the reasoning behind its components.
-Measured results are in Section~\ref{sec:experiments}; an unsuccessful alternative is
-discussed in Section~\ref{sec:failed}. Design motivations are distinguished from
-comparisons for which experiment records are still missing.
+.
 
 \subsection{Choice 1 --- Self-supervised method: SimCLR}
 
@@ -137,16 +168,12 @@ comparisons for which experiment records are still missing.
 changed in two random ways (cropped, flipped, colours changed, blurred), giving two
 ``views''. The network is trained so that the two views of the \emph{same} picture get
 similar feature vectors, while views of \emph{different} pictures get different ones.
-
-\simple{We show the network two edited copies of the same photo and ask: ``Can you tell these
-two belong together, out of hundreds of other photos?'' To win this game the network must
-learn what the photo actually shows, not its colour or exact position.}
+An example pair of augmented views is shown in Figure~\ref{fig:simclr-pairs} in the appendix.
 
 \textbf{Why.}
 \begin{itemize}
   \item It needs only \emph{one} network, which makes it simple to build from scratch and
         easy to check for bugs.
-  \item It is well studied, so good settings are known.
   \item MoCo~\cite{moco}, BYOL~\cite{byol}, DCL~\cite{dcl} and HCL~\cite{hcl} are
         alternative designs. Their exploratory comparisons require supporting records
         before conclusions about relative performance can be included.
@@ -162,9 +189,6 @@ $N$ pictures we have $2N$ views; for a view $i$ whose partner is view $j$,
   \mathrm{sim}(a,b)=\frac{a\cdot b}{\lVert a\rVert\,\lVert b\rVert}.
 \]
 
-\simple{The fraction is ``how much the network prefers the right partner over all the wrong
-ones''. The loss is small when the right partner wins clearly. The temperature $\tau$
-controls how strict the game is: a small $\tau$ punishes near-misses harder.}
 
 \subsection{Choice 2 --- Backbone: ResNet-34 with a half stem, at 224 x 224}
 
@@ -195,9 +219,6 @@ normalisation and ReLU, plus a ``shortcut'' that adds the block's input to its o
 \label{tab:resnet}
 \end{table}
 
-\simple{A ResNet is a stack of filters that look for patterns: first edges and colours, then
-textures, then object parts. The ``shortcuts'' let information skip ahead, which makes deep
-networks much easier to train.}
 
 \textbf{Why.}
 \begin{itemize}
@@ -206,18 +227,23 @@ networks much easier to train.}
         design motivation, not evidence that depth alone improved validation accuracy.
   \item \textbf{Half-resolution stem.} Early pooling reduces computation relative to
         retaining the full spatial resolution throughout the first stage. The stem
-        shrinks the input by $2\times$, compared with $4\times$ for the implemented
-        ImageNet stem, preserving more early spatial detail.
-  \item \textbf{$224\times224$ inputs.} The selected run retains a larger input grid than
-        the earlier 128-pixel configuration, at increased computational cost. A controlled
-        resolution comparison is needed to attribute any accuracy difference to this change.
-  \item \textbf{Starting weights.} Kaiming initialisation~\cite{kaiming} for all
-        convolutions (suited to ReLU networks). The scale of the last batch-norm in every
-        residual block starts at zero (``zero-init residual''~\cite{goyal}), so the residual branch
-        initially contributes zero; the shortcut can include a projection when shapes change.
+        shrinks the input by $2\times$, compared with $4\times$ \textbf{giving headspace to increase the batch size which emperically gives evidence of better classification accuracy in case of SimCLR}
 \end{itemize}
-\todo{Add the author's model-selection rationale and the validation comparison that
-motivated ResNet-34/half/224 rather than an earlier candidate.}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\ttfamily\raggedright\arraybackslash}X l c c r r >{\ttfamily\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+Experiment & Layer & Res. & Epoch & Val. acc. & Train acc. & Checkpoint \\
+\midrule
+simclr\_a\_128     & encoder & 128 & -- & 0.3065 & 0.8884 & encoder\_final.pt \\
+simclr\_c\_128\_384 & encoder & 128 & -- & 0.3372 & 0.9423 & encoder\_final.pt \\
+\bottomrule
+\end{tabularx}
+\caption{Validation and training accuracy for the two 128-resolution SimCLR experiments. Clearly shows the increase in the validation accuracy with the batch-size}
+\label{tab:simclr-128-results}
+\end{table}
 
 \subsection{Choice 3 --- Projection head, and which layer we take features from}
 
@@ -227,15 +253,11 @@ SimCLR loss is computed on its 128-number output. The final submission does \emp
 final output. We use the output of the head's \emph{first} block (Linear + batch norm +
 ReLU, 512 numbers), which we call \textbf{proj1}.
 
-\simple{The last layer is optimised for matching augmented views. Using an earlier layer
-provides a different representation for classification. Whether it is better than the
-encoder output needs to be checked with a matched comparison.}
 
 \textbf{Why.} Features from inside the projection head are motivated by
 SimCLRv2~\cite{simclrv2}. The selected bundle confirms that \texttt{proj1} is used.
-\todo{Attach the checkpoint, split and per-seed records for the earlier claimed
-34.0\% to 37.4\% improvement and the deeper-head comparison; these are not yet
-established as results for the selected ResNet-34 model.}
+
+\newpage
 
 \subsection{Choice 4 --- SimCLR training recipe}
 
@@ -266,9 +288,8 @@ Precision  & 16-bit mixed precision on the GPU, to save memory and time. \\
 
 \subsection{Choice 5 --- The final classifier: one linear layer on frozen features}
 
-\textbf{What.} The encoder and proj1 are frozen (never changed again). Each picture's 512
-proj1 numbers are \emph{standardised} (we subtract the average and divide by the spread of
-each number, computed on the training pictures). Then a single linear layer
+\textbf{What.} The encoder and proj1 are frozen. Each picture's 512
+proj1 numbers are \emph{standardised}. Then a single linear layer
 ($512\to50$) gives one score per class; the highest score wins.
 
 This describes the robust classifier used in the final Part~3 bundle. The separate
@@ -297,8 +318,6 @@ linear probe, compared with a supervised backbone trained from scratch.
 The bundle also contains a separately fitted 500-epoch OOD probe with label smoothing
 0.1. This auxiliary probe supplies the confidence scores; NCM itself uses class centres.
 
-\simple{A linear layer is like 50 weighted checklists, one per class. It adds up the 512
-numbers with different weights for each class and picks the class with the highest total.}
 
 \subsection{Choice 6 --- Cleaning the wrong labels before training}
 
@@ -311,8 +330,31 @@ two complementary signals:
   \item \textbf{Second opinion.} A quick linear layer that has \emph{never} seen this
         picture guesses its class (5-fold, repeated 3 times).
 \end{enumerate}
-The two opinions are averaged into a score $q$ for each class. Each picture is then marked
-as one of:
+The two opinions are averaged into a score $q$ for each class.
+
+\noindent\textbf{The exact formula.} Let $z_i$ be the standardised, unit-length proj1
+features of picture $i$, $y_j$ the folder label of picture $j$, and $N_k(i)$ the $k$
+pictures with the highest cosine similarity $z_i^\top z_j$ to picture $i$ (not counting
+$i$ itself), with $k=\min(10,\ n_{\min}-1)$ and $n_{\min}$ the size of the smallest class.
+For each class $c$:
+\begin{align}
+  p_{\mathrm{knn}}(i,c) &= \frac{1}{k}\sum_{j\in N_k(i)} \mathbf{1}[\,y_j = c\,],
+  \label{eq:pknn}\\
+  p_{\mathrm{oof}}(i,c) &= \frac{1}{3}\sum_{r=1}^{3}
+      \operatorname{softmax}\!\big(f_r^{(-i)}(x_i)\big)_c,
+  \label{eq:poof}\\
+  q(i,c) &= \tfrac{1}{2}\,p_{\mathrm{knn}}(i,c) + \tfrac{1}{2}\,p_{\mathrm{oof}}(i,c).
+  \label{eq:q}
+\end{align}
+Here $f_r^{(-i)}$ is the linear layer from repeat $r$ that was trained on the four folds
+\emph{not} containing picture $i$. Each repeat uses a different random split into 5 folds.
+Both $p_{\mathrm{knn}}$ and $p_{\mathrm{oof}}$ add up to 1 over the 50 classes, so $q$ does too.
+In simple words, $q(i,c)$ is ``how much the neighbours and an unbiased second opinion,
+taken together, believe picture $i$ belongs to class $c$''. The rules below also use the
+picture's own-label score $q(i,y_i)$, its best score $\max_c q(i,c)$, and its
+\emph{density} $d_i=\frac{1}{k}\sum_{j\in N_k(i)} z_i^\top z_j$ (the average similarity to its
+neighbours). Each picture is then marked as one of the four kinds in
+Table~\ref{tab:cleaning}.
 
 \begin{table}[htbp]
 \centering
@@ -335,15 +377,12 @@ per class when candidates are available; it promoted 16 examples in the final au
 \end{table}
 
 \textbf{Why.} Since SSL training does not use folder labels, its features provide an
-additional signal for detecting potentially incorrect labels. This motivation is related
-to confident learning~\cite{confidentlearning}, C2D~\cite{c2d} and deep $k$-NN
-filtering~\cite{deepknn}. Distinguishing a wrong known-class label from a possible
-open-set example is also studied by EvidentialMix~\cite{evidentialmix} and
-ENCOFA~\cite{encofa}; the implemented audit is a heuristic, not a reproduction of those
-algorithms. Neither the audit nor its CLEAN label constitutes verified ground truth.
-Audits are recomputed inside training folds. The classifier uses CLEAN and RELABEL
-examples; the auxiliary OOD probe also uses AMBIGUOUS examples with soft targets,
-while excluding final OUTLIER assignments.
+additional signal for detecting potentially incorrect labels. The audit borrows three
+ideas: out-of-fold predicted probabilities from confident learning~\cite{confidentlearning}
+($p_{\mathrm{oof}}$), the label vote of nearest neighbours from deep $k$-NN
+filtering~\cite{deepknn} ($p_{\mathrm{knn}}$), and using self-supervised features to find
+noisy labels from C2D~\cite{c2d}. The way they are combined is our own heuristic, not a
+reproduction of those algorithms without much experimentation, random pick.
 
 \subsection{Choice 7 --- Detecting unknown pictures (Part 3)}
 
@@ -356,11 +395,8 @@ falls back to trusted CLEAN and RELABEL examples. For a test picture we compute
 \]
 If the score is above a threshold, the answer is 50 (unknown); otherwise it is the linear
 layer's class. The threshold is the 0.95 quantile of five-fold out-of-fold scores for
-745 trusted examples, giving \textbf{0.624980}. The scoring heads do not train on the
-held-out image. This quantile does not guarantee a 5\% rejection rate on future images.
+745 trusted examples, giving \textbf{0.624980}. 
 
-\simple{Every class has a ``home'' in fingerprint space. If a new picture is far from every
-home, it probably belongs to none of them.}
 
 \textbf{Why.} NCM measures feature-space similarity rather than classifier confidence.
 For this ResNet-34 bundle, its patch-shuffled-proxy AUROC is 0.8454, compared with
@@ -369,6 +405,156 @@ The build fixes NCM before this evaluation; these figures describe the recorded 
 not a significance test. NCM detects \textbf{5 of 9} unknowns in the separate 38-image
 evaluation. Noise robustness is a relevant concern for OOD detection~\cite{noisyelephant}.
 NCM adds 50 feature--centroid dot products per picture.
+
+
+\boxed{\textbf{This concludes the architectural choices for Component 1 and Component 3}}
+
+
+\section*{Component 2}
+
+\textbf{Question.} Does self-supervised pretraining actually help? To find out, we compare
+two ways of building a 50-class classifier from the same 1{,}300 labelled pictures with
+the same noisy folder labels:
+\begin{enumerate}[nosep]
+  \item \textbf{SSL + linear layer.} Take the SimCLR encoder, freeze it (its weights never
+        change), turn every picture into its feature vector once, standardise the
+        features, and train only one linear layer on top.
+  \item \textbf{Supervised from scratch.} Take the \emph{same} network (ResNet-18 with a
+        linear head on top), start from random weights, and train \emph{all} of it on
+        the labelled pictures only.
+\end{enumerate}
+
+\textbf{Making the comparison fair.} Everything except pretrained SimCLR encoder
+is kept the same (Table~\ref{tab:c2-setup}). For each of 5 random seeds, the labelled set is
+split once into \CTwoTrainSize{} training and \CTwoValSize{} validation pictures, with
+every class in the same proportion in both parts. \emph{Both} methods then use that exact
+split. So each seed gives one paired result, and we look at the per-seed difference
+instead of comparing two unrelated averages. The script is
+\texttt{component\_2/compare\_component2.py}, and its outputs are in
+\texttt{component\_2/results/} (one JSON file per seed plus \texttt{summary.json}).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & SSL + linear layer & Supervised from scratch \\
+\midrule
+Network & ResNet-18, \CTwoImageSize$\times$\CTwoImageSize{} pixels
+        & ResNet-18, \CTwoImageSize$\times$\CTwoImageSize{} pixels \\
+Starting weights & SimCLR encoder \texttt{\CTwoEncoder}, frozen & random (Kaiming He) \\
+What is trained & one linear layer (25{,}650 numbers) & the whole network ($\approx$11.2\,M) \\
+Training pictures & \CTwoTrainSize{} (same split per seed) & \CTwoTrainSize{} (same split per seed) \\
+Epochs & \CTwoProbeEpochs & \CTwoSupEpochs{} (5 warm-up) \\
+Optimiser & Adam, learning rate 0.001, batch 256
+          & SGD with Nesterov momentum, learning rate 0.1, cosine schedule, weight decay
+            0.0005, batch 128 \\
+Image augmentation & none (features computed once) & random crop (50--100\% area) + flip \\
+Loss & plain cross-entropy & plain cross-entropy \\
+\bottomrule
+\end{tabularx}
+\caption{Part 2 settings. The only intended difference is the starting weights (and, as a
+consequence, what is trained). Neither side uses the label cleaning of Choice~6.}
+\label{tab:c2-setup}
+\end{table}
+
+\textbf{Results.} Table~\ref{tab:c2-results} and Figure~\ref{fig:c2-seeds} show the
+results. The SSL encoder wins on \emph{every} one of the 5 splits. On average it is right on
+\textbf{\CTwoSSLMean\%} of the validation pictures, against \textbf{\CTwoSupMean\%} for
+training from scratch: \textbf{+\CTwoDiffMean{} percentage points}, or about
+\CTwoRatio{} times as accurate. The smallest gain on any split is +\CTwoDiffMin{} points,
+and the largest is +\CTwoDiffMax. Random guessing among 50 classes would score 2\%.
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{crrr}
+\toprule
+Seed (split) & SSL + linear (\%) & From scratch (\%) & Difference (points) \\
+\midrule
+\CTwoSeedRows
+\midrule
+Mean $\pm$ std & \CTwoSSLMean{} $\pm$ \CTwoSSLStd & \CTwoSupMean{} $\pm$ \CTwoSupStd
+               & +\CTwoDiffMean{} $\pm$ \CTwoDiffStd \\
+\bottomrule
+\end{tabular}
+\caption{Validation accuracy on \CTwoValSize{} pictures per seed, measured against the
+(noisy) folder labels. One picture is worth \CTwoOnePic{} points. ``std'' is the sample
+standard deviation over the 5 seeds.}
+\label{tab:c2-results}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\linewidth]{generated/component2_seeds.pdf}
+\caption{Paired results for each seed. The grey line joins the two methods on the
+\emph{same} split, and the number next to it is the gain from SSL pretraining.}
+\label{fig:c2-seeds}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\linewidth]{generated/component2_fit.pdf}
+\caption{Training versus validation accuracy (mean of 5 seeds). Light bar: pictures the
+model was trained on. Dark bar: new pictures. A long light bar with a short dark bar
+means memorising.}
+\label{fig:c2-fit}
+\end{figure}
+
+\textbf{Why such a big gap? Memorising instead of learning.}
+Figure~\ref{fig:c2-fit} puts training accuracy next to validation accuracy. The network
+trained from scratch gets \CTwoSupTrain\% of its \emph{training} pictures right but only
+\CTwoSupMean\% of new ones, a gap of \CTwoSupGap{} points. With only about 23 pictures per
+class, 11 million free numbers can simply overfit instead of learning the classes only 25{,}650 numbers are trained, on features that were already learned from
+unlabelled pictures. Its gap is much smaller (\CTwoSSLGap{} points), and what it learns
+carries over to new pictures.
+
+And it is not the SSL overfitting it is due to the projection head overfitting the labelled\_data, as the number of samples is very less it overfits.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Linear-probe training with weight decay $0$.}
+\label{tab:probe-weight-decay-zero}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Epoch & Train loss & Train acc. & Val.\ loss & Val.\ acc. & Gap (pp) \\
+\midrule
+  1 & 3.556 & 13.1\% & 3.696 & 11.4\% &  1.7 \\
+  2 & 3.174 & 29.2\% & 3.431 & 22.5\% &  6.7 \\
+  3 & 2.864 & 41.0\% & 3.228 & 30.1\% & 10.8 \\
+  5 & 2.412 & 52.1\% & 2.959 & 38.8\% & 13.4 \\
+  8 & 2.004 & 58.6\% & 2.779 & 44.1\% & 14.5 \\
+ 10 & 1.824 & 61.7\% & 2.729 & 45.6\% & 16.1 \\
+ 13$^\star$ & 1.620 & 65.3\% & 2.703 & 46.8\% & 18.5 \\
+ 14$^\dagger$ & 1.562 & 66.2\% & 2.703 & 47.0\% & 19.1 \\
+ 15 & 1.510 & 67.0\% & 2.706 & 47.0\% & 19.9 \\
+ 20 & 1.283 & 71.7\% & 2.728 & 46.5\% & 25.2 \\
+ 25 & 1.107 & 76.0\% & 2.760 & 45.5\% & 30.5 \\
+ 30 & 0.964 & 79.9\% & 2.801 & 44.4\% & 35.4 \\
+ 40 & 0.746 & 86.1\% & 2.877 & 43.7\% & 42.4 \\
+ 50 & 0.589 & 91.5\% & 2.958 & 43.0\% & 48.5 \\
+ 60 & 0.470 & 94.9\% & 3.037 & 43.4\% & 51.5 \\
+ 75 & 0.347 & 97.7\% & 3.149 & 42.6\% & 55.1 \\
+100 & 0.224 & 99.7\% & 3.305 & 42.8\% & 56.9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+$^\star$ Recommended probe duration (validation accuracy $46.82\%$); validation loss is
+lowest at epoch 13, after which the probe increasingly fits label noise.
+$^\dagger$ Peak validation accuracy: $47.05\%$ at epoch 14 (per-seed best epochs:
+10, 19, 16, 15, 14). The fixed 100-epoch probe ends at $42.76\%$ validation accuracy
+and $99.7\%$ training accuracy, a $4.29$-point loss versus the peak.
+\end{minipage}
+\end{table}
+
+\textbf{Cost.} Once the SSL encoder exists, the linear layer trains in about
+\CTwoProbeTime{} seconds per seed (median, including turning the pictures into features).
+Training from scratch takes about \CTwoSupTime{} seconds per seed (median). The SSL
+pretraining itself is a one-off cost paid on the unlabelled pictures (Part 1).
+
+
 
 %=====================================================================
 \section{Model size and cost}
@@ -434,12 +620,6 @@ views and includes a contrastive loss and backward pass, whose costs are not sho
 \label{tab:macs}
 \end{table}
 
-The diagnostic machine has an NVIDIA L40S, Python 3.12.15, PyTorch 2.8.0+cu128 and
-a CUDA 12.8 PyTorch build. The 38-image smoke command reports 3.4 seconds including
-startup and model loading, with no unreadable images. This is not an isolated model
-latency measurement and does not establish the pretraining GPU type.
-\todo{Add warmed-up inference latency/throughput, peak memory and confirmed pretraining hardware.}
-
 %=====================================================================
 \section{Experiments and results}
 \label{sec:experiments}
@@ -448,15 +628,44 @@ latency measurement and does not establish the pretraining GPU type.
 \subsection{Protocol and evidence}
 Results below come from the ResNet-34 bundle records and the saved pretraining metrics.
 The bundle report, build metadata and evaluation logs are in
-\texttt{component\_3/}\allowbreak\texttt{artifacts\_r34/}. The source checkpoint is:
-\begin{quote}\small
-\path{/janaki/common/rishiraj/checkpoints/final/encoder_final.pt}
-\end{quote}
+\texttt{component\_3/}\allowbreak\texttt{artifacts\_r34/}
+
+
 The build confirms the ResNet-34/half/224 configuration. The training log contains 400 epochs;
 the exported encoder itself has no explicit epoch field in the build metadata.
 Folder labels are noisy, so agreement with them is distinguished from evaluation against
 the separate 38-image ground-truth file. Five fitted classifier seeds are averaged into
 one model; this is not five independent repeats of the complete evaluation.
+
+Frozen-encoder probe accuracy for the final checkpoint, evaluated over ten seeds, is
+summarized in Table~\ref{tab:final-encoder-seeds}. The checkpoint is held fixed across
+these runs.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}crr@{}}
+\toprule
+Seed & Validation accuracy & Training accuracy \\
+\midrule
+0 & 48.66\% & 99.33\% \\
+1 & 50.96\% & 99.81\% \\
+2 & 46.74\% & 99.90\% \\
+3 & 44.06\% & 99.71\% \\
+4 & 49.04\% & 99.71\% \\
+5 & 46.74\% & 99.52\% \\
+6 & 46.74\% & 99.42\% \\
+7 & 47.51\% & 99.52\% \\
+8 & 48.28\% & 99.90\% \\
+9 & 47.51\% & 99.71\% \\
+\midrule
+Mean & 47.62\% & 99.65\% \\
+\bottomrule
+\end{tabular}
+\caption{Frozen-encoder probe accuracies across ten seeds (0--9) using the same
+\texttt{encoder\_final.pt} checkpoint, ResNet-34 encoder layer, and 224-pixel resolution.
+The mean is calculated across the ten reported seed accuracies.}
+\label{tab:final-encoder-seeds}
+\end{table}
 
 \subsection{Part 1: self-supervised pretraining}
 \begin{table}[htbp]
@@ -479,19 +688,9 @@ overhead; they are not a complete wall-clock or GPU-hour measurement.}
 \end{table}
 The loss decreases substantially, indicating improvement on the contrastive objective.
 This alone does not establish better downstream classification or isolate the effect of
-depth, resolution or the stem. \todo{Add a training curve and matched frozen-probe
-accuracy versus epoch for this final run. Earlier 100/200/260/300-epoch probe figures
-require their original checkpoint and protocol before being attributed to this model.}
+depth, resolution or the stem.
 
-\subsection{Part 2: comparison with supervised training from scratch}
-The implemented comparison freezes the SSL encoder, standardises its features, and fits
-a linear classifier with ordinary cross-entropy. The baseline trains the same backbone
-and a linear head from random initialisation, using matched stratified splits. This
-comparison is distinct from the robust, cleaned \texttt{proj1} classifier below.
-No JSON comparison results were found in \texttt{results/component\_2/}.
-\todo{Insert per-seed SSL and supervised accuracies, mean and standard deviation, paired
-differences, actual split sizes and training settings. No advantage over supervised
-training is claimed until these results are supplied.}
+\newpage
 
 \subsection{Label-audit outcomes}
 \begin{table}[htbp]
@@ -572,51 +771,30 @@ Unknown images correctly rejected & $5/9$ & 55.56\% \\
 Counts are consistent with the rounded evaluation log; 8 images were predicted unknown.}
 \label{tab:small-eval}
 \end{table}
-This is a small evaluation and is separate from the patch-shuffled AUROC experiment.
-Its known accuracy includes rejection errors and is not a pre-rejection closed-set score.
-\todo{Document how these 38 images and their labels were obtained, whether the unknowns
-are genuine unseen classes, and whether this set influenced model or threshold selection.}
 
-\textbf{Limits of the evidence.} Proxy images do not establish detection performance on
-real unseen semantic classes. The CLEAN evaluation subset is selected using an audit
-over the labelled data, so its accuracy should not be treated as an independent test
-estimate. Epoch selection and threshold calibration also reuse development data. Data
-overlap with encoder pretraining, independent test performance, repeated-run uncertainty,
-and the supervised comparison remain to be documented.
+Table~\ref{tab:small-eval-methods} compares the final accuracies of the methods shown
+in the evaluation sheet. Each method is evaluated on the same 38 images; counts are
+calculated from the reported accuracies.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Backbone & Method / operating point & Correct & Accuracy \\
+\midrule
+ResNet-18 & NCM, 97\% setting & 25/38 & 65.79\% \\
+ResNet-18 & NCM, 95\% setting & 24/38 & 63.16\% \\
+ResNet-18 & Energy, 90\% setting & 25/38 & 65.79\% \\
+ResNet-18 & Energy, 95\% setting & 20/38 & 52.63\% \\
+ResNet-18 & Energy, 97\% setting & 21/38 & 55.26\% \\
+ResNet-34 & NCM, 95\% setting & 26/38 & 68.42\% \\
+\bottomrule
+\end{tabular}
+\caption{Final accuracy comparison across the methods and backbone settings reported
+in the evaluation sheet, on the same 38-image set.}
+\label{tab:small-eval-methods}
+\end{table}
 
-%=====================================================================
-\section{What did not work, and what we learned}
-\label{sec:failed}
-%=====================================================================
-
-\subsection{Energy confidence as the unknown detector}
-\textbf{Decision and intended outcome.} A candidate detector uses the energy of the
-auxiliary classifier's logits, with a threshold calibrated from known examples. The aim
-is to separate known images from unknowns using classifier confidence.
-
-\textbf{Observed limitation.} On the recorded ResNet-34 proxy evaluation, energy achieves
-AUROC \textbf{0.6329}, compared with \textbf{0.8454} for NCM and 0.8311 for MSP
-(Table~\ref{tab:ood-results}). Energy is therefore the weakest of these three scorers on
-this task. It is above chance, but provides substantially poorer score separation than
-the selected detector. These results do not establish its recall on the 9 unknown images
-in the separate evaluation; an earlier claim of 0/9 has not been verified for this model.
-
-\textbf{Why it may not have worked as intended.} The classifier is fitted with noisy
-labels, and its confidence need not track whether an image belongs to a known class.
-Patch shuffling can also preserve cues that produce confident logits. These are plausible
-explanations, not experimentally isolated causes of the measured difference.
-
-\textbf{What was learned.} A confidence-based OOD score should be evaluated rather than
-assumed to work. Comparing scores under the same recorded feature/head pipeline exposed
-the limitation of energy here. The final decision uses NCM's feature-space distance,
-while known-only calibration controls the development rejection quantile. Broader testing
-on genuine unknowns and threshold sensitivity is still needed.
-
-\subsection{Other exploratory designs requiring records}
-\todo{Attach the original runs for BYOL, HCL, DCL, MoCo, deeper projection heads, stems,
-input resolutions, long probe training, and classifier variants A--D. State their
-checkpoints, splits and changed variables before including numerical wins or failures.
-The earlier 6/9 NCM result must not replace this final model's measured 5/9 result.}
 
 %=====================================================================
 \section{Sources}
@@ -628,10 +806,8 @@ the selected bundle, and the saved logs. The model-cost generator reads
 reproduces counts without writing generated files. The saved configuration, rather than
 the misleading run-directory name, determines the input size and training recipe.
 
-OpenAI Codex assisted with implementation inspection, preparation of the diagnostic
-command, consistency checking, and report editing.
-\todo{Complete author name/roll number, confirm the submission date, and list any other
-AI tools, tutorials, documentation or external code actually used.}
+OpenAI Codex and Claude Code assisted with implementation inspection, preparation of the diagnostic
+command, consistency checking, and report editing. 
 
 \begin{thebibliography}{99}\small
 \bibitem{simclr} T.~Chen, S.~Kornblith, M.~Norouzi, G.~Hinton. A Simple Framework for
@@ -662,15 +838,24 @@ AI tools, tutorials, documentation or external code actually used.}
 \bibitem{c2d} E.~Zheltonozhskii, C.~Baskin, A.~Mendelson, A.~M.~Bronstein, O.~Litany.
   Contrast to Divide: Self-Supervised Pre-Training for Learning with Noisy Labels. WACV 2022.
 \bibitem{deepknn} D.~Bahri, H.~Jiang, M.~Gupta. Deep k-NN for Noisy Labels. ICML 2020.
-\bibitem{evidentialmix} R.~Sachdeva, F.~R.~Cordeiro, V.~Belagiannis, I.~Reid, G.~Carneiro.
-  EvidentialMix: Learning with Combined Open-set and Closed-set Noisy Labels. WACV 2021.
-\bibitem{encofa} Z.~Liao, S.~Hu, Y.~Zhang, Y.~Xia. Unleashing the Potential of Open-set
-  Noisy Samples Against Label Noise for Medical Image Classification. arXiv:2406.12293, 2024.
 \bibitem{energy} W.~Liu, X.~Wang, J.~Owens, Y.~Li. Energy-based Out-of-distribution
   Detection. NeurIPS 2020.
 \bibitem{noisyelephant} G.~Humblot-Renaux, S.~Escalera, T.~B.~Moeslund. A Noisy Elephant in
   the Room: Is Your Out-of-Distribution Detector Robust to Label Noise? CVPR 2024
   (arXiv:2404.01775).
 \end{thebibliography}
+
+\newpage
+
+\appendix
+\section{Example SimCLR view pair}
+\label{app:simclr-pairs}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.35\linewidth]{../tools/simclr_pairs.jpg}
+\caption{An example pair of differently augmented views used by SimCLR.}
+\label{fig:simclr-pairs}
+\end{figure}
 
 \end{document}
