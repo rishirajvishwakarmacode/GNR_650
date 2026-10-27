@@ -173,6 +173,11 @@ def fit_head(feats, labels, num_classes, args, device, seed, probe_epochs, audit
     else:
         clean = audit["clean"]
         centroids = class_centroids(feats_std[clean], labels[clean], num_classes)
+        missing = centroids.norm(dim=1) == 0
+        if missing.any():
+            trusted = audit["trusted"]
+            backup = class_centroids(feats_std[trusted], audit["new_label"][trusted], num_classes)
+            centroids[missing] = backup[missing]
     return {"mu": mu, "sigma": sigma, "probe": probe, "ood_probe": ood_probe,
             "centroids": centroids}
 
