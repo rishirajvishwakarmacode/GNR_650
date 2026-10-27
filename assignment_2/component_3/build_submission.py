@@ -13,7 +13,13 @@ choice frozen to the configuration selected on the hand-verified held-out tests:
         --data-root /path/to/dataset/labelled_data \
         [--test-csv /abs/path/test.csv [--truth /abs/path/truth.csv]]
 
-Steps: fit (component_3/fit_submission.py with the frozen flags) -> check the bundle (loads,
+The encoder is locked to the run every experiment used, configs/simclr_c_128_768_jit2_300ep.json
+(ResNet-18, cifar stem, 128px, 2-layer 512-512-128 head): a checkpoint with a different
+architecture is refused, a different training recipe or an unfinished run is reported.
+--allow-other-encoder lifts the lock for side experiments only (e.g. ResNet-34).
+
+Steps: check the checkpoint against that config -> fit (component_3/fit_submission.py with
+the frozen flags) -> check the bundle (loads,
 frozen settings recorded, under GitHub's 100 MB file limit) -> optional smoke test through
 test.py exactly as the grader runs it (no --bundle flag when writing the default bundle) ->
 optional scoring with scripts/eval_predictions.py. Logs go next to the bundle.
@@ -23,6 +29,7 @@ encoder_final.pt saved with head_state).
 """
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -34,6 +41,11 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = REPO_ROOT / "component_3" / "artifacts" / "ood_bundle.pt"
 GITHUB_LIMIT_MB = 100.0
+EXPECTED_CONFIG = REPO_ROOT / "configs" / "simclr_c_128_768_jit2_300ep.json"
+ARCH_KEYS = ("encoder", "stem", "image_size", "proj_hidden_dim", "proj_out_dim", "proj_layers")
+RECIPE_KEYS = ("batch_size", "epochs", "optimizer", "base_lr", "warmup_epochs", "weight_decay",
+               "momentum", "lars_eta", "temperature", "crop_scale", "jitter_strength")
+CONFIG_DEFAULTS = {"stem": "cifar", "proj_layers": 2}
 
 FROZEN = {
     "--feature-layer": "proj1",
@@ -70,6 +82,34 @@ def run(cmd, log_path):
         sys.exit(f"\nFAILED (exit {proc.returncode}); full log: {log_path}")
 
 
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def check_checkpoint(path, expected):
+    ckpt = torch.load(path, map_location="cpu", weights_only=False)
+    config = ckpt.get("config", {})
+
+    def get(cfg, key):
+        return cfg.get(key, CONFIG_DEFAULTS.get(key))
+
+    arch = [f"{k}: checkpoint {get(config, k)!r}, expected {get(expected, k)!r}"
+            for k in ARCH_KEYS if get(config, k) != get(expected, k)]
+    recipe = [f"{k}: checkpoint {get(config, k)!r}, expected {get(expected, k)!r}"
+              for k in RECIPE_KEYS if get(config, k) != get(expected, k)]
+    has_head = "head_state" in ckpt or any(
+        k.startswith("projection_head.") for k in ckpt.get("model_state", {}))
+    epochs_done = ckpt["epoch"] + 1 if "epoch" in ckpt else None
+    return {"experiment": config.get("experiment"), "arch_mismatch": arch,
+            "recipe_mismatch": recipe, "has_head": has_head, "epochs_done": epochs_done,
+            "encoder": config.get("encoder"), "stem": get(config, "stem"),
+            "image_size": config.get("image_size")}
+
+
 def check_bundle(path):
     size_mb = path.stat().st_size / 1024 ** 2
     bundle = torch.load(path, map_location="cpu", weights_only=False)
@@ -103,6 +143,8 @@ def main():
     parser.add_argument("--truth", default=None, help="optional id,label (50 = unknown) to score the smoke test")
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     parser.add_argument("--num-workers", type=int, default=4)
+    parser.add_argument("--allow-other-encoder", action="store_true",
+                        help="side experiments only: skip the lock to " + EXPECTED_CONFIG.name)
     args = parser.parse_args()
     if args.truth and not args.test_csv:
         parser.error("--truth needs --test-csv")
@@ -119,6 +161,32 @@ def main():
     print(f"checkpoint {ckpt}\ndata root  {data_root}\nbundle     {out}")
     print("frozen config: " + " ".join(frozen_args()) + "\n")
 
+    expected = json.loads(EXPECTED_CONFIG.read_text())
+    info = check_checkpoint(ckpt, expected)
+    print(f"checkpoint check against {EXPECTED_CONFIG.name}: experiment {info['experiment']} | "
+          f"{info['encoder']} stem {info['stem']} | {info['image_size']}px | "
+          f"epochs trained {info['epochs_done']}")
+    if not info["has_head"]:
+        sys.exit("  REFUSED: no projection-head weights in this checkpoint; use a ckpt_epNNN.pt "
+                 "(proj1 features need the head)")
+    if info["arch_mismatch"]:
+        msg = "  architecture differs from the locked config:\n    - " + "\n    - ".join(
+            info["arch_mismatch"])
+        if not args.allow_other_encoder:
+            sys.exit(msg + "\n  REFUSED. Every Component 3 setting was chosen on the locked "
+                     "encoder; pass --allow-other-encoder only for side experiments.")
+        print(msg + "\n  continuing because --allow-other-encoder was given")
+    if info["recipe_mismatch"]:
+        print("  WARNING, training recipe differs from the locked config:\n    - "
+              + "\n    - ".join(info["recipe_mismatch"]))
+    expected_epochs = expected.get("epochs")
+    if info["epochs_done"] is not None and expected_epochs and info["epochs_done"] < expected_epochs:
+        print(f"  WARNING: checkpoint is from epoch {info['epochs_done']} of {expected_epochs}; "
+              f"the final encoder is the epoch-{expected_epochs} one")
+    if not (info["arch_mismatch"] or info["recipe_mismatch"]):
+        print("  ok: same architecture and training recipe as the locked config")
+    print()
+
     run([sys.executable, REPO_ROOT / "component_3" / "fit_submission.py",
          "--encoder-checkpoint", ckpt, "--data-root", data_root, "--output", out,
          "--device", args.device, "--num-workers", str(args.num_workers), *frozen_args()],
@@ -134,7 +202,10 @@ def main():
     else:
         print("  ok: loads, frozen settings recorded, under the GitHub size limit")
 
-    summary = {"checkpoint": str(ckpt), "data_root": str(data_root), "bundle": str(out),
+    summary = {"checkpoint": str(ckpt), "checkpoint_sha256": sha256(ckpt),
+               "checkpoint_check": info, "locked_config": EXPECTED_CONFIG.name,
+               "allow_other_encoder": args.allow_other_encoder,
+               "data_root": str(data_root), "bundle": str(out),
                "size_mb": size_mb, "frozen": FROZEN, "problems": problems}
     if args.test_csv:
         test_csv = Path(args.test_csv).resolve()
