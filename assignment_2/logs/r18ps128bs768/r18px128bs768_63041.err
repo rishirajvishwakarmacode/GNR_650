@@ -1,0 +1,60 @@
+Traceback (most recent call last):
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 116, in <module>
+    main()
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 89, in main
+    results.append(probe_checkpoint(
+                   ^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 34, in probe_checkpoint
+    dataset = LabelledImageDataset(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/data/labelled_dataset.py", line 71, in __init__
+    raise FileNotFoundError(f"Dataset root not found: {self.root}")
+FileNotFoundError: Dataset root not found: /labelled_data
+Traceback (most recent call last):
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 116, in <module>
+    main()
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 89, in main
+    results.append(probe_checkpoint(
+                   ^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 34, in probe_checkpoint
+    dataset = LabelledImageDataset(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/data/labelled_dataset.py", line 71, in __init__
+    raise FileNotFoundError(f"Dataset root not found: {self.root}")
+FileNotFoundError: Dataset root not found: /labelled_data
+Traceback (most recent call last):
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 116, in <module>
+    main()
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 89, in main
+    results.append(probe_checkpoint(
+                   ^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 34, in probe_checkpoint
+    dataset = LabelledImageDataset(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/data/labelled_dataset.py", line 71, in __init__
+    raise FileNotFoundError(f"Dataset root not found: {self.root}")
+FileNotFoundError: Dataset root not found: /labelled_data
+Traceback (most recent call last):
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 116, in <module>
+    main()
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 89, in main
+    results.append(probe_checkpoint(
+                   ^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 34, in probe_checkpoint
+    dataset = LabelledImageDataset(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/data/labelled_dataset.py", line 71, in __init__
+    raise FileNotFoundError(f"Dataset root not found: {self.root}")
+FileNotFoundError: Dataset root not found: /labelled_data
+Traceback (most recent call last):
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 116, in <module>
+    main()
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 89, in main
+    results.append(probe_checkpoint(
+                   ^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/scripts/compare_checkpoints.py", line 34, in probe_checkpoint
+    dataset = LabelledImageDataset(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/data/labelled_dataset.py", line 71, in __init__
+    raise FileNotFoundError(f"Dataset root not found: {self.root}")
+FileNotFoundError: Dataset root not found: /labelled_data

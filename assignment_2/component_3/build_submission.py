@@ -1,0 +1,166 @@
+"""
+One command from an SSL checkpoint to the graded submission bundle, with every Component 3
+choice frozen to the configuration selected on the hand-verified held-out tests:
+
+    features        proj1 (encoder + projection-head layer 1)
+    label cleaning  on (noise audit: CLEAN / RELABEL / AMBIGUOUS / OUTLIER)
+    classifier      linear probe, GCE loss, auto epochs on CLEAN held-out, 5 seeds averaged
+    unknowns        NCM (cosine distance to CLEAN class centroids), threshold at the 0.95
+                    quantile of out-of-fold scores of trusted knowns
+
+    python component_3/build_submission.py \
+        --checkpoint /path/to/ckpt_ep300.pt \
+        --data-root /path/to/dataset/labelled_data \
+        [--test-csv /abs/path/test.csv [--truth /abs/path/truth.csv]]
+
+Steps: fit (component_3/fit_submission.py with the frozen flags) -> check the bundle (loads,
+frozen settings recorded, under GitHub's 100 MB file limit) -> optional smoke test through
+test.py exactly as the grader runs it (no --bundle flag when writing the default bundle) ->
+optional scoring with scripts/eval_predictions.py. Logs go next to the bundle.
+
+The checkpoint must contain projection-head weights (a ckpt_epNNN.pt, or an
+encoder_final.pt saved with head_state).
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import torch
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_OUTPUT = REPO_ROOT / "component_3" / "artifacts" / "ood_bundle.pt"
+GITHUB_LIMIT_MB = 100.0
+
+FROZEN = {
+    "--feature-layer": "proj1",
+    "--clean-labels": None,
+    "--cls-loss": "gce",
+    "--probe-seeds": "5",
+    "--probe-epochs": "auto",
+    "--scorer": "ncm",
+    "--quantile": "0.95",
+    "--ood-probe-epochs": "500",
+    "--seed": "0",
+}
+
+
+def frozen_args():
+    out = []
+    for flag, value in FROZEN.items():
+        out.append(flag)
+        if value is not None:
+            out.append(value)
+    return out
+
+
+def run(cmd, log_path):
+    print("$ " + " ".join(str(c) for c in cmd), flush=True)
+    with open(log_path, "w", encoding="utf-8") as log:
+        proc = subprocess.Popen([str(c) for c in cmd], stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True, cwd=REPO_ROOT)
+        for line in proc.stdout:
+            sys.stdout.write(line)
+            log.write(line)
+        proc.wait()
+    if proc.returncode != 0:
+        sys.exit(f"\nFAILED (exit {proc.returncode}); full log: {log_path}")
+
+
+def check_bundle(path):
+    size_mb = path.stat().st_size / 1024 ** 2
+    bundle = torch.load(path, map_location="cpu", weights_only=False)
+    extra = bundle.get("extra", {})
+    problems = []
+    if bundle.get("scorer") != FROZEN["--scorer"]:
+        problems.append(f"scorer is {bundle.get('scorer')!r}, expected {FROZEN['--scorer']!r}")
+    if bundle.get("feature_layer") != FROZEN["--feature-layer"]:
+        problems.append(f"feature layer is {bundle.get('feature_layer')!r}")
+    if not extra.get("classifier", {}).get("clean_labels"):
+        problems.append("label cleaning is not recorded as on")
+    if abs(float(bundle.get("quantile", -1)) - float(FROZEN["--quantile"])) > 1e-9:
+        problems.append(f"quantile is {bundle.get('quantile')}")
+    zero = int((bundle["centroids"].norm(dim=1) == 0).sum())
+    if zero:
+        problems.append(f"{zero} class centroid(s) are empty; NCM would flag those classes as unknown")
+    if int(bundle.get("unknown_label", -1)) != int(bundle.get("num_classes", -2)):
+        problems.append("unknown label is not num_classes")
+    if size_mb >= GITHUB_LIMIT_MB:
+        problems.append(f"bundle is {size_mb:.1f} MB; GitHub rejects files over "
+                        f"{GITHUB_LIMIT_MB:.0f} MB")
+    return bundle, size_mb, problems
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Checkpoint -> frozen Component 3 submission bundle.")
+    parser.add_argument("--checkpoint", required=True)
+    parser.add_argument("--data-root", required=True, help="labelled_data (class folders)")
+    parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
+    parser.add_argument("--test-csv", default=None, help="optional smoke test: id,file_path (absolute)")
+    parser.add_argument("--truth", default=None, help="optional id,label (50 = unknown) to score the smoke test")
+    parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+    parser.add_argument("--num-workers", type=int, default=4)
+    args = parser.parse_args()
+    if args.truth and not args.test_csv:
+        parser.error("--truth needs --test-csv")
+
+    t0 = time.time()
+    ckpt = Path(args.checkpoint).resolve()
+    data_root = Path(args.data_root).resolve()
+    out = Path(args.output).resolve()
+    for p, what in ((ckpt, "checkpoint"), (data_root, "data root")):
+        if not p.exists():
+            sys.exit(f"{what} not found: {p}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    log_dir = out.parent
+    print(f"checkpoint {ckpt}\ndata root  {data_root}\nbundle     {out}")
+    print("frozen config: " + " ".join(frozen_args()) + "\n")
+
+    run([sys.executable, REPO_ROOT / "component_3" / "fit_submission.py",
+         "--encoder-checkpoint", ckpt, "--data-root", data_root, "--output", out,
+         "--device", args.device, "--num-workers", str(args.num_workers), *frozen_args()],
+        log_dir / f"{out.stem}_fit.log")
+
+    bundle, size_mb, problems = check_bundle(out)
+    extra = bundle.get("extra", {})
+    print(f"\nbundle check: {size_mb:.1f} MB | scorer {bundle['scorer']} | quantile "
+          f"{bundle['quantile']} | features {bundle['feature_layer']} | probe epochs "
+          f"{extra.get('probe', {}).get('epochs')}")
+    if problems:
+        print("  PROBLEMS:\n  - " + "\n  - ".join(problems))
+    else:
+        print("  ok: loads, frozen settings recorded, under the GitHub size limit")
+
+    summary = {"checkpoint": str(ckpt), "data_root": str(data_root), "bundle": str(out),
+               "size_mb": size_mb, "frozen": FROZEN, "problems": problems}
+    if args.test_csv:
+        test_csv = Path(args.test_csv).resolve()
+        pred_dir = log_dir / f"{out.stem}_smoke"
+        cmd = [sys.executable, REPO_ROOT / "test.py", "--test-csv", test_csv,
+               "--output-path", pred_dir, "--device", args.device,
+               "--num-workers", str(args.num_workers)]
+        if out != DEFAULT_OUTPUT.resolve():
+            cmd += ["--bundle", out]
+        print("\nsmoke test through test.py"
+              + (" (grader form: default bundle, no --bundle flag)" if out == DEFAULT_OUTPUT.resolve()
+                 else ""))
+        run(cmd, log_dir / f"{out.stem}_smoke.log")
+        summary["predictions"] = str(pred_dir / "predictions.csv")
+        if args.truth:
+            run([sys.executable, REPO_ROOT / "scripts" / "eval_predictions.py",
+                 "--ground-truth", Path(args.truth).resolve(),
+                 "--predictions", pred_dir / "predictions.csv"],
+                log_dir / f"{out.stem}_eval.log")
+
+    summary["elapsed_s"] = time.time() - t0
+    (log_dir / f"{out.stem}_build.json").write_text(json.dumps(summary, indent=2))
+    print(f"\ndone in {time.time() - t0:.0f}s | logs and summary in {log_dir}")
+    if problems:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
