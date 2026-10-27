@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/train_simclr.py", line 235, in <module>
+    main()
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/train_simclr.py", line 118, in main
+    config = load_config(args.config, overrides)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/gnr/GNR_650/assignment_2/train_simclr.py", line 29, in load_config
+    config = json.load(f)
+             ^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/micromamba/envs/gnr_assignment_env/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/micromamba/envs/gnr_assignment_env/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/micromamba/envs/gnr_assignment_env/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/student/pg/pg25/yashs/micromamba/envs/gnr_assignment_env/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 10 column 15 (char 219)
