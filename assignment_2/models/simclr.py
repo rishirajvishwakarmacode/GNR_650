@@ -29,13 +29,28 @@ class SimCLRModel(nn.Module):
         return self.encoder(x)
 
 
+def build_projection_head_from_config(config, in_dim):
+    return ProjectionHead(
+        in_dim=in_dim,
+        hidden_dim=config.get("proj_hidden_dim", 512),
+        out_dim=config.get("proj_out_dim", 128),
+        num_layers=config.get("proj_layers", 2),
+        bn_out=config.get("proj_bn_out", False),
+        init=config.get("proj_init", "kaiming"),
+    )
+
+
 def build_simclr_model(encoder_name="resnet18", proj_hidden_dim=512,
-                       proj_out_dim=128, zero_init_residual=False, stem="cifar"):
+                       proj_out_dim=128, zero_init_residual=False, stem="cifar",
+                       proj_layers=2, proj_bn_out=False, proj_init="kaiming"):
     encoder = build_encoder(
         encoder_name, zero_init_residual=zero_init_residual, stem=stem)
     head = ProjectionHead(
         in_dim=encoder.feature_dim,
         hidden_dim=proj_hidden_dim,
         out_dim=proj_out_dim,
+        num_layers=proj_layers,
+        bn_out=proj_bn_out,
+        init=proj_init,
     )
     return SimCLRModel(encoder, head)
