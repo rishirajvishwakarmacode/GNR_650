@@ -1,0 +1,1513 @@
+[2026-10-26 19:46:34] device cuda | amp True
+[2026-10-26 19:46:34] config simclr_c_128_768_jit2_300ep
+[2026-10-26 19:46:34] norm mean [0.4665382504463196, 0.45649564266204834, 0.4022504687309265] std [0.26836296916007996, 0.25897690653800964, 0.2726994752883911]
+[2026-10-26 19:46:42] dataset 25000 images | 32 batches | workers 8
+[2026-10-26 19:46:42] encoder resnet18 | stem cifar
+[2026-10-26 19:46:42] projection head layers 2 | bn_out False | init kaiming
+[2026-10-26 19:46:42] params total 11.50M trainable 11.50M encoder 11.17M
+[2026-10-26 19:46:54] epoch 0/300 step 0/32 loss 7.5146 (avg 7.5146) lr 0.0159 data 8.465s batch 10.625s
+[2026-10-26 19:47:08] epoch 0/300 step 10/32 loss 7.2735 (avg 7.4266) lr 0.0956 data 0.770s batch 2.227s
+[2026-10-26 19:47:22] epoch 0/300 step 20/32 loss 7.0794 (avg 7.2994) lr 0.1753 data 0.403s batch 1.828s
+[2026-10-26 19:47:36] epoch 0/300 step 30/32 loss 7.0176 (avg 7.2225) lr 0.2550 data 0.273s batch 1.686s
+[2026-10-26 19:47:37] epoch 0 done | loss 7.2152 | 53.6s
+[2026-10-26 19:47:48] epoch 1/300 step 0/32 loss 6.9722 (avg 6.9722) lr 0.2709 data 8.074s batch 9.524s
+[2026-10-26 19:48:02] epoch 1/300 step 10/32 loss 6.9501 (avg 6.9637) lr 0.3506 data 0.734s batch 2.146s
+[2026-10-26 19:48:16] epoch 1/300 step 20/32 loss 6.8101 (avg 6.9278) lr 0.4303 data 0.385s batch 1.795s
+[2026-10-26 19:48:30] epoch 1/300 step 30/32 loss 6.8389 (avg 6.8999) lr 0.5100 data 0.261s batch 1.665s
+[2026-10-26 19:48:31] epoch 1 done | loss 6.8960 | 53.0s
+[2026-10-26 19:48:41] epoch 2/300 step 0/32 loss 6.7882 (avg 6.7882) lr 0.5259 data 7.990s batch 9.409s
+[2026-10-26 19:48:56] epoch 2/300 step 10/32 loss 6.7684 (avg 6.8097) lr 0.6056 data 0.727s batch 2.147s
+[2026-10-26 19:49:10] epoch 2/300 step 20/32 loss 6.7321 (avg 6.7704) lr 0.6853 data 0.381s batch 1.800s
+[2026-10-26 19:49:24] epoch 2/300 step 30/32 loss 6.6323 (avg 6.7396) lr 0.7650 data 0.258s batch 1.672s
+[2026-10-26 19:49:25] epoch 2 done | loss 6.7362 | 53.2s
+[2026-10-26 19:49:35] epoch 3/300 step 0/32 loss 6.6722 (avg 6.6722) lr 0.7809 data 7.820s batch 9.249s
+[2026-10-26 19:49:50] epoch 3/300 step 10/32 loss 6.6451 (avg 6.6142) lr 0.8606 data 0.711s batch 2.133s
+[2026-10-26 19:50:04] epoch 3/300 step 20/32 loss 6.4873 (avg 6.5717) lr 0.9403 data 0.372s batch 1.794s
+[2026-10-26 19:50:18] epoch 3/300 step 30/32 loss 6.3637 (avg 6.5304) lr 1.0200 data 0.252s batch 1.667s
+[2026-10-26 19:50:19] epoch 3 done | loss 6.5235 | 53.1s
+[2026-10-26 19:50:32] epoch 4/300 step 0/32 loss 6.3624 (avg 6.3624) lr 1.0359 data 9.158s batch 10.590s
+[2026-10-26 19:50:46] epoch 4/300 step 10/32 loss 6.3050 (avg 6.3800) lr 1.1156 data 0.833s batch 2.252s
+[2026-10-26 19:51:00] epoch 4/300 step 20/32 loss 6.3367 (avg 6.3648) lr 1.1953 data 0.436s batch 1.859s
+[2026-10-26 19:51:14] epoch 4/300 step 30/32 loss 6.1637 (avg 6.3094) lr 1.2750 data 0.296s batch 1.710s
+[2026-10-26 19:51:15] epoch 4 done | loss 6.3059 | 54.4s
+[2026-10-26 19:51:26] epoch 5/300 step 0/32 loss 6.1662 (avg 6.1662) lr 1.2909 data 7.931s batch 9.355s
+[2026-10-26 19:51:40] epoch 5/300 step 10/32 loss 6.0293 (avg 6.0352) lr 1.3706 data 0.721s batch 2.146s
+[2026-10-26 19:51:54] epoch 5/300 step 20/32 loss 5.7894 (avg 5.9873) lr 1.4503 data 0.378s batch 1.806s
+[2026-10-26 19:52:08] epoch 5/300 step 30/32 loss 5.7649 (avg 5.9364) lr 1.5300 data 0.256s batch 1.677s
+[2026-10-26 19:52:10] epoch 5 done | loss 5.9303 | 53.4s
+[2026-10-26 19:52:19] epoch 6/300 step 0/32 loss 5.8297 (avg 5.8297) lr 1.5459 data 7.290s batch 8.790s
+[2026-10-26 19:52:34] epoch 6/300 step 10/32 loss 5.7557 (avg 5.7396) lr 1.6256 data 0.663s batch 2.093s
+[2026-10-26 19:52:48] epoch 6/300 step 20/32 loss 5.5858 (avg 5.7187) lr 1.7053 data 0.347s batch 1.772s
+[2026-10-26 19:53:02] epoch 6/300 step 30/32 loss 5.4948 (avg 5.6729) lr 1.7850 data 0.235s batch 1.654s
+[2026-10-26 19:53:03] epoch 6 done | loss 5.6712 | 52.7s
+[2026-10-26 19:53:14] epoch 7/300 step 0/32 loss 5.5270 (avg 5.5270) lr 1.8009 data 7.982s batch 9.433s
+[2026-10-26 19:53:28] epoch 7/300 step 10/32 loss 5.4893 (avg 5.5068) lr 1.8806 data 0.726s batch 2.151s
+[2026-10-26 19:53:42] epoch 7/300 step 20/32 loss 5.4490 (avg 5.4866) lr 1.9603 data 0.380s batch 1.799s
+[2026-10-26 19:53:56] epoch 7/300 step 30/32 loss 5.3255 (avg 5.4431) lr 2.0400 data 0.258s batch 1.671s
+[2026-10-26 19:53:57] epoch 7 done | loss 5.4373 | 53.2s
+[2026-10-26 19:54:07] epoch 8/300 step 0/32 loss 5.3805 (avg 5.3805) lr 2.0559 data 7.479s batch 8.908s
+[2026-10-26 19:54:21] epoch 8/300 step 10/32 loss 5.4128 (avg 5.3436) lr 2.1356 data 0.680s batch 2.104s
+[2026-10-26 19:54:36] epoch 8/300 step 20/32 loss 5.2612 (avg 5.3137) lr 2.2153 data 0.356s batch 1.778s
+[2026-10-26 19:54:50] epoch 8/300 step 30/32 loss 5.0923 (avg 5.2834) lr 2.2950 data 0.241s batch 1.657s
+[2026-10-26 19:54:51] epoch 8 done | loss 5.2827 | 52.8s
+[2026-10-26 19:55:01] epoch 9/300 step 0/32 loss 5.1727 (avg 5.1727) lr 2.3109 data 7.873s batch 9.284s
+[2026-10-26 19:55:15] epoch 9/300 step 10/32 loss 5.1074 (avg 5.1463) lr 2.3906 data 0.716s batch 2.136s
+[2026-10-26 19:55:30] epoch 9/300 step 20/32 loss 5.1153 (avg 5.1507) lr 2.4703 data 0.375s batch 1.793s
+[2026-10-26 19:55:44] epoch 9/300 step 30/32 loss 5.0783 (avg 5.1300) lr 2.5500 data 0.254s batch 1.667s
+[2026-10-26 19:55:45] epoch 9 done | loss 5.1301 | 53.1s
+[2026-10-26 19:55:55] epoch 10/300 step 0/32 loss 5.0736 (avg 5.0736) lr 2.5500 data 7.579s batch 9.009s
+[2026-10-26 19:56:09] epoch 10/300 step 10/32 loss 4.9515 (avg 5.0432) lr 2.5500 data 0.689s batch 2.111s
+[2026-10-26 19:56:23] epoch 10/300 step 20/32 loss 5.0211 (avg 5.0256) lr 2.5500 data 0.361s batch 1.781s
+[2026-10-26 19:56:37] epoch 10/300 step 30/32 loss 4.9944 (avg 4.9938) lr 2.5499 data 0.245s batch 1.658s
+[2026-10-26 19:56:39] epoch 10 done | loss 4.9932 | 52.8s
+[2026-10-26 19:56:51] epoch 11/300 step 0/32 loss 4.8936 (avg 4.8936) lr 2.5499 data 8.874s batch 10.301s
+[2026-10-26 19:57:06] epoch 11/300 step 10/32 loss 4.9332 (avg 4.9307) lr 2.5499 data 0.807s batch 2.231s
+[2026-10-26 19:57:20] epoch 11/300 step 20/32 loss 4.7818 (avg 4.8989) lr 2.5498 data 0.423s batch 1.846s
+[2026-10-26 19:57:34] epoch 11/300 step 30/32 loss 4.8428 (avg 4.8853) lr 2.5497 data 0.286s batch 1.702s
+[2026-10-26 19:57:35] epoch 11 done | loss 4.8840 | 54.2s
+[2026-10-26 19:57:47] epoch 12/300 step 0/32 loss 4.8860 (avg 4.8860) lr 2.5497 data 7.718s batch 9.136s
+[2026-10-26 19:58:01] epoch 12/300 step 10/32 loss 4.7682 (avg 4.8218) lr 2.5496 data 0.702s batch 2.123s
+[2026-10-26 19:58:15] epoch 12/300 step 20/32 loss 4.7787 (avg 4.8085) lr 2.5495 data 0.368s batch 1.786s
+[2026-10-26 19:58:29] epoch 12/300 step 30/32 loss 4.7479 (avg 4.8038) lr 2.5493 data 0.249s batch 1.662s
+[2026-10-26 19:58:30] epoch 12 done | loss 4.8006 | 52.9s
+[2026-10-26 19:58:41] epoch 13/300 step 0/32 loss 4.7388 (avg 4.7388) lr 2.5493 data 7.811s batch 9.231s
+[2026-10-26 19:58:55] epoch 13/300 step 10/32 loss 4.7337 (avg 4.7391) lr 2.5492 data 0.710s batch 2.128s
+[2026-10-26 19:59:09] epoch 13/300 step 20/32 loss 4.6309 (avg 4.7288) lr 2.5490 data 0.372s batch 1.788s
+[2026-10-26 19:59:23] epoch 13/300 step 30/32 loss 4.7175 (avg 4.7243) lr 2.5488 data 0.252s batch 1.661s
+[2026-10-26 19:59:24] epoch 13 done | loss 4.7230 | 52.9s
+[2026-10-26 19:59:34] epoch 14/300 step 0/32 loss 4.7258 (avg 4.7258) lr 2.5488 data 7.791s batch 9.216s
+[2026-10-26 19:59:49] epoch 14/300 step 10/32 loss 4.7492 (avg 4.7014) lr 2.5486 data 0.708s batch 2.127s
+[2026-10-26 20:00:03] epoch 14/300 step 20/32 loss 4.6886 (avg 4.6837) lr 2.5484 data 0.371s batch 1.791s
+[2026-10-26 20:00:17] epoch 14/300 step 30/32 loss 4.5855 (avg 4.6657) lr 2.5482 data 0.251s batch 1.666s
+[2026-10-26 20:00:18] epoch 14 done | loss 4.6662 | 53.0s
+[2026-10-26 20:00:28] epoch 15/300 step 0/32 loss 4.6458 (avg 4.6458) lr 2.5481 data 7.590s batch 9.015s
+[2026-10-26 20:00:42] epoch 15/300 step 10/32 loss 4.5366 (avg 4.6308) lr 2.5479 data 0.690s batch 2.109s
+[2026-10-26 20:00:56] epoch 15/300 step 20/32 loss 4.4917 (avg 4.6247) lr 2.5476 data 0.362s batch 1.778s
+[2026-10-26 20:01:10] epoch 15/300 step 30/32 loss 4.5976 (avg 4.6121) lr 2.5473 data 0.245s batch 1.654s
+[2026-10-26 20:01:12] epoch 15 done | loss 4.6100 | 52.7s
+[2026-10-26 20:01:22] epoch 16/300 step 0/32 loss 4.5547 (avg 4.5547) lr 2.5473 data 7.708s batch 9.127s
+[2026-10-26 20:01:36] epoch 16/300 step 10/32 loss 4.7143 (avg 4.5872) lr 2.5470 data 0.701s batch 2.117s
+[2026-10-26 20:01:50] epoch 16/300 step 20/32 loss 4.6396 (avg 4.5936) lr 2.5467 data 0.367s batch 1.781s
+[2026-10-26 20:02:04] epoch 16/300 step 30/32 loss 4.5855 (avg 4.5944) lr 2.5464 data 0.249s batch 1.658s
+[2026-10-26 20:02:05] epoch 16 done | loss 4.5942 | 52.8s
+[2026-10-26 20:02:16] epoch 17/300 step 0/32 loss 4.5658 (avg 4.5658) lr 2.5463 data 7.491s batch 8.947s
+[2026-10-26 20:02:30] epoch 17/300 step 10/32 loss 4.4364 (avg 4.5340) lr 2.5460 data 0.681s batch 2.106s
+[2026-10-26 20:02:44] epoch 17/300 step 20/32 loss 4.5406 (avg 4.5379) lr 2.5456 data 0.357s batch 1.778s
+[2026-10-26 20:02:58] epoch 17/300 step 30/32 loss 4.5056 (avg 4.5350) lr 2.5453 data 0.242s batch 1.657s
+[2026-10-26 20:02:59] epoch 17 done | loss 4.5346 | 52.8s
+[2026-10-26 20:03:09] epoch 18/300 step 0/32 loss 4.5369 (avg 4.5369) lr 2.5452 data 7.368s batch 8.849s
+[2026-10-26 20:03:23] epoch 18/300 step 10/32 loss 4.5355 (avg 4.5177) lr 2.5448 data 0.670s batch 2.099s
+[2026-10-26 20:03:38] epoch 18/300 step 20/32 loss 4.4085 (avg 4.5079) lr 2.5444 data 0.351s batch 1.773s
+[2026-10-26 20:03:52] epoch 18/300 step 30/32 loss 4.5063 (avg 4.5035) lr 2.5440 data 0.238s batch 1.653s
+[2026-10-26 20:03:53] epoch 18 done | loss 4.5018 | 52.6s
+[2026-10-26 20:04:03] epoch 19/300 step 0/32 loss 4.4399 (avg 4.4399) lr 2.5439 data 7.191s batch 8.617s
+[2026-10-26 20:04:17] epoch 19/300 step 10/32 loss 4.4572 (avg 4.4747) lr 2.5435 data 0.654s batch 2.081s
+[2026-10-26 20:04:31] epoch 19/300 step 20/32 loss 4.4214 (avg 4.4796) lr 2.5430 data 0.343s batch 1.765s
+[2026-10-26 20:04:45] epoch 19/300 step 30/32 loss 4.4223 (avg 4.4706) lr 2.5426 data 0.232s batch 1.648s
+[2026-10-26 20:04:46] epoch 19 done | loss 4.4706 | 52.5s
+[2026-10-26 20:04:57] epoch 20/300 step 0/32 loss 4.3879 (avg 4.3879) lr 2.5425 data 7.377s batch 8.815s
+[2026-10-26 20:05:11] epoch 20/300 step 10/32 loss 4.3942 (avg 4.4373) lr 2.5420 data 0.671s batch 2.092s
+[2026-10-26 20:05:25] epoch 20/300 step 20/32 loss 4.3839 (avg 4.4242) lr 2.5415 data 0.351s batch 1.770s
+[2026-10-26 20:05:39] epoch 20/300 step 30/32 loss 4.4665 (avg 4.4271) lr 2.5410 data 0.238s batch 1.649s
+[2026-10-26 20:05:41] epoch 20 done | loss 4.4253 | 52.5s
+[2026-10-26 20:05:51] epoch 21/300 step 0/32 loss 4.4025 (avg 4.4025) lr 2.5409 data 8.134s batch 9.554s
+[2026-10-26 20:06:05] epoch 21/300 step 10/32 loss 4.4029 (avg 4.3985) lr 2.5404 data 0.740s batch 2.164s
+[2026-10-26 20:06:20] epoch 21/300 step 20/32 loss 4.3522 (avg 4.4073) lr 2.5398 data 0.388s batch 1.809s
+[2026-10-26 20:06:34] epoch 21/300 step 30/32 loss 4.3404 (avg 4.3958) lr 2.5393 data 0.263s batch 1.674s
+[2026-10-26 20:06:35] epoch 21 done | loss 4.3934 | 53.3s
+[2026-10-26 20:06:46] epoch 22/300 step 0/32 loss 4.3088 (avg 4.3088) lr 2.5392 data 8.083s batch 9.521s
+[2026-10-26 20:07:00] epoch 22/300 step 10/32 loss 4.3793 (avg 4.3540) lr 2.5386 data 0.735s batch 2.162s
+[2026-10-26 20:07:14] epoch 22/300 step 20/32 loss 4.4175 (avg 4.3660) lr 2.5380 data 0.385s batch 1.806s
+[2026-10-26 20:07:28] epoch 22/300 step 30/32 loss 4.3993 (avg 4.3713) lr 2.5374 data 0.261s batch 1.675s
+[2026-10-26 20:07:29] epoch 22 done | loss 4.3725 | 53.3s
+[2026-10-26 20:07:39] epoch 23/300 step 0/32 loss 4.4719 (avg 4.4719) lr 2.5373 data 7.736s batch 9.160s
+[2026-10-26 20:07:54] epoch 23/300 step 10/32 loss 4.3656 (avg 4.3691) lr 2.5367 data 0.703s batch 2.127s
+[2026-10-26 20:08:08] epoch 23/300 step 20/32 loss 4.4004 (avg 4.3723) lr 2.5361 data 0.369s batch 1.789s
+[2026-10-26 20:08:22] epoch 23/300 step 30/32 loss 4.3219 (avg 4.3620) lr 2.5354 data 0.250s batch 1.661s
+[2026-10-26 20:08:23] epoch 23 done | loss 4.3616 | 52.9s
+[2026-10-26 20:08:34] epoch 24/300 step 0/32 loss 4.3214 (avg 4.3214) lr 2.5353 data 8.082s batch 9.506s
+[2026-10-26 20:08:48] epoch 24/300 step 10/32 loss 4.3548 (avg 4.3409) lr 2.5346 data 0.735s batch 2.158s
+[2026-10-26 20:09:02] epoch 24/300 step 20/32 loss 4.3199 (avg 4.3320) lr 2.5340 data 0.385s batch 1.802s
+[2026-10-26 20:09:16] epoch 24/300 step 30/32 loss 4.2469 (avg 4.3216) lr 2.5333 data 0.261s batch 1.671s
+[2026-10-26 20:09:17] epoch 24 done | loss 4.3217 | 53.2s
+[2026-10-26 20:09:28] epoch 25/300 step 0/32 loss 4.2990 (avg 4.2990) lr 2.5331 data 8.148s batch 9.569s
+[2026-10-26 20:09:42] epoch 25/300 step 10/32 loss 4.3013 (avg 4.2935) lr 2.5324 data 0.741s batch 2.158s
+[2026-10-26 20:09:56] epoch 25/300 step 20/32 loss 4.3738 (avg 4.3036) lr 2.5317 data 0.388s batch 1.806s
+[2026-10-26 20:10:10] epoch 25/300 step 30/32 loss 4.2957 (avg 4.3031) lr 2.5310 data 0.263s batch 1.675s
+[2026-10-26 20:10:11] epoch 25 done | loss 4.3027 | 53.3s
+[2026-10-26 20:10:21] epoch 26/300 step 0/32 loss 4.3052 (avg 4.3052) lr 2.5308 data 7.409s batch 8.835s
+[2026-10-26 20:10:35] epoch 26/300 step 10/32 loss 4.1809 (avg 4.2824) lr 2.5301 data 0.674s batch 2.090s
+[2026-10-26 20:10:50] epoch 26/300 step 20/32 loss 4.2671 (avg 4.2716) lr 2.5293 data 0.353s batch 1.770s
+[2026-10-26 20:11:04] epoch 26/300 step 30/32 loss 4.2772 (avg 4.2747) lr 2.5285 data 0.239s batch 1.651s
+[2026-10-26 20:11:05] epoch 26 done | loss 4.2739 | 52.6s
+[2026-10-26 20:11:15] epoch 27/300 step 0/32 loss 4.2395 (avg 4.2395) lr 2.5284 data 7.445s batch 8.867s
+[2026-10-26 20:11:29] epoch 27/300 step 10/32 loss 4.2896 (avg 4.2541) lr 2.5276 data 0.677s batch 2.099s
+[2026-10-26 20:11:44] epoch 27/300 step 20/32 loss 4.2971 (avg 4.2604) lr 2.5267 data 0.355s batch 1.774s
+[2026-10-26 20:11:58] epoch 27/300 step 30/32 loss 4.2704 (avg 4.2685) lr 2.5259 data 0.240s batch 1.654s
+[2026-10-26 20:11:59] epoch 27 done | loss 4.2683 | 52.7s
+[2026-10-26 20:12:11] epoch 28/300 step 0/32 loss 4.2819 (avg 4.2819) lr 2.5258 data 9.618s batch 11.039s
+[2026-10-26 20:12:25] epoch 28/300 step 10/32 loss 4.2907 (avg 4.2586) lr 2.5249 data 0.874s batch 2.295s
+[2026-10-26 20:12:39] epoch 28/300 step 20/32 loss 4.2135 (avg 4.2421) lr 2.5240 data 0.458s batch 1.875s
+[2026-10-26 20:12:53] epoch 28/300 step 30/32 loss 4.3160 (avg 4.2426) lr 2.5232 data 0.310s batch 1.720s
+[2026-10-26 20:12:55] epoch 28 done | loss 4.2421 | 54.7s
+[2026-10-26 20:13:04] epoch 29/300 step 0/32 loss 4.2233 (avg 4.2233) lr 2.5230 data 7.141s batch 8.566s
+[2026-10-26 20:13:18] epoch 29/300 step 10/32 loss 4.2857 (avg 4.2423) lr 2.5221 data 0.649s batch 2.068s
+[2026-10-26 20:13:32] epoch 29/300 step 20/32 loss 4.2613 (avg 4.2320) lr 2.5212 data 0.340s batch 1.756s
+[2026-10-26 20:13:46] epoch 29/300 step 30/32 loss 4.2230 (avg 4.2276) lr 2.5203 data 0.230s batch 1.640s
+[2026-10-26 20:13:48] epoch 29 done | loss 4.2270 | 52.2s
+[2026-10-26 20:13:57] epoch 30/300 step 0/32 loss 4.2234 (avg 4.2234) lr 2.5201 data 7.287s batch 8.763s
+[2026-10-26 20:14:12] epoch 30/300 step 10/32 loss 4.2439 (avg 4.2135) lr 2.5192 data 0.663s batch 2.090s
+[2026-10-26 20:14:26] epoch 30/300 step 20/32 loss 4.2639 (avg 4.2128) lr 2.5182 data 0.347s batch 1.767s
+[2026-10-26 20:14:40] epoch 30/300 step 30/32 loss 4.2222 (avg 4.2092) lr 2.5172 data 0.235s batch 1.648s
+[2026-10-26 20:14:41] epoch 30 done | loss 4.2114 | 52.5s
+[2026-10-26 20:14:51] epoch 31/300 step 0/32 loss 4.1758 (avg 4.1758) lr 2.5171 data 7.693s batch 9.128s
+[2026-10-26 20:15:05] epoch 31/300 step 10/32 loss 4.2117 (avg 4.2015) lr 2.5161 data 0.699s batch 2.122s
+[2026-10-26 20:15:19] epoch 31/300 step 20/32 loss 4.1932 (avg 4.1927) lr 2.5151 data 0.366s batch 1.783s
+[2026-10-26 20:15:33] epoch 31/300 step 30/32 loss 4.1791 (avg 4.1961) lr 2.5141 data 0.248s batch 1.660s
+[2026-10-26 20:15:35] epoch 31 done | loss 4.1964 | 52.9s
+[2026-10-26 20:15:45] epoch 32/300 step 0/32 loss 4.1543 (avg 4.1543) lr 2.5139 data 8.071s batch 9.500s
+[2026-10-26 20:15:59] epoch 32/300 step 10/32 loss 4.1103 (avg 4.1694) lr 2.5128 data 0.734s batch 2.156s
+[2026-10-26 20:16:14] epoch 32/300 step 20/32 loss 4.2060 (avg 4.1759) lr 2.5118 data 0.384s batch 1.803s
+[2026-10-26 20:16:28] epoch 32/300 step 30/32 loss 4.1454 (avg 4.1746) lr 2.5107 data 0.260s batch 1.673s
+[2026-10-26 20:16:29] epoch 32 done | loss 4.1742 | 53.3s
+[2026-10-26 20:16:39] epoch 33/300 step 0/32 loss 4.1818 (avg 4.1818) lr 2.5105 data 7.236s batch 8.707s
+[2026-10-26 20:16:53] epoch 33/300 step 10/32 loss 4.2000 (avg 4.1772) lr 2.5094 data 0.658s batch 2.083s
+[2026-10-26 20:17:07] epoch 33/300 step 20/32 loss 4.2025 (avg 4.1755) lr 2.5084 data 0.345s batch 1.768s
+[2026-10-26 20:17:21] epoch 33/300 step 30/32 loss 4.1966 (avg 4.1700) lr 2.5073 data 0.234s batch 1.650s
+[2026-10-26 20:17:22] epoch 33 done | loss 4.1711 | 52.5s
+[2026-10-26 20:17:35] epoch 34/300 step 0/32 loss 4.1792 (avg 4.1792) lr 2.5070 data 10.356s batch 11.783s
+[2026-10-26 20:17:49] epoch 34/300 step 10/32 loss 4.1555 (avg 4.1597) lr 2.5059 data 0.942s batch 2.363s
+[2026-10-26 20:18:03] epoch 34/300 step 20/32 loss 4.1185 (avg 4.1549) lr 2.5048 data 0.493s batch 1.909s
+[2026-10-26 20:18:17] epoch 34/300 step 30/32 loss 4.1815 (avg 4.1622) lr 2.5036 data 0.334s batch 1.743s
+[2026-10-26 20:18:19] epoch 34 done | loss 4.1616 | 55.4s
+[2026-10-26 20:18:29] epoch 35/300 step 0/32 loss 4.1518 (avg 4.1518) lr 2.5034 data 8.262s batch 9.690s
+[2026-10-26 20:18:45] epoch 35/300 step 10/32 loss 4.1508 (avg 4.1342) lr 2.5022 data 0.860s batch 2.275s
+[2026-10-26 20:18:59] epoch 35/300 step 20/32 loss 4.1986 (avg 4.1399) lr 2.5011 data 0.451s batch 1.865s
+[2026-10-26 20:19:13] epoch 35/300 step 30/32 loss 4.1089 (avg 4.1340) lr 2.4999 data 0.305s batch 1.715s
+[2026-10-26 20:19:14] epoch 35 done | loss 4.1328 | 54.6s
+[2026-10-26 20:19:25] epoch 36/300 step 0/32 loss 4.1120 (avg 4.1120) lr 2.4996 data 8.362s batch 9.795s
+[2026-10-26 20:19:39] epoch 36/300 step 10/32 loss 4.1650 (avg 4.1261) lr 2.4984 data 0.760s batch 2.186s
+[2026-10-26 20:19:53] epoch 36/300 step 20/32 loss 4.1094 (avg 4.1219) lr 2.4972 data 0.398s batch 1.818s
+[2026-10-26 20:20:07] epoch 36/300 step 30/32 loss 4.1470 (avg 4.1262) lr 2.4960 data 0.270s batch 1.683s
+[2026-10-26 20:20:09] epoch 36 done | loss 4.1286 | 53.6s
+[2026-10-26 20:20:18] epoch 37/300 step 0/32 loss 4.1236 (avg 4.1236) lr 2.4957 data 7.162s batch 8.588s
+[2026-10-26 20:20:32] epoch 37/300 step 10/32 loss 4.0942 (avg 4.1106) lr 2.4945 data 0.651s batch 2.071s
+[2026-10-26 20:20:47] epoch 37/300 step 20/32 loss 4.0917 (avg 4.1042) lr 2.4932 data 0.341s batch 1.760s
+[2026-10-26 20:21:01] epoch 37/300 step 30/32 loss 4.0493 (avg 4.1008) lr 2.4919 data 0.231s batch 1.644s
+[2026-10-26 20:21:02] epoch 37 done | loss 4.1011 | 52.4s
+[2026-10-26 20:21:14] epoch 38/300 step 0/32 loss 4.1302 (avg 4.1302) lr 2.4917 data 7.980s batch 9.415s
+[2026-10-26 20:21:28] epoch 38/300 step 10/32 loss 4.0950 (avg 4.1126) lr 2.4904 data 0.726s batch 2.150s
+[2026-10-26 20:21:42] epoch 38/300 step 20/32 loss 4.0832 (avg 4.1122) lr 2.4891 data 0.380s batch 1.799s
+[2026-10-26 20:21:56] epoch 38/300 step 30/32 loss 4.1142 (avg 4.1065) lr 2.4877 data 0.258s batch 1.670s
+[2026-10-26 20:21:58] epoch 38 done | loss 4.1051 | 53.2s
+[2026-10-26 20:22:08] epoch 39/300 step 0/32 loss 4.0351 (avg 4.0351) lr 2.4875 data 7.887s batch 9.334s
+[2026-10-26 20:22:22] epoch 39/300 step 10/32 loss 4.1602 (avg 4.0970) lr 2.4861 data 0.717s batch 2.145s
+[2026-10-26 20:22:36] epoch 39/300 step 20/32 loss 4.0946 (avg 4.0982) lr 2.4848 data 0.376s batch 1.799s
+[2026-10-26 20:22:50] epoch 39/300 step 30/32 loss 4.0797 (avg 4.0895) lr 2.4834 data 0.255s batch 1.670s
+[2026-10-26 20:22:52] epoch 39 done | loss 4.0888 | 53.2s
+[2026-10-26 20:23:03] epoch 40/300 step 0/32 loss 4.0905 (avg 4.0905) lr 2.4831 data 7.956s batch 9.384s
+[2026-10-26 20:23:17] epoch 40/300 step 10/32 loss 4.0330 (avg 4.0585) lr 2.4817 data 0.723s batch 2.146s
+[2026-10-26 20:23:31] epoch 40/300 step 20/32 loss 4.0614 (avg 4.0651) lr 2.4803 data 0.379s batch 1.797s
+[2026-10-26 20:23:45] epoch 40/300 step 30/32 loss 4.1024 (avg 4.0724) lr 2.4789 data 0.257s batch 1.668s
+[2026-10-26 20:23:47] epoch 40 done | loss 4.0721 | 53.1s
+[2026-10-26 20:23:57] epoch 41/300 step 0/32 loss 4.0487 (avg 4.0487) lr 2.4786 data 7.999s batch 9.439s
+[2026-10-26 20:24:11] epoch 41/300 step 10/32 loss 4.0970 (avg 4.0653) lr 2.4772 data 0.727s batch 2.151s
+[2026-10-26 20:24:25] epoch 41/300 step 20/32 loss 4.0212 (avg 4.0691) lr 2.4758 data 0.381s batch 1.799s
+[2026-10-26 20:24:39] epoch 41/300 step 30/32 loss 4.0549 (avg 4.0648) lr 2.4743 data 0.258s batch 1.669s
+[2026-10-26 20:24:41] epoch 41 done | loss 4.0648 | 53.1s
+[2026-10-26 20:24:51] epoch 42/300 step 0/32 loss 4.0079 (avg 4.0079) lr 2.4740 data 7.591s batch 9.014s
+[2026-10-26 20:25:05] epoch 42/300 step 10/32 loss 4.0381 (avg 4.0476) lr 2.4725 data 0.690s batch 2.110s
+[2026-10-26 20:25:19] epoch 42/300 step 20/32 loss 4.0576 (avg 4.0492) lr 2.4710 data 0.362s batch 1.781s
+[2026-10-26 20:25:33] epoch 42/300 step 30/32 loss 4.0777 (avg 4.0501) lr 2.4695 data 0.245s batch 1.658s
+[2026-10-26 20:25:34] epoch 42 done | loss 4.0490 | 52.8s
+[2026-10-26 20:25:50] epoch 43/300 step 0/32 loss 4.0925 (avg 4.0925) lr 2.4692 data 13.134s batch 14.553s
+[2026-10-26 20:26:04] epoch 43/300 step 10/32 loss 4.0399 (avg 4.0519) lr 2.4677 data 1.194s batch 2.611s
+[2026-10-26 20:26:18] epoch 43/300 step 20/32 loss 4.0644 (avg 4.0558) lr 2.4662 data 0.626s batch 2.044s
+[2026-10-26 20:26:32] epoch 43/300 step 30/32 loss 4.0387 (avg 4.0517) lr 2.4646 data 0.424s batch 1.834s
+[2026-10-26 20:26:34] epoch 43 done | loss 4.0503 | 58.2s
+[2026-10-26 20:26:44] epoch 44/300 step 0/32 loss 4.0262 (avg 4.0262) lr 2.4643 data 7.827s batch 9.254s
+[2026-10-26 20:26:58] epoch 44/300 step 10/32 loss 4.0284 (avg 4.0209) lr 2.4628 data 0.712s batch 2.138s
+[2026-10-26 20:27:12] epoch 44/300 step 20/32 loss 4.0906 (avg 4.0295) lr 2.4612 data 0.373s batch 1.794s
+[2026-10-26 20:27:26] epoch 44/300 step 30/32 loss 3.9920 (avg 4.0263) lr 2.4596 data 0.253s batch 1.666s
+[2026-10-26 20:27:27] epoch 44 done | loss 4.0267 | 53.0s
+[2026-10-26 20:27:38] epoch 45/300 step 0/32 loss 4.0001 (avg 4.0001) lr 2.4593 data 8.314s batch 9.768s
+[2026-10-26 20:27:52] epoch 45/300 step 10/32 loss 4.0616 (avg 4.0149) lr 2.4577 data 0.756s batch 2.182s
+[2026-10-26 20:28:07] epoch 45/300 step 20/32 loss 4.0096 (avg 4.0122) lr 2.4561 data 0.396s batch 1.816s
+[2026-10-26 20:28:21] epoch 45/300 step 30/32 loss 4.0202 (avg 4.0155) lr 2.4544 data 0.268s batch 1.681s
+[2026-10-26 20:28:22] epoch 45 done | loss 4.0169 | 53.5s
+[2026-10-26 20:28:31] epoch 46/300 step 0/32 loss 4.0003 (avg 4.0003) lr 2.4541 data 7.163s batch 8.586s
+[2026-10-26 20:28:46] epoch 46/300 step 10/32 loss 4.0163 (avg 3.9917) lr 2.4525 data 0.651s batch 2.075s
+[2026-10-26 20:29:00] epoch 46/300 step 20/32 loss 4.0007 (avg 4.0025) lr 2.4508 data 0.341s batch 1.762s
+[2026-10-26 20:29:14] epoch 46/300 step 30/32 loss 3.9978 (avg 4.0043) lr 2.4491 data 0.231s batch 1.645s
+[2026-10-26 20:29:15] epoch 46 done | loss 4.0034 | 52.4s
+[2026-10-26 20:29:25] epoch 47/300 step 0/32 loss 4.0254 (avg 4.0254) lr 2.4488 data 7.371s batch 8.806s
+[2026-10-26 20:29:39] epoch 47/300 step 10/32 loss 4.0433 (avg 4.0096) lr 2.4471 data 0.670s batch 2.096s
+[2026-10-26 20:29:53] epoch 47/300 step 20/32 loss 4.0946 (avg 4.0069) lr 2.4454 data 0.351s batch 1.774s
+[2026-10-26 20:30:07] epoch 47/300 step 30/32 loss 4.0171 (avg 4.0016) lr 2.4437 data 0.238s batch 1.653s
+[2026-10-26 20:30:09] epoch 47 done | loss 4.0009 | 52.7s
+[2026-10-26 20:30:19] epoch 48/300 step 0/32 loss 3.9600 (avg 3.9600) lr 2.4433 data 8.140s batch 9.578s
+[2026-10-26 20:30:34] epoch 48/300 step 10/32 loss 3.9924 (avg 4.0026) lr 2.4416 data 0.740s batch 2.167s
+[2026-10-26 20:30:48] epoch 48/300 step 20/32 loss 3.9930 (avg 3.9938) lr 2.4398 data 0.388s batch 1.809s
+[2026-10-26 20:31:02] epoch 48/300 step 30/32 loss 4.0467 (avg 3.9903) lr 2.4381 data 0.263s batch 1.677s
+[2026-10-26 20:31:03] epoch 48 done | loss 3.9882 | 53.4s
+[2026-10-26 20:31:13] epoch 49/300 step 0/32 loss 3.9775 (avg 3.9775) lr 2.4377 data 7.887s batch 9.329s
+[2026-10-26 20:31:28] epoch 49/300 step 10/32 loss 3.9976 (avg 3.9751) lr 2.4359 data 0.717s batch 2.139s
+[2026-10-26 20:31:42] epoch 49/300 step 20/32 loss 4.0241 (avg 3.9851) lr 2.4341 data 0.376s batch 1.797s
+[2026-10-26 20:31:56] epoch 49/300 step 30/32 loss 3.9970 (avg 3.9792) lr 2.4323 data 0.255s batch 1.668s
+[2026-10-26 20:31:57] epoch 49 done | loss 3.9794 | 53.1s
+[2026-10-26 20:32:07] epoch 50/300 step 0/32 loss 3.9441 (avg 3.9441) lr 2.4320 data 7.575s batch 9.005s
+[2026-10-26 20:32:21] epoch 50/300 step 10/32 loss 3.9640 (avg 3.9624) lr 2.4302 data 0.689s batch 2.113s
+[2026-10-26 20:32:36] epoch 50/300 step 20/32 loss 3.9393 (avg 3.9708) lr 2.4283 data 0.361s batch 1.781s
+[2026-10-26 20:32:50] epoch 50/300 step 30/32 loss 4.0360 (avg 3.9728) lr 2.4265 data 0.244s batch 1.658s
+[2026-10-26 20:32:51] epoch 50 done | loss 3.9713 | 52.8s
+[2026-10-26 20:33:00] epoch 51/300 step 0/32 loss 3.9692 (avg 3.9692) lr 2.4261 data 7.096s batch 8.543s
+[2026-10-26 20:33:15] epoch 51/300 step 10/32 loss 3.9933 (avg 3.9613) lr 2.4242 data 0.645s batch 2.070s
+[2026-10-26 20:33:29] epoch 51/300 step 20/32 loss 3.9639 (avg 3.9603) lr 2.4224 data 0.338s batch 1.761s
+[2026-10-26 20:33:43] epoch 51/300 step 30/32 loss 3.9663 (avg 3.9609) lr 2.4205 data 0.229s batch 1.643s
+[2026-10-26 20:33:44] epoch 51 done | loss 3.9612 | 52.3s
+[2026-10-26 20:33:55] epoch 52/300 step 0/32 loss 3.9815 (avg 3.9815) lr 2.4201 data 8.043s batch 9.461s
+[2026-10-26 20:34:09] epoch 52/300 step 10/32 loss 3.9992 (avg 3.9561) lr 2.4182 data 0.731s batch 2.151s
+[2026-10-26 20:34:23] epoch 52/300 step 20/32 loss 3.9367 (avg 3.9549) lr 2.4163 data 0.383s batch 1.801s
+[2026-10-26 20:34:37] epoch 52/300 step 30/32 loss 3.9233 (avg 3.9575) lr 2.4143 data 0.260s batch 1.671s
+[2026-10-26 20:34:38] epoch 52 done | loss 3.9566 | 53.2s
+[2026-10-26 20:34:48] epoch 53/300 step 0/32 loss 3.9442 (avg 3.9442) lr 2.4140 data 7.544s batch 8.968s
+[2026-10-26 20:35:03] epoch 53/300 step 10/32 loss 3.8661 (avg 3.9445) lr 2.4120 data 0.686s batch 2.106s
+[2026-10-26 20:35:17] epoch 53/300 step 20/32 loss 3.9499 (avg 3.9434) lr 2.4101 data 0.359s batch 1.776s
+[2026-10-26 20:35:31] epoch 53/300 step 30/32 loss 3.9804 (avg 3.9514) lr 2.4081 data 0.243s batch 1.653s
+[2026-10-26 20:35:32] epoch 53 done | loss 3.9521 | 52.7s
+[2026-10-26 20:35:42] epoch 54/300 step 0/32 loss 3.9339 (avg 3.9339) lr 2.4077 data 7.909s batch 9.350s
+[2026-10-26 20:35:57] epoch 54/300 step 10/32 loss 3.9103 (avg 3.9433) lr 2.4057 data 0.719s batch 2.144s
+[2026-10-26 20:36:11] epoch 54/300 step 20/32 loss 3.9007 (avg 3.9368) lr 2.4037 data 0.377s batch 1.797s
+[2026-10-26 20:36:25] epoch 54/300 step 30/32 loss 3.9146 (avg 3.9372) lr 2.4017 data 0.255s batch 1.667s
+[2026-10-26 20:36:26] epoch 54 done | loss 3.9387 | 53.1s
+[2026-10-26 20:36:36] epoch 55/300 step 0/32 loss 3.9123 (avg 3.9123) lr 2.4013 data 7.748s batch 9.169s
+[2026-10-26 20:36:50] epoch 55/300 step 10/32 loss 3.9494 (avg 3.9310) lr 2.3992 data 0.704s batch 2.124s
+[2026-10-26 20:37:05] epoch 55/300 step 20/32 loss 3.9905 (avg 3.9339) lr 2.3972 data 0.369s batch 1.790s
+[2026-10-26 20:37:19] epoch 55/300 step 30/32 loss 3.9274 (avg 3.9376) lr 2.3951 data 0.250s batch 1.664s
+[2026-10-26 20:37:20] epoch 55 done | loss 3.9379 | 53.0s
+[2026-10-26 20:37:30] epoch 56/300 step 0/32 loss 3.9010 (avg 3.9010) lr 2.3947 data 7.798s batch 9.220s
+[2026-10-26 20:37:44] epoch 56/300 step 10/32 loss 3.9252 (avg 3.9394) lr 2.3927 data 0.709s batch 2.134s
+[2026-10-26 20:37:59] epoch 56/300 step 20/32 loss 3.8783 (avg 3.9291) lr 2.3906 data 0.371s batch 1.792s
+[2026-10-26 20:38:12] epoch 56/300 step 30/32 loss 3.8748 (avg 3.9289) lr 2.3885 data 0.252s batch 1.663s
+[2026-10-26 20:38:14] epoch 56 done | loss 3.9297 | 53.0s
+[2026-10-26 20:38:26] epoch 57/300 step 0/32 loss 3.9033 (avg 3.9033) lr 2.3881 data 9.756s batch 11.173s
+[2026-10-26 20:38:40] epoch 57/300 step 10/32 loss 3.9123 (avg 3.9167) lr 2.3860 data 0.887s batch 2.309s
+[2026-10-26 20:38:54] epoch 57/300 step 20/32 loss 3.9501 (avg 3.9147) lr 2.3838 data 0.465s batch 1.883s
+[2026-10-26 20:39:08] epoch 57/300 step 30/32 loss 3.8773 (avg 3.9100) lr 2.3817 data 0.315s batch 1.725s
+[2026-10-26 20:39:10] epoch 57 done | loss 3.9090 | 54.9s
+[2026-10-26 20:39:24] epoch 58/300 step 0/32 loss 3.9146 (avg 3.9146) lr 2.3813 data 11.270s batch 12.687s
+[2026-10-26 20:39:38] epoch 58/300 step 10/32 loss 3.9300 (avg 3.9077) lr 2.3791 data 1.025s batch 2.446s
+[2026-10-26 20:39:52] epoch 58/300 step 20/32 loss 3.9530 (avg 3.9132) lr 2.3769 data 0.537s batch 1.957s
+[2026-10-26 20:40:06] epoch 58/300 step 30/32 loss 3.8781 (avg 3.9163) lr 2.3748 data 0.364s batch 1.776s
+[2026-10-26 20:40:08] epoch 58 done | loss 3.9167 | 56.5s
+[2026-10-26 20:40:18] epoch 59/300 step 0/32 loss 3.8982 (avg 3.8982) lr 2.3743 data 8.073s batch 9.499s
+[2026-10-26 20:40:32] epoch 59/300 step 10/32 loss 3.9114 (avg 3.9107) lr 2.3721 data 0.734s batch 2.156s
+[2026-10-26 20:40:47] epoch 59/300 step 20/32 loss 3.8773 (avg 3.9145) lr 2.3699 data 0.385s batch 1.803s
+[2026-10-26 20:41:01] epoch 59/300 step 30/32 loss 3.9156 (avg 3.9049) lr 2.3677 data 0.261s batch 1.671s
+[2026-10-26 20:41:02] epoch 59 done | loss 3.9026 | 53.2s
+[2026-10-26 20:41:13] epoch 60/300 step 0/32 loss 3.9586 (avg 3.9586) lr 2.3673 data 7.652s batch 9.092s
+[2026-10-26 20:41:27] epoch 60/300 step 10/32 loss 3.9431 (avg 3.9222) lr 2.3650 data 0.696s batch 2.120s
+[2026-10-26 20:41:41] epoch 60/300 step 20/32 loss 3.8259 (avg 3.9127) lr 2.3628 data 0.365s batch 1.785s
+[2026-10-26 20:41:55] epoch 60/300 step 30/32 loss 3.9322 (avg 3.9093) lr 2.3605 data 0.247s batch 1.659s
+[2026-10-26 20:41:57] epoch 60 done | loss 3.9089 | 52.8s
+[2026-10-26 20:42:06] epoch 61/300 step 0/32 loss 3.8896 (avg 3.8896) lr 2.3601 data 7.546s batch 8.966s
+[2026-10-26 20:42:21] epoch 61/300 step 10/32 loss 3.8701 (avg 3.8760) lr 2.3578 data 0.686s batch 2.111s
+[2026-10-26 20:42:35] epoch 61/300 step 20/32 loss 3.8710 (avg 3.8850) lr 2.3555 data 0.359s batch 1.779s
+[2026-10-26 20:42:49] epoch 61/300 step 30/32 loss 3.9018 (avg 3.8862) lr 2.3532 data 0.244s batch 1.656s
+[2026-10-26 20:42:50] epoch 61 done | loss 3.8851 | 52.7s
+[2026-10-26 20:43:00] epoch 62/300 step 0/32 loss 3.9324 (avg 3.9324) lr 2.3528 data 7.725s batch 9.162s
+[2026-10-26 20:43:15] epoch 62/300 step 10/32 loss 3.8194 (avg 3.8862) lr 2.3505 data 0.702s batch 2.130s
+[2026-10-26 20:43:29] epoch 62/300 step 20/32 loss 3.8806 (avg 3.8821) lr 2.3481 data 0.368s batch 1.791s
+[2026-10-26 20:43:43] epoch 62/300 step 30/32 loss 3.8325 (avg 3.8853) lr 2.3458 data 0.249s batch 1.664s
+[2026-10-26 20:43:44] epoch 62 done | loss 3.8843 | 53.0s
+[2026-10-26 20:43:55] epoch 63/300 step 0/32 loss 3.8826 (avg 3.8826) lr 2.3453 data 8.117s batch 9.546s
+[2026-10-26 20:44:09] epoch 63/300 step 10/32 loss 3.8307 (avg 3.8731) lr 2.3430 data 0.738s batch 2.162s
+[2026-10-26 20:44:23] epoch 63/300 step 20/32 loss 3.8458 (avg 3.8708) lr 2.3406 data 0.387s batch 1.807s
+[2026-10-26 20:44:37] epoch 63/300 step 30/32 loss 3.8547 (avg 3.8728) lr 2.3382 data 0.262s batch 1.674s
+[2026-10-26 20:44:38] epoch 63 done | loss 3.8736 | 53.3s
+[2026-10-26 20:44:49] epoch 64/300 step 0/32 loss 3.8664 (avg 3.8664) lr 2.3378 data 8.544s batch 9.972s
+[2026-10-26 20:45:03] epoch 64/300 step 10/32 loss 3.8442 (avg 3.8930) lr 2.3354 data 0.777s batch 2.201s
+[2026-10-26 20:45:18] epoch 64/300 step 20/32 loss 3.8587 (avg 3.8799) lr 2.3330 data 0.407s batch 1.831s
+[2026-10-26 20:45:32] epoch 64/300 step 30/32 loss 3.8588 (avg 3.8793) lr 2.3305 data 0.276s batch 1.692s
+[2026-10-26 20:45:33] epoch 64 done | loss 3.8803 | 53.8s
+[2026-10-26 20:45:43] epoch 65/300 step 0/32 loss 3.8234 (avg 3.8234) lr 2.3301 data 7.115s batch 8.541s
+[2026-10-26 20:45:57] epoch 65/300 step 10/32 loss 3.9005 (avg 3.8705) lr 2.3276 data 0.686s batch 2.112s
+[2026-10-26 20:46:12] epoch 65/300 step 20/32 loss 3.8629 (avg 3.8627) lr 2.3252 data 0.359s batch 1.784s
+[2026-10-26 20:46:26] epoch 65/300 step 30/32 loss 3.9267 (avg 3.8612) lr 2.3227 data 0.243s batch 1.659s
+[2026-10-26 20:46:27] epoch 65 done | loss 3.8634 | 52.8s
+[2026-10-26 20:46:37] epoch 66/300 step 0/32 loss 3.8397 (avg 3.8397) lr 2.3222 data 7.655s batch 9.108s
+[2026-10-26 20:46:54] epoch 66/300 step 10/32 loss 3.8235 (avg 3.8557) lr 2.3198 data 0.911s batch 2.329s
+[2026-10-26 20:47:08] epoch 66/300 step 20/32 loss 3.8395 (avg 3.8515) lr 2.3173 data 0.477s batch 1.895s
+[2026-10-26 20:47:22] epoch 66/300 step 30/32 loss 3.8181 (avg 3.8618) lr 2.3148 data 0.323s batch 1.734s
+[2026-10-26 20:47:23] epoch 66 done | loss 3.8632 | 55.2s
+[2026-10-26 20:48:12] epoch 67/300 step 0/32 loss 3.8739 (avg 3.8739) lr 2.3143 data 45.879s batch 47.286s
+[2026-10-26 20:49:16] epoch 67/300 step 10/32 loss 3.8091 (avg 3.8394) lr 2.3118 data 8.754s batch 10.129s
+[2026-10-26 20:50:28] epoch 67/300 step 20/32 loss 3.9004 (avg 3.8441) lr 2.3093 data 7.387s batch 8.759s
+[2026-10-26 20:51:38] epoch 67/300 step 30/32 loss 3.8448 (avg 3.8508) lr 2.3068 data 6.822s batch 8.192s
+[2026-10-26 20:51:40] epoch 67 done | loss 3.8503 | 255.4s
+[2026-10-26 20:52:43] epoch 68/300 step 0/32 loss 3.8519 (avg 3.8519) lr 2.3062 data 60.775s batch 62.149s
+[2026-10-26 20:53:54] epoch 68/300 step 10/32 loss 3.8616 (avg 3.8447) lr 2.3037 data 10.756s batch 12.123s
+[2026-10-26 20:55:08] epoch 68/300 step 20/32 loss 3.8699 (avg 3.8480) lr 2.3011 data 8.503s batch 9.870s
+[2026-10-26 20:56:19] epoch 68/300 step 30/32 loss 3.8648 (avg 3.8553) lr 2.2986 data 7.593s batch 8.959s
+[2026-10-26 20:56:20] epoch 68 done | loss 3.8548 | 279.1s
+[2026-10-26 20:56:57] epoch 69/300 step 0/32 loss 3.8412 (avg 3.8412) lr 2.2981 data 34.035s batch 35.406s
+[2026-10-26 20:58:09] epoch 69/300 step 10/32 loss 3.8293 (avg 3.8393) lr 2.2955 data 8.437s batch 9.804s
+[2026-10-26 20:59:16] epoch 69/300 step 20/32 loss 3.8083 (avg 3.8338) lr 2.2929 data 6.923s batch 8.294s
+[2026-10-26 21:00:27] epoch 69/300 step 30/32 loss 3.9171 (avg 3.8424) lr 2.2903 data 6.536s batch 7.905s
+[2026-10-26 21:00:28] epoch 69 done | loss 3.8421 | 246.5s
+[2026-10-26 21:01:30] epoch 70/300 step 0/32 loss 3.7995 (avg 3.7995) lr 2.2898 data 58.777s batch 60.168s
+[2026-10-26 21:02:32] epoch 70/300 step 10/32 loss 3.8285 (avg 3.8404) lr 2.2871 data 9.793s batch 11.161s
+[2026-10-26 21:03:43] epoch 70/300 step 20/32 loss 3.8530 (avg 3.8460) lr 2.2845 data 7.853s batch 9.220s
+[2026-10-26 21:04:52] epoch 70/300 step 30/32 loss 3.8596 (avg 3.8395) lr 2.2819 data 7.115s batch 8.483s
+[2026-10-26 21:04:54] epoch 70 done | loss 3.8399 | 264.5s
+[2026-10-26 21:05:57] epoch 71/300 step 0/32 loss 3.7987 (avg 3.7987) lr 2.2813 data 60.177s batch 61.552s
+[2026-10-26 21:06:19] epoch 71/300 step 10/32 loss 3.8435 (avg 3.8158) lr 2.2787 data 6.179s batch 7.557s
+[2026-10-26 21:06:36] epoch 71/300 step 20/32 loss 3.8200 (avg 3.8204) lr 2.2760 data 3.402s batch 4.785s
+[2026-10-26 21:06:56] epoch 71/300 step 30/32 loss 3.8104 (avg 3.8162) lr 2.2733 data 2.500s batch 3.883s
+[2026-10-26 21:06:58] epoch 71 done | loss 3.8161 | 121.8s
+[2026-10-26 21:07:11] epoch 72/300 step 0/32 loss 3.7827 (avg 3.7827) lr 2.2728 data 11.534s batch 12.926s
+[2026-10-26 21:07:28] epoch 72/300 step 10/32 loss 3.8130 (avg 3.8204) lr 2.2701 data 1.260s batch 2.668s
+[2026-10-26 21:07:45] epoch 72/300 step 20/32 loss 3.8594 (avg 3.8288) lr 2.2674 data 0.796s batch 2.207s
+[2026-10-26 21:08:06] epoch 72/300 step 30/32 loss 3.8465 (avg 3.8351) lr 2.2647 data 0.785s batch 2.194s
+[2026-10-26 21:08:08] epoch 72 done | loss 3.8336 | 69.4s
+[2026-10-26 21:08:18] epoch 73/300 step 0/32 loss 3.8177 (avg 3.8177) lr 2.2641 data 8.149s batch 9.577s
+[2026-10-26 21:08:33] epoch 73/300 step 10/32 loss 3.7903 (avg 3.8024) lr 2.2614 data 0.760s batch 2.180s
+[2026-10-26 21:08:47] epoch 73/300 step 20/32 loss 3.7787 (avg 3.8098) lr 2.2587 data 0.398s batch 1.816s
+[2026-10-26 21:09:01] epoch 73/300 step 30/32 loss 3.8049 (avg 3.8172) lr 2.2559 data 0.270s batch 1.682s
+[2026-10-26 21:09:02] epoch 73 done | loss 3.8184 | 53.5s
+[2026-10-26 21:09:12] epoch 74/300 step 0/32 loss 3.7353 (avg 3.7353) lr 2.2554 data 7.731s batch 9.160s
+[2026-10-26 21:09:27] epoch 74/300 step 10/32 loss 3.8230 (avg 3.7997) lr 2.2526 data 0.703s batch 2.131s
+[2026-10-26 21:09:41] epoch 74/300 step 20/32 loss 3.8416 (avg 3.8164) lr 2.2498 data 0.368s batch 1.794s
+[2026-10-26 21:09:55] epoch 74/300 step 30/32 loss 3.8119 (avg 3.8165) lr 2.2470 data 0.249s batch 1.666s
+[2026-10-26 21:09:56] epoch 74 done | loss 3.8147 | 53.1s
+[2026-10-26 21:10:07] epoch 75/300 step 0/32 loss 3.8299 (avg 3.8299) lr 2.2465 data 8.075s batch 9.506s
+[2026-10-26 21:10:21] epoch 75/300 step 10/32 loss 3.7906 (avg 3.8162) lr 2.2437 data 0.734s batch 2.167s
+[2026-10-26 21:10:35] epoch 75/300 step 20/32 loss 3.8172 (avg 3.8147) lr 2.2409 data 0.385s batch 1.812s
+[2026-10-26 21:10:49] epoch 75/300 step 30/32 loss 3.7486 (avg 3.8137) lr 2.2380 data 0.261s batch 1.679s
+[2026-10-26 21:10:51] epoch 75 done | loss 3.8126 | 53.4s
+[2026-10-26 21:11:00] epoch 76/300 step 0/32 loss 3.7637 (avg 3.7637) lr 2.2375 data 7.205s batch 8.631s
+[2026-10-26 21:11:15] epoch 76/300 step 10/32 loss 3.8728 (avg 3.8119) lr 2.2346 data 0.655s batch 2.084s
+[2026-10-26 21:11:29] epoch 76/300 step 20/32 loss 3.8067 (avg 3.8175) lr 2.2318 data 0.343s batch 1.770s
+[2026-10-26 21:11:43] epoch 76/300 step 30/32 loss 3.8159 (avg 3.8126) lr 2.2289 data 0.233s batch 1.651s
+[2026-10-26 21:11:44] epoch 76 done | loss 3.8130 | 52.6s
+[2026-10-26 21:11:54] epoch 77/300 step 0/32 loss 3.7177 (avg 3.7177) lr 2.2284 data 7.128s batch 8.568s
+[2026-10-26 21:12:08] epoch 77/300 step 10/32 loss 3.8282 (avg 3.8114) lr 2.2255 data 0.648s batch 2.077s
+[2026-10-26 21:12:22] epoch 77/300 step 20/32 loss 3.7909 (avg 3.8085) lr 2.2226 data 0.340s batch 1.763s
+[2026-10-26 21:12:36] epoch 77/300 step 30/32 loss 3.7625 (avg 3.8045) lr 2.2197 data 0.230s batch 1.646s
+[2026-10-26 21:12:38] epoch 77 done | loss 3.8045 | 52.4s
+[2026-10-26 21:12:48] epoch 78/300 step 0/32 loss 3.7934 (avg 3.7934) lr 2.2191 data 7.695s batch 9.139s
+[2026-10-26 21:13:02] epoch 78/300 step 10/32 loss 3.8453 (avg 3.7909) lr 2.2162 data 0.700s batch 2.128s
+[2026-10-26 21:13:16] epoch 78/300 step 20/32 loss 3.7767 (avg 3.7995) lr 2.2133 data 0.367s batch 1.791s
+[2026-10-26 21:13:30] epoch 78/300 step 30/32 loss 3.8472 (avg 3.8037) lr 2.2104 data 0.248s batch 1.665s
+[2026-10-26 21:13:32] epoch 78 done | loss 3.8060 | 53.0s
+[2026-10-26 21:13:42] epoch 79/300 step 0/32 loss 3.7988 (avg 3.7988) lr 2.2098 data 7.414s batch 8.842s
+[2026-10-26 21:13:57] epoch 79/300 step 10/32 loss 3.8144 (avg 3.7934) lr 2.2069 data 0.738s batch 2.165s
+[2026-10-26 21:14:11] epoch 79/300 step 20/32 loss 3.8193 (avg 3.7966) lr 2.2039 data 0.386s batch 1.812s
+[2026-10-26 21:14:25] epoch 79/300 step 30/32 loss 3.7657 (avg 3.7906) lr 2.2009 data 0.262s batch 1.680s
+[2026-10-26 21:14:26] epoch 79 done | loss 3.7903 | 53.5s
+[2026-10-26 21:14:38] epoch 80/300 step 0/32 loss 3.8323 (avg 3.8323) lr 2.2003 data 8.038s batch 9.468s
+[2026-10-26 21:14:52] epoch 80/300 step 10/32 loss 3.8038 (avg 3.7912) lr 2.1974 data 0.731s batch 2.157s
+[2026-10-26 21:15:06] epoch 80/300 step 20/32 loss 3.8061 (avg 3.7810) lr 2.1944 data 0.383s batch 1.805s
+[2026-10-26 21:15:20] epoch 80/300 step 30/32 loss 3.8217 (avg 3.7874) lr 2.1914 data 0.259s batch 1.675s
+[2026-10-26 21:15:22] epoch 80 done | loss 3.7884 | 53.3s
+[2026-10-26 21:15:33] epoch 81/300 step 0/32 loss 3.7390 (avg 3.7390) lr 2.1908 data 8.745s batch 10.174s
+[2026-10-26 21:15:47] epoch 81/300 step 10/32 loss 3.8281 (avg 3.7978) lr 2.1878 data 0.795s batch 2.225s
+[2026-10-26 21:16:01] epoch 81/300 step 20/32 loss 3.8318 (avg 3.7895) lr 2.1848 data 0.417s batch 1.840s
+[2026-10-26 21:16:15] epoch 81/300 step 30/32 loss 3.7674 (avg 3.7864) lr 2.1817 data 0.282s batch 1.697s
+[2026-10-26 21:16:17] epoch 81 done | loss 3.7866 | 54.0s
+[2026-10-26 21:16:26] epoch 82/300 step 0/32 loss 3.7307 (avg 3.7307) lr 2.1811 data 7.385s batch 8.885s
+[2026-10-26 21:16:41] epoch 82/300 step 10/32 loss 3.8004 (avg 3.7743) lr 2.1781 data 0.672s batch 2.106s
+[2026-10-26 21:16:55] epoch 82/300 step 20/32 loss 3.7965 (avg 3.7753) lr 2.1750 data 0.352s batch 1.780s
+[2026-10-26 21:17:09] epoch 82/300 step 30/32 loss 3.7638 (avg 3.7730) lr 2.1720 data 0.238s batch 1.658s
+[2026-10-26 21:17:10] epoch 82 done | loss 3.7728 | 52.8s
+[2026-10-26 21:17:20] epoch 83/300 step 0/32 loss 3.7850 (avg 3.7850) lr 2.1714 data 6.932s batch 8.357s
+[2026-10-26 21:17:34] epoch 83/300 step 10/32 loss 3.7410 (avg 3.7780) lr 2.1683 data 0.650s batch 2.077s
+[2026-10-26 21:17:48] epoch 83/300 step 20/32 loss 3.8083 (avg 3.7743) lr 2.1652 data 0.340s batch 1.764s
+[2026-10-26 21:18:02] epoch 83/300 step 30/32 loss 3.8279 (avg 3.7780) lr 2.1621 data 0.231s batch 1.647s
+[2026-10-26 21:18:04] epoch 83 done | loss 3.7784 | 52.5s
+[2026-10-26 21:18:13] epoch 84/300 step 0/32 loss 3.7307 (avg 3.7307) lr 2.1615 data 7.363s batch 8.801s
+[2026-10-26 21:18:28] epoch 84/300 step 10/32 loss 3.8103 (avg 3.7676) lr 2.1584 data 0.670s batch 2.096s
+[2026-10-26 21:18:42] epoch 84/300 step 20/32 loss 3.7892 (avg 3.7677) lr 2.1553 data 0.351s batch 1.772s
+[2026-10-26 21:18:56] epoch 84/300 step 30/32 loss 3.7447 (avg 3.7678) lr 2.1521 data 0.238s batch 1.651s
+[2026-10-26 21:18:57] epoch 84 done | loss 3.7688 | 52.6s
+[2026-10-26 21:19:08] epoch 85/300 step 0/32 loss 3.7960 (avg 3.7960) lr 2.1515 data 8.076s batch 9.500s
+[2026-10-26 21:19:22] epoch 85/300 step 10/32 loss 3.7460 (avg 3.7629) lr 2.1484 data 0.734s batch 2.158s
+[2026-10-26 21:19:36] epoch 85/300 step 20/32 loss 3.8170 (avg 3.7645) lr 2.1452 data 0.385s batch 1.806s
+[2026-10-26 21:19:50] epoch 85/300 step 30/32 loss 3.7282 (avg 3.7646) lr 2.1421 data 0.261s batch 1.675s
+[2026-10-26 21:19:51] epoch 85 done | loss 3.7641 | 53.3s
+[2026-10-26 21:20:04] epoch 86/300 step 0/32 loss 3.7638 (avg 3.7638) lr 2.1414 data 10.157s batch 11.589s
+[2026-10-26 21:20:18] epoch 86/300 step 10/32 loss 3.7387 (avg 3.7518) lr 2.1382 data 0.923s batch 2.345s
+[2026-10-26 21:20:32] epoch 86/300 step 20/32 loss 3.7490 (avg 3.7537) lr 2.1351 data 0.484s batch 1.903s
+[2026-10-26 21:20:46] epoch 86/300 step 30/32 loss 3.7951 (avg 3.7582) lr 2.1319 data 0.328s batch 1.740s
+[2026-10-26 21:20:48] epoch 86 done | loss 3.7572 | 55.4s
+[2026-10-26 21:20:59] epoch 87/300 step 0/32 loss 3.7182 (avg 3.7182) lr 2.1312 data 9.097s batch 10.522s
+[2026-10-26 21:21:14] epoch 87/300 step 10/32 loss 3.7640 (avg 3.7575) lr 2.1280 data 0.827s batch 2.254s
+[2026-10-26 21:21:28] epoch 87/300 step 20/32 loss 3.7388 (avg 3.7636) lr 2.1248 data 0.433s batch 1.854s
+[2026-10-26 21:21:42] epoch 87/300 step 30/32 loss 3.7733 (avg 3.7636) lr 2.1216 data 0.294s batch 1.706s
+[2026-10-26 21:21:43] epoch 87 done | loss 3.7658 | 54.3s
+[2026-10-26 21:21:53] epoch 88/300 step 0/32 loss 3.7155 (avg 3.7155) lr 2.1210 data 7.804s batch 9.224s
+[2026-10-26 21:22:09] epoch 88/300 step 10/32 loss 3.7522 (avg 3.7336) lr 2.1177 data 0.881s batch 2.297s
+[2026-10-26 21:22:23] epoch 88/300 step 20/32 loss 3.7288 (avg 3.7404) lr 2.1145 data 0.461s batch 1.878s
+[2026-10-26 21:22:37] epoch 88/300 step 30/32 loss 3.7772 (avg 3.7470) lr 2.1112 data 0.313s batch 1.723s
+[2026-10-26 21:22:39] epoch 88 done | loss 3.7464 | 54.8s
+[2026-10-26 21:22:49] epoch 89/300 step 0/32 loss 3.7334 (avg 3.7334) lr 2.1106 data 7.434s batch 8.863s
+[2026-10-26 21:23:04] epoch 89/300 step 10/32 loss 3.8225 (avg 3.7574) lr 2.1073 data 0.741s batch 2.167s
+[2026-10-26 21:23:18] epoch 89/300 step 20/32 loss 3.7599 (avg 3.7546) lr 2.1040 data 0.388s batch 1.807s
+[2026-10-26 21:23:32] epoch 89/300 step 30/32 loss 3.7334 (avg 3.7576) lr 2.1007 data 0.263s batch 1.675s
+[2026-10-26 21:23:33] epoch 89 done | loss 3.7579 | 53.3s
+[2026-10-26 21:23:42] epoch 90/300 step 0/32 loss 3.7441 (avg 3.7441) lr 2.1001 data 6.799s batch 8.223s
+[2026-10-26 21:23:58] epoch 90/300 step 10/32 loss 3.6686 (avg 3.7347) lr 2.0968 data 0.755s batch 2.179s
+[2026-10-26 21:24:12] epoch 90/300 step 20/32 loss 3.7717 (avg 3.7421) lr 2.0935 data 0.395s batch 1.812s
+[2026-10-26 21:24:26] epoch 90/300 step 30/32 loss 3.6915 (avg 3.7378) lr 2.0902 data 0.268s batch 1.679s
+[2026-10-26 21:24:28] epoch 90 done | loss 3.7365 | 53.4s
+[2026-10-26 21:24:37] epoch 91/300 step 0/32 loss 3.7201 (avg 3.7201) lr 2.0895 data 7.331s batch 8.751s
+[2026-10-26 21:24:53] epoch 91/300 step 10/32 loss 3.7799 (avg 3.7388) lr 2.0862 data 0.777s batch 2.199s
+[2026-10-26 21:25:07] epoch 91/300 step 20/32 loss 3.6825 (avg 3.7314) lr 2.0829 data 0.407s batch 1.820s
+[2026-10-26 21:25:21] epoch 91/300 step 30/32 loss 3.7087 (avg 3.7372) lr 2.0795 data 0.276s batch 1.684s
+[2026-10-26 21:25:22] epoch 91 done | loss 3.7369 | 53.6s
+[2026-10-26 21:25:31] epoch 92/300 step 0/32 loss 3.6782 (avg 3.6782) lr 2.0788 data 6.317s batch 7.742s
+[2026-10-26 21:25:47] epoch 92/300 step 10/32 loss 3.7507 (avg 3.7311) lr 2.0755 data 0.733s batch 2.156s
+[2026-10-26 21:26:01] epoch 92/300 step 20/32 loss 3.7066 (avg 3.7239) lr 2.0721 data 0.384s batch 1.800s
+[2026-10-26 21:26:15] epoch 92/300 step 30/32 loss 3.7450 (avg 3.7273) lr 2.0687 data 0.260s batch 1.670s
+[2026-10-26 21:26:16] epoch 92 done | loss 3.7275 | 53.2s
+[2026-10-26 21:26:26] epoch 93/300 step 0/32 loss 3.7227 (avg 3.7227) lr 2.0681 data 7.505s batch 8.928s
+[2026-10-26 21:26:40] epoch 93/300 step 10/32 loss 3.7440 (avg 3.7399) lr 2.0647 data 0.682s batch 2.104s
+[2026-10-26 21:26:54] epoch 93/300 step 20/32 loss 3.7436 (avg 3.7369) lr 2.0613 data 0.357s batch 1.774s
+[2026-10-26 21:27:08] epoch 93/300 step 30/32 loss 3.7469 (avg 3.7380) lr 2.0579 data 0.242s batch 1.653s
+[2026-10-26 21:27:10] epoch 93 done | loss 3.7372 | 52.6s
+[2026-10-26 21:27:20] epoch 94/300 step 0/32 loss 3.7686 (avg 3.7686) lr 2.0572 data 8.143s batch 9.569s
+[2026-10-26 21:27:34] epoch 94/300 step 10/32 loss 3.6984 (avg 3.7216) lr 2.0538 data 0.740s batch 2.164s
+[2026-10-26 21:27:49] epoch 94/300 step 20/32 loss 3.7548 (avg 3.7268) lr 2.0504 data 0.388s batch 1.803s
+[2026-10-26 21:28:02] epoch 94/300 step 30/32 loss 3.7358 (avg 3.7317) lr 2.0469 data 0.263s batch 1.671s
+[2026-10-26 21:28:04] epoch 94 done | loss 3.7317 | 53.2s
+[2026-10-26 21:28:13] epoch 95/300 step 0/32 loss 3.7202 (avg 3.7202) lr 2.0463 data 7.167s batch 8.589s
+[2026-10-26 21:28:28] epoch 95/300 step 10/32 loss 3.6831 (avg 3.7118) lr 2.0428 data 0.672s batch 2.095s
+[2026-10-26 21:28:42] epoch 95/300 step 20/32 loss 3.6788 (avg 3.7187) lr 2.0394 data 0.352s batch 1.768s
+[2026-10-26 21:28:56] epoch 95/300 step 30/32 loss 3.6942 (avg 3.7185) lr 2.0359 data 0.238s batch 1.648s
+[2026-10-26 21:28:57] epoch 95 done | loss 3.7200 | 52.5s
+[2026-10-26 21:29:09] epoch 96/300 step 0/32 loss 3.7019 (avg 3.7019) lr 2.0352 data 7.814s batch 9.239s
+[2026-10-26 21:29:23] epoch 96/300 step 10/32 loss 3.7487 (avg 3.7189) lr 2.0317 data 0.735s batch 2.160s
+[2026-10-26 21:29:38] epoch 96/300 step 20/32 loss 3.7057 (avg 3.7211) lr 2.0283 data 0.385s batch 1.804s
+[2026-10-26 21:29:51] epoch 96/300 step 30/32 loss 3.7313 (avg 3.7201) lr 2.0248 data 0.261s batch 1.672s
+[2026-10-26 21:29:53] epoch 96 done | loss 3.7210 | 53.2s
+[2026-10-26 21:30:03] epoch 97/300 step 0/32 loss 3.7360 (avg 3.7360) lr 2.0241 data 7.483s batch 8.942s
+[2026-10-26 21:30:17] epoch 97/300 step 10/32 loss 3.6802 (avg 3.7049) lr 2.0206 data 0.680s batch 2.115s
+[2026-10-26 21:30:31] epoch 97/300 step 20/32 loss 3.7195 (avg 3.7093) lr 2.0171 data 0.356s batch 1.780s
+[2026-10-26 21:30:45] epoch 97/300 step 30/32 loss 3.6883 (avg 3.7088) lr 2.0136 data 0.241s batch 1.657s
+[2026-10-26 21:30:47] epoch 97 done | loss 3.7093 | 52.8s
+[2026-10-26 21:30:56] epoch 98/300 step 0/32 loss 3.7031 (avg 3.7031) lr 2.0129 data 7.395s batch 8.812s
+[2026-10-26 21:31:11] epoch 98/300 step 10/32 loss 3.6850 (avg 3.6985) lr 2.0093 data 0.719s batch 2.141s
+[2026-10-26 21:31:25] epoch 98/300 step 20/32 loss 3.7273 (avg 3.7080) lr 2.0058 data 0.377s batch 1.792s
+[2026-10-26 21:31:39] epoch 98/300 step 30/32 loss 3.7385 (avg 3.7083) lr 2.0023 data 0.255s batch 1.664s
+[2026-10-26 21:31:41] epoch 98 done | loss 3.7084 | 53.0s
+[2026-10-26 21:31:50] epoch 99/300 step 0/32 loss 3.7049 (avg 3.7049) lr 2.0015 data 6.878s batch 8.308s
+[2026-10-26 21:32:06] epoch 99/300 step 10/32 loss 3.6912 (avg 3.7006) lr 1.9980 data 0.811s batch 2.234s
+[2026-10-26 21:32:20] epoch 99/300 step 20/32 loss 3.7061 (avg 3.7079) lr 1.9944 data 0.425s batch 1.840s
+[2026-10-26 21:32:34] epoch 99/300 step 30/32 loss 3.6878 (avg 3.7054) lr 1.9909 data 0.288s batch 1.697s
+[2026-10-26 21:32:36] epoch 99 done | loss 3.7055 | 54.0s
+[2026-10-26 21:32:47] epoch 100/300 step 0/32 loss 3.7249 (avg 3.7249) lr 1.9902 data 7.824s batch 9.249s
+[2026-10-26 21:33:01] epoch 100/300 step 10/32 loss 3.6781 (avg 3.6855) lr 1.9866 data 0.711s batch 2.133s
+[2026-10-26 21:33:15] epoch 100/300 step 20/32 loss 3.7340 (avg 3.6947) lr 1.9830 data 0.373s batch 1.787s
+[2026-10-26 21:33:29] epoch 100/300 step 30/32 loss 3.6987 (avg 3.6977) lr 1.9794 data 0.252s batch 1.660s
+[2026-10-26 21:33:30] epoch 100 done | loss 3.6969 | 52.9s
+[2026-10-26 21:33:40] epoch 101/300 step 0/32 loss 3.7075 (avg 3.7075) lr 1.9787 data 7.356s batch 8.780s
+[2026-10-26 21:33:57] epoch 101/300 step 10/32 loss 3.7104 (avg 3.7053) lr 1.9751 data 0.974s batch 2.388s
+[2026-10-26 21:34:11] epoch 101/300 step 20/32 loss 3.6644 (avg 3.7000) lr 1.9715 data 0.510s batch 1.922s
+[2026-10-26 21:34:25] epoch 101/300 step 30/32 loss 3.6618 (avg 3.7010) lr 1.9678 data 0.346s batch 1.752s
+[2026-10-26 21:34:27] epoch 101 done | loss 3.6998 | 55.7s
+[2026-10-26 21:34:37] epoch 102/300 step 0/32 loss 3.6475 (avg 3.6475) lr 1.9671 data 7.435s batch 8.857s
+[2026-10-26 21:34:51] epoch 102/300 step 10/32 loss 3.7450 (avg 3.6945) lr 1.9635 data 0.676s batch 2.096s
+[2026-10-26 21:35:05] epoch 102/300 step 20/32 loss 3.6403 (avg 3.6895) lr 1.9599 data 0.354s batch 1.771s
+[2026-10-26 21:35:19] epoch 102/300 step 30/32 loss 3.7066 (avg 3.6918) lr 1.9562 data 0.240s batch 1.650s
+[2026-10-26 21:35:20] epoch 102 done | loss 3.6925 | 52.6s
+[2026-10-26 21:35:31] epoch 103/300 step 0/32 loss 3.7346 (avg 3.7346) lr 1.9555 data 8.216s batch 9.636s
+[2026-10-26 21:35:45] epoch 103/300 step 10/32 loss 3.7587 (avg 3.7007) lr 1.9518 data 0.747s batch 2.166s
+[2026-10-26 21:35:59] epoch 103/300 step 20/32 loss 3.6882 (avg 3.6968) lr 1.9482 data 0.391s batch 1.805s
+[2026-10-26 21:36:13] epoch 103/300 step 30/32 loss 3.7333 (avg 3.6991) lr 1.9445 data 0.265s batch 1.674s
+[2026-10-26 21:36:15] epoch 103 done | loss 3.6995 | 53.3s
+[2026-10-26 21:36:23] epoch 104/300 step 0/32 loss 3.6849 (avg 3.6849) lr 1.9438 data 6.438s batch 7.867s
+[2026-10-26 21:36:39] epoch 104/300 step 10/32 loss 3.7207 (avg 3.7014) lr 1.9401 data 0.697s batch 2.123s
+[2026-10-26 21:36:53] epoch 104/300 step 20/32 loss 3.6684 (avg 3.7025) lr 1.9364 data 0.365s batch 1.781s
+[2026-10-26 21:37:07] epoch 104/300 step 30/32 loss 3.7422 (avg 3.7022) lr 1.9327 data 0.247s batch 1.657s
+[2026-10-26 21:37:08] epoch 104 done | loss 3.7027 | 52.8s
+[2026-10-26 21:37:18] epoch 105/300 step 0/32 loss 3.6441 (avg 3.6441) lr 1.9320 data 7.165s batch 8.588s
+[2026-10-26 21:37:32] epoch 105/300 step 10/32 loss 3.6763 (avg 3.6847) lr 1.9283 data 0.682s batch 2.105s
+[2026-10-26 21:37:46] epoch 105/300 step 20/32 loss 3.6316 (avg 3.6810) lr 1.9245 data 0.357s batch 1.774s
+[2026-10-26 21:38:00] epoch 105/300 step 30/32 loss 3.7271 (avg 3.6885) lr 1.9208 data 0.242s batch 1.652s
+[2026-10-26 21:38:02] epoch 105 done | loss 3.6878 | 52.6s
+[2026-10-26 21:38:12] epoch 106/300 step 0/32 loss 3.6725 (avg 3.6725) lr 1.9201 data 7.385s batch 8.817s
+[2026-10-26 21:38:26] epoch 106/300 step 10/32 loss 3.6756 (avg 3.6910) lr 1.9164 data 0.672s batch 2.091s
+[2026-10-26 21:38:40] epoch 106/300 step 20/32 loss 3.6699 (avg 3.6920) lr 1.9126 data 0.352s batch 1.764s
+[2026-10-26 21:38:54] epoch 106/300 step 30/32 loss 3.7102 (avg 3.6830) lr 1.9089 data 0.238s batch 1.645s
+[2026-10-26 21:38:55] epoch 106 done | loss 3.6844 | 52.4s
+[2026-10-26 21:39:05] epoch 107/300 step 0/32 loss 3.7046 (avg 3.7046) lr 1.9081 data 7.110s batch 8.542s
+[2026-10-26 21:39:19] epoch 107/300 step 10/32 loss 3.7176 (avg 3.6864) lr 1.9044 data 0.683s batch 2.105s
+[2026-10-26 21:39:33] epoch 107/300 step 20/32 loss 3.6157 (avg 3.6754) lr 1.9006 data 0.358s batch 1.775s
+[2026-10-26 21:39:47] epoch 107/300 step 30/32 loss 3.6690 (avg 3.6815) lr 1.8969 data 0.242s batch 1.653s
+[2026-10-26 21:39:49] epoch 107 done | loss 3.6824 | 52.6s
+[2026-10-26 21:39:58] epoch 108/300 step 0/32 loss 3.6309 (avg 3.6309) lr 1.8961 data 6.569s batch 8.003s
+[2026-10-26 21:40:13] epoch 108/300 step 10/32 loss 3.6872 (avg 3.6832) lr 1.8923 data 0.680s batch 2.104s
+[2026-10-26 21:40:27] epoch 108/300 step 20/32 loss 3.6793 (avg 3.6827) lr 1.8886 data 0.356s batch 1.773s
+[2026-10-26 21:40:41] epoch 108/300 step 30/32 loss 3.6761 (avg 3.6743) lr 1.8848 data 0.241s batch 1.652s
+[2026-10-26 21:40:43] epoch 108 done | loss 3.6753 | 52.6s
+[2026-10-26 21:40:57] epoch 109/300 step 0/32 loss 3.6558 (avg 3.6558) lr 1.8840 data 8.333s batch 9.756s
+[2026-10-26 21:41:12] epoch 109/300 step 10/32 loss 3.6619 (avg 3.6786) lr 1.8802 data 0.844s batch 2.264s
+[2026-10-26 21:41:26] epoch 109/300 step 20/32 loss 3.6826 (avg 3.6776) lr 1.8764 data 0.442s batch 1.857s
+[2026-10-26 21:41:40] epoch 109/300 step 30/32 loss 3.6619 (avg 3.6803) lr 1.8726 data 0.299s batch 1.707s
+[2026-10-26 21:41:41] epoch 109 done | loss 3.6802 | 54.3s
+[2026-10-26 21:41:52] epoch 110/300 step 0/32 loss 3.6516 (avg 3.6516) lr 1.8718 data 7.752s batch 9.176s
+[2026-10-26 21:42:06] epoch 110/300 step 10/32 loss 3.7418 (avg 3.6729) lr 1.8680 data 0.716s batch 2.139s
+[2026-10-26 21:42:20] epoch 110/300 step 20/32 loss 3.6531 (avg 3.6690) lr 1.8642 data 0.375s batch 1.790s
+[2026-10-26 21:42:34] epoch 110/300 step 30/32 loss 3.7131 (avg 3.6719) lr 1.8604 data 0.254s batch 1.663s
+[2026-10-26 21:42:35] epoch 110 done | loss 3.6717 | 52.9s
+[2026-10-26 21:42:45] epoch 111/300 step 0/32 loss 3.6813 (avg 3.6813) lr 1.8596 data 7.143s batch 8.571s
+[2026-10-26 21:43:00] epoch 111/300 step 10/32 loss 3.6244 (avg 3.6549) lr 1.8558 data 0.691s batch 2.110s
+[2026-10-26 21:43:14] epoch 111/300 step 20/32 loss 3.6675 (avg 3.6642) lr 1.8519 data 0.362s batch 1.777s
+[2026-10-26 21:43:28] epoch 111/300 step 30/32 loss 3.6608 (avg 3.6643) lr 1.8481 data 0.245s batch 1.655s
+[2026-10-26 21:43:29] epoch 111 done | loss 3.6639 | 52.7s
+[2026-10-26 21:43:40] epoch 112/300 step 0/32 loss 3.6783 (avg 3.6783) lr 1.8473 data 8.614s batch 10.033s
+[2026-10-26 21:43:54] epoch 112/300 step 10/32 loss 3.6901 (avg 3.6644) lr 1.8434 data 0.783s batch 2.205s
+[2026-10-26 21:44:08] epoch 112/300 step 20/32 loss 3.6708 (avg 3.6698) lr 1.8396 data 0.410s batch 1.823s
+[2026-10-26 21:44:22] epoch 112/300 step 30/32 loss 3.7295 (avg 3.6667) lr 1.8357 data 0.278s batch 1.685s
+[2026-10-26 21:44:24] epoch 112 done | loss 3.6664 | 53.6s
+[2026-10-26 21:44:34] epoch 113/300 step 0/32 loss 3.6755 (avg 3.6755) lr 1.8349 data 7.540s batch 8.965s
+[2026-10-26 21:44:48] epoch 113/300 step 10/32 loss 3.6426 (avg 3.6594) lr 1.8310 data 0.686s batch 2.109s
+[2026-10-26 21:45:02] epoch 113/300 step 20/32 loss 3.6866 (avg 3.6591) lr 1.8271 data 0.359s batch 1.776s
+[2026-10-26 21:45:16] epoch 113/300 step 30/32 loss 3.6362 (avg 3.6622) lr 1.8233 data 0.243s batch 1.653s
+[2026-10-26 21:45:17] epoch 113 done | loss 3.6623 | 52.6s
+[2026-10-26 21:45:27] epoch 114/300 step 0/32 loss 3.6233 (avg 3.6233) lr 1.8225 data 7.636s batch 9.065s
+[2026-10-26 21:45:42] epoch 114/300 step 10/32 loss 3.6661 (avg 3.6619) lr 1.8186 data 0.694s batch 2.117s
+[2026-10-26 21:45:56] epoch 114/300 step 20/32 loss 3.6637 (avg 3.6696) lr 1.8147 data 0.364s batch 1.779s
+[2026-10-26 21:46:10] epoch 114/300 step 30/32 loss 3.6876 (avg 3.6682) lr 1.8108 data 0.246s batch 1.656s
+[2026-10-26 21:46:11] epoch 114 done | loss 3.6676 | 52.7s
+[2026-10-26 21:46:22] epoch 115/300 step 0/32 loss 3.6591 (avg 3.6591) lr 1.8100 data 7.028s batch 8.454s
+[2026-10-26 21:46:37] epoch 115/300 step 10/32 loss 3.6769 (avg 3.6436) lr 1.8060 data 0.669s batch 2.091s
+[2026-10-26 21:46:51] epoch 115/300 step 20/32 loss 3.6157 (avg 3.6514) lr 1.8021 data 0.350s batch 1.767s
+[2026-10-26 21:47:05] epoch 115/300 step 30/32 loss 3.6559 (avg 3.6520) lr 1.7982 data 0.237s batch 1.647s
+[2026-10-26 21:47:06] epoch 115 done | loss 3.6511 | 52.5s
+[2026-10-26 21:47:15] epoch 116/300 step 0/32 loss 3.5584 (avg 3.5584) lr 1.7974 data 6.908s batch 8.346s
+[2026-10-26 21:47:31] epoch 116/300 step 10/32 loss 3.6578 (avg 3.6422) lr 1.7935 data 0.787s batch 2.211s
+[2026-10-26 21:47:45] epoch 116/300 step 20/32 loss 3.6255 (avg 3.6458) lr 1.7895 data 0.412s batch 1.828s
+[2026-10-26 21:47:59] epoch 116/300 step 30/32 loss 3.6986 (avg 3.6479) lr 1.7856 data 0.279s batch 1.689s
+[2026-10-26 21:48:01] epoch 116 done | loss 3.6488 | 53.8s
+[2026-10-26 21:48:10] epoch 117/300 step 0/32 loss 3.6529 (avg 3.6529) lr 1.7848 data 7.059s batch 8.485s
+[2026-10-26 21:48:25] epoch 117/300 step 10/32 loss 3.6486 (avg 3.6506) lr 1.7808 data 0.690s batch 2.110s
+[2026-10-26 21:48:39] epoch 117/300 step 20/32 loss 3.7013 (avg 3.6574) lr 1.7768 data 0.362s batch 1.774s
+[2026-10-26 21:48:53] epoch 117/300 step 30/32 loss 3.7038 (avg 3.6598) lr 1.7729 data 0.245s batch 1.652s
+[2026-10-26 21:48:54] epoch 117 done | loss 3.6591 | 52.6s
+[2026-10-26 21:49:04] epoch 118/300 step 0/32 loss 3.6943 (avg 3.6943) lr 1.7721 data 7.325s batch 8.752s
+[2026-10-26 21:49:18] epoch 118/300 step 10/32 loss 3.6168 (avg 3.6579) lr 1.7681 data 0.677s batch 2.099s
+[2026-10-26 21:49:33] epoch 118/300 step 20/32 loss 3.6329 (avg 3.6542) lr 1.7641 data 0.354s batch 1.770s
+[2026-10-26 21:49:47] epoch 118/300 step 30/32 loss 3.6165 (avg 3.6492) lr 1.7601 data 0.240s batch 1.650s
+[2026-10-26 21:49:48] epoch 118 done | loss 3.6497 | 52.6s
+[2026-10-26 21:49:57] epoch 119/300 step 0/32 loss 3.6447 (avg 3.6447) lr 1.7593 data 7.123s batch 8.553s
+[2026-10-26 21:50:15] epoch 119/300 step 10/32 loss 3.6371 (avg 3.6358) lr 1.7553 data 0.950s batch 2.362s
+[2026-10-26 21:50:29] epoch 119/300 step 20/32 loss 3.6401 (avg 3.6469) lr 1.7513 data 0.497s batch 1.909s
+[2026-10-26 21:50:43] epoch 119/300 step 30/32 loss 3.6000 (avg 3.6475) lr 1.7473 data 0.337s batch 1.744s
+[2026-10-26 21:50:44] epoch 119 done | loss 3.6490 | 55.5s
+[2026-10-26 21:50:55] epoch 120/300 step 0/32 loss 3.6346 (avg 3.6346) lr 1.7465 data 7.828s batch 9.262s
+[2026-10-26 21:51:10] epoch 120/300 step 10/32 loss 3.6812 (avg 3.6396) lr 1.7425 data 0.712s batch 2.136s
+[2026-10-26 21:51:24] epoch 120/300 step 20/32 loss 3.5928 (avg 3.6368) lr 1.7385 data 0.373s batch 1.794s
+[2026-10-26 21:51:38] epoch 120/300 step 30/32 loss 3.6433 (avg 3.6363) lr 1.7345 data 0.253s batch 1.666s
+[2026-10-26 21:51:39] epoch 120 done | loss 3.6359 | 53.1s
+[2026-10-26 21:51:49] epoch 121/300 step 0/32 loss 3.5947 (avg 3.5947) lr 1.7337 data 6.950s batch 8.375s
+[2026-10-26 21:52:03] epoch 121/300 step 10/32 loss 3.6445 (avg 3.6315) lr 1.7296 data 0.691s batch 2.115s
+[2026-10-26 21:52:18] epoch 121/300 step 20/32 loss 3.6232 (avg 3.6352) lr 1.7256 data 0.362s batch 1.779s
+[2026-10-26 21:52:32] epoch 121/300 step 30/32 loss 3.6220 (avg 3.6351) lr 1.7216 data 0.245s batch 1.656s
+[2026-10-26 21:52:33] epoch 121 done | loss 3.6338 | 52.7s
+[2026-10-26 21:52:43] epoch 122/300 step 0/32 loss 3.6368 (avg 3.6368) lr 1.7208 data 7.562s batch 8.983s
+[2026-10-26 21:52:58] epoch 122/300 step 10/32 loss 3.6242 (avg 3.6301) lr 1.7167 data 0.688s batch 2.120s
+[2026-10-26 21:53:12] epoch 122/300 step 20/32 loss 3.6228 (avg 3.6327) lr 1.7127 data 0.360s batch 1.785s
+[2026-10-26 21:53:26] epoch 122/300 step 30/32 loss 3.6118 (avg 3.6357) lr 1.7086 data 0.244s batch 1.660s
+[2026-10-26 21:53:27] epoch 122 done | loss 3.6352 | 52.8s
+[2026-10-26 21:53:38] epoch 123/300 step 0/32 loss 3.6464 (avg 3.6464) lr 1.7078 data 8.077s batch 9.503s
+[2026-10-26 21:53:53] epoch 123/300 step 10/32 loss 3.6236 (avg 3.6277) lr 1.7037 data 0.765s batch 2.188s
+[2026-10-26 21:54:07] epoch 123/300 step 20/32 loss 3.6250 (avg 3.6277) lr 1.6997 data 0.401s batch 1.816s
+[2026-10-26 21:54:21] epoch 123/300 step 30/32 loss 3.6459 (avg 3.6262) lr 1.6956 data 0.272s batch 1.680s
+[2026-10-26 21:54:22] epoch 123 done | loss 3.6273 | 53.5s
+[2026-10-26 21:54:34] epoch 124/300 step 0/32 loss 3.6346 (avg 3.6346) lr 1.6948 data 9.118s batch 10.546s
+[2026-10-26 21:54:50] epoch 124/300 step 10/32 loss 3.5943 (avg 3.6093) lr 1.6907 data 0.988s batch 2.407s
+[2026-10-26 21:55:04] epoch 124/300 step 20/32 loss 3.6135 (avg 3.6136) lr 1.6866 data 0.518s batch 1.932s
+[2026-10-26 21:55:18] epoch 124/300 step 30/32 loss 3.6604 (avg 3.6167) lr 1.6825 data 0.351s batch 1.759s
+[2026-10-26 21:55:19] epoch 124 done | loss 3.6174 | 55.9s
+[2026-10-26 21:55:29] epoch 125/300 step 0/32 loss 3.6736 (avg 3.6736) lr 1.6817 data 7.565s batch 8.984s
+[2026-10-26 21:55:43] epoch 125/300 step 10/32 loss 3.6493 (avg 3.6149) lr 1.6776 data 0.688s batch 2.108s
+[2026-10-26 21:55:57] epoch 125/300 step 20/32 loss 3.6763 (avg 3.6223) lr 1.6735 data 0.360s batch 1.776s
+[2026-10-26 21:56:11] epoch 125/300 step 30/32 loss 3.6725 (avg 3.6246) lr 1.6694 data 0.244s batch 1.654s
+[2026-10-26 21:56:13] epoch 125 done | loss 3.6276 | 52.7s
+[2026-10-26 21:56:22] epoch 126/300 step 0/32 loss 3.6415 (avg 3.6415) lr 1.6686 data 7.246s batch 8.675s
+[2026-10-26 21:56:36] epoch 126/300 step 10/32 loss 3.6417 (avg 3.6163) lr 1.6645 data 0.659s batch 2.078s
+[2026-10-26 21:56:51] epoch 126/300 step 20/32 loss 3.6474 (avg 3.6164) lr 1.6604 data 0.345s batch 1.758s
+[2026-10-26 21:57:04] epoch 126/300 step 30/32 loss 3.6087 (avg 3.6122) lr 1.6562 data 0.234s batch 1.642s
+[2026-10-26 21:57:06] epoch 126 done | loss 3.6138 | 52.3s
+[2026-10-26 21:57:19] epoch 127/300 step 0/32 loss 3.6191 (avg 3.6191) lr 1.6554 data 8.796s batch 10.210s
+[2026-10-26 21:57:33] epoch 127/300 step 10/32 loss 3.5943 (avg 3.6209) lr 1.6513 data 0.800s batch 2.219s
+[2026-10-26 21:57:47] epoch 127/300 step 20/32 loss 3.5848 (avg 3.6220) lr 1.6472 data 0.419s batch 1.836s
+[2026-10-26 21:58:01] epoch 127/300 step 30/32 loss 3.6056 (avg 3.6223) lr 1.6430 data 0.284s batch 1.693s
+[2026-10-26 21:58:03] epoch 127 done | loss 3.6215 | 53.9s
+[2026-10-26 21:58:13] epoch 128/300 step 0/32 loss 3.5885 (avg 3.5885) lr 1.6422 data 7.628s batch 9.090s
+[2026-10-26 21:58:27] epoch 128/300 step 10/32 loss 3.6229 (avg 3.6159) lr 1.6381 data 0.694s batch 2.121s
+[2026-10-26 21:58:41] epoch 128/300 step 20/32 loss 3.6298 (avg 3.6135) lr 1.6339 data 0.363s batch 1.785s
+[2026-10-26 21:58:55] epoch 128/300 step 30/32 loss 3.6374 (avg 3.6153) lr 1.6298 data 0.246s batch 1.658s
+[2026-10-26 21:58:57] epoch 128 done | loss 3.6158 | 52.8s
+[2026-10-26 21:59:06] epoch 129/300 step 0/32 loss 3.6481 (avg 3.6481) lr 1.6290 data 7.105s batch 8.535s
+[2026-10-26 21:59:20] epoch 129/300 step 10/32 loss 3.6500 (avg 3.6181) lr 1.6248 data 0.646s batch 2.069s
+[2026-10-26 21:59:34] epoch 129/300 step 20/32 loss 3.5891 (avg 3.6122) lr 1.6207 data 0.338s batch 1.759s
+[2026-10-26 21:59:48] epoch 129/300 step 30/32 loss 3.6203 (avg 3.6159) lr 1.6165 data 0.229s batch 1.643s
+[2026-10-26 21:59:50] epoch 129 done | loss 3.6168 | 52.3s
+[2026-10-26 22:00:00] epoch 130/300 step 0/32 loss 3.6014 (avg 3.6014) lr 1.6157 data 7.610s batch 9.070s
+[2026-10-26 22:00:14] epoch 130/300 step 10/32 loss 3.5838 (avg 3.5800) lr 1.6115 data 0.692s batch 2.127s
+[2026-10-26 22:00:28] epoch 130/300 step 20/32 loss 3.6337 (avg 3.5860) lr 1.6074 data 0.363s batch 1.790s
+[2026-10-26 22:00:42] epoch 130/300 step 30/32 loss 3.5857 (avg 3.5934) lr 1.6032 data 0.246s batch 1.664s
+[2026-10-26 22:00:44] epoch 130 done | loss 3.5939 | 53.0s
+[2026-10-26 22:00:54] epoch 131/300 step 0/32 loss 3.5859 (avg 3.5859) lr 1.6024 data 7.827s batch 9.338s
+[2026-10-26 22:01:08] epoch 131/300 step 10/32 loss 3.6021 (avg 3.5949) lr 1.5982 data 0.712s batch 2.147s
+[2026-10-26 22:01:22] epoch 131/300 step 20/32 loss 3.5959 (avg 3.5989) lr 1.5940 data 0.373s batch 1.800s
+[2026-10-26 22:01:36] epoch 131/300 step 30/32 loss 3.6176 (avg 3.5979) lr 1.5898 data 0.253s batch 1.673s
+[2026-10-26 22:01:38] epoch 131 done | loss 3.5997 | 53.3s
+[2026-10-26 22:01:48] epoch 132/300 step 0/32 loss 3.6326 (avg 3.6326) lr 1.5890 data 7.872s batch 9.306s
+[2026-10-26 22:02:02] epoch 132/300 step 10/32 loss 3.5767 (avg 3.5941) lr 1.5848 data 0.716s batch 2.142s
+[2026-10-26 22:02:17] epoch 132/300 step 20/32 loss 3.5721 (avg 3.5852) lr 1.5806 data 0.375s batch 1.798s
+[2026-10-26 22:02:31] epoch 132/300 step 30/32 loss 3.5565 (avg 3.5888) lr 1.5764 data 0.254s batch 1.669s
+[2026-10-26 22:02:32] epoch 132 done | loss 3.5878 | 53.1s
+[2026-10-26 22:02:42] epoch 133/300 step 0/32 loss 3.5366 (avg 3.5366) lr 1.5756 data 7.988s batch 9.433s
+[2026-10-26 22:02:56] epoch 133/300 step 10/32 loss 3.6128 (avg 3.5919) lr 1.5714 data 0.726s batch 2.150s
+[2026-10-26 22:03:11] epoch 133/300 step 20/32 loss 3.6029 (avg 3.5997) lr 1.5672 data 0.380s batch 1.805s
+[2026-10-26 22:03:25] epoch 133/300 step 30/32 loss 3.5843 (avg 3.5917) lr 1.5630 data 0.258s batch 1.674s
+[2026-10-26 22:03:26] epoch 133 done | loss 3.5921 | 53.3s
+[2026-10-26 22:03:36] epoch 134/300 step 0/32 loss 3.6520 (avg 3.6520) lr 1.5621 data 7.274s batch 8.752s
+[2026-10-26 22:03:50] epoch 134/300 step 10/32 loss 3.6170 (avg 3.5892) lr 1.5579 data 0.661s batch 2.098s
+[2026-10-26 22:04:04] epoch 134/300 step 20/32 loss 3.6238 (avg 3.5829) lr 1.5537 data 0.347s batch 1.777s
+[2026-10-26 22:04:18] epoch 134/300 step 30/32 loss 3.5895 (avg 3.5910) lr 1.5495 data 0.235s batch 1.656s
+[2026-10-26 22:04:20] epoch 134 done | loss 3.5914 | 52.8s
+[2026-10-26 22:04:30] epoch 135/300 step 0/32 loss 3.5705 (avg 3.5705) lr 1.5487 data 7.365s batch 8.803s
+[2026-10-26 22:04:44] epoch 135/300 step 10/32 loss 3.5722 (avg 3.5785) lr 1.5444 data 0.670s batch 2.099s
+[2026-10-26 22:04:58] epoch 135/300 step 20/32 loss 3.6107 (avg 3.5821) lr 1.5402 data 0.351s batch 1.777s
+[2026-10-26 22:05:12] epoch 135/300 step 30/32 loss 3.6038 (avg 3.5879) lr 1.5360 data 0.238s batch 1.655s
+[2026-10-26 22:05:14] epoch 135 done | loss 3.5882 | 52.7s
+[2026-10-26 22:05:23] epoch 136/300 step 0/32 loss 3.5962 (avg 3.5962) lr 1.5352 data 7.439s batch 8.869s
+[2026-10-26 22:05:38] epoch 136/300 step 10/32 loss 3.6316 (avg 3.6015) lr 1.5309 data 0.676s batch 2.104s
+[2026-10-26 22:05:52] epoch 136/300 step 20/32 loss 3.5349 (avg 3.5922) lr 1.5267 data 0.354s batch 1.780s
+[2026-10-26 22:06:06] epoch 136/300 step 30/32 loss 3.5883 (avg 3.5894) lr 1.5225 data 0.240s batch 1.658s
+[2026-10-26 22:06:07] epoch 136 done | loss 3.5911 | 52.8s
+[2026-10-26 22:06:17] epoch 137/300 step 0/32 loss 3.5812 (avg 3.5812) lr 1.5216 data 7.399s batch 8.833s
+[2026-10-26 22:06:31] epoch 137/300 step 10/32 loss 3.6170 (avg 3.5826) lr 1.5174 data 0.673s batch 2.104s
+[2026-10-26 22:06:46] epoch 137/300 step 20/32 loss 3.5580 (avg 3.5830) lr 1.5131 data 0.352s batch 1.780s
+[2026-10-26 22:07:00] epoch 137/300 step 30/32 loss 3.5918 (avg 3.5894) lr 1.5089 data 0.239s batch 1.659s
+[2026-10-26 22:07:01] epoch 137 done | loss 3.5887 | 52.8s
+[2026-10-26 22:07:12] epoch 138/300 step 0/32 loss 3.5703 (avg 3.5703) lr 1.5081 data 8.356s batch 9.790s
+[2026-10-26 22:07:26] epoch 138/300 step 10/32 loss 3.5575 (avg 3.5823) lr 1.5038 data 0.760s batch 2.187s
+[2026-10-26 22:07:40] epoch 138/300 step 20/32 loss 3.6149 (avg 3.5848) lr 1.4996 data 0.398s batch 1.821s
+[2026-10-26 22:07:54] epoch 138/300 step 30/32 loss 3.5369 (avg 3.5862) lr 1.4953 data 0.270s batch 1.685s
+[2026-10-26 22:07:56] epoch 138 done | loss 3.5845 | 53.6s
+[2026-10-26 22:08:08] epoch 139/300 step 0/32 loss 3.6258 (avg 3.6258) lr 1.4945 data 9.725s batch 11.175s
+[2026-10-26 22:08:22] epoch 139/300 step 10/32 loss 3.5093 (avg 3.5646) lr 1.4902 data 0.884s batch 2.314s
+[2026-10-26 22:08:36] epoch 139/300 step 20/32 loss 3.5953 (avg 3.5656) lr 1.4860 data 0.463s batch 1.886s
+[2026-10-26 22:08:50] epoch 139/300 step 30/32 loss 3.5729 (avg 3.5718) lr 1.4817 data 0.314s batch 1.729s
+[2026-10-26 22:08:51] epoch 139 done | loss 3.5717 | 55.0s
+[2026-10-26 22:09:02] epoch 140/300 step 0/32 loss 3.5706 (avg 3.5706) lr 1.4808 data 7.795s batch 9.231s
+[2026-10-26 22:09:17] epoch 140/300 step 10/32 loss 3.5887 (avg 3.5769) lr 1.4766 data 0.709s batch 2.132s
+[2026-10-26 22:09:31] epoch 140/300 step 20/32 loss 3.5323 (avg 3.5690) lr 1.4723 data 0.371s batch 1.791s
+[2026-10-26 22:09:45] epoch 140/300 step 30/32 loss 3.5508 (avg 3.5740) lr 1.4681 data 0.252s batch 1.664s
+[2026-10-26 22:09:46] epoch 140 done | loss 3.5745 | 53.0s
+[2026-10-26 22:09:57] epoch 141/300 step 0/32 loss 3.6048 (avg 3.6048) lr 1.4672 data 8.454s batch 9.898s
+[2026-10-26 22:10:11] epoch 141/300 step 10/32 loss 3.5582 (avg 3.5695) lr 1.4629 data 0.769s batch 2.194s
+[2026-10-26 22:10:26] epoch 141/300 step 20/32 loss 3.5824 (avg 3.5705) lr 1.4587 data 0.403s batch 1.827s
+[2026-10-26 22:10:40] epoch 141/300 step 30/32 loss 3.5686 (avg 3.5730) lr 1.4544 data 0.273s batch 1.689s
+[2026-10-26 22:10:41] epoch 141 done | loss 3.5720 | 53.8s
+[2026-10-26 22:10:52] epoch 142/300 step 0/32 loss 3.5981 (avg 3.5981) lr 1.4535 data 8.586s batch 10.010s
+[2026-10-26 22:11:06] epoch 142/300 step 10/32 loss 3.5884 (avg 3.5700) lr 1.4493 data 0.781s batch 2.206s
+[2026-10-26 22:11:21] epoch 142/300 step 20/32 loss 3.5953 (avg 3.5650) lr 1.4450 data 0.409s batch 1.829s
+[2026-10-26 22:11:35] epoch 142/300 step 30/32 loss 3.5837 (avg 3.5660) lr 1.4407 data 0.277s batch 1.693s
+[2026-10-26 22:11:36] epoch 142 done | loss 3.5667 | 53.9s
+[2026-10-26 22:11:46] epoch 143/300 step 0/32 loss 3.5266 (avg 3.5266) lr 1.4399 data 7.686s batch 9.120s
+[2026-10-26 22:12:00] epoch 143/300 step 10/32 loss 3.5725 (avg 3.5677) lr 1.4356 data 0.699s batch 2.126s
+[2026-10-26 22:12:15] epoch 143/300 step 20/32 loss 3.5788 (avg 3.5736) lr 1.4313 data 0.366s batch 1.791s
+[2026-10-26 22:12:29] epoch 143/300 step 30/32 loss 3.5969 (avg 3.5731) lr 1.4270 data 0.248s batch 1.664s
+[2026-10-26 22:12:30] epoch 143 done | loss 3.5748 | 53.0s
+[2026-10-26 22:12:41] epoch 144/300 step 0/32 loss 3.5997 (avg 3.5997) lr 1.4261 data 8.027s batch 9.480s
+[2026-10-26 22:12:55] epoch 144/300 step 10/32 loss 3.5361 (avg 3.5579) lr 1.4219 data 0.730s batch 2.158s
+[2026-10-26 22:13:09] epoch 144/300 step 20/32 loss 3.5724 (avg 3.5653) lr 1.4176 data 0.382s batch 1.806s
+[2026-10-26 22:13:23] epoch 144/300 step 30/32 loss 3.5631 (avg 3.5656) lr 1.4133 data 0.259s batch 1.676s
+[2026-10-26 22:13:25] epoch 144 done | loss 3.5657 | 53.4s
+[2026-10-26 22:13:35] epoch 145/300 step 0/32 loss 3.5482 (avg 3.5482) lr 1.4124 data 7.942s batch 9.382s
+[2026-10-26 22:13:49] epoch 145/300 step 10/32 loss 3.5353 (avg 3.5573) lr 1.4081 data 0.722s batch 2.147s
+[2026-10-26 22:14:04] epoch 145/300 step 20/32 loss 3.5343 (avg 3.5527) lr 1.4038 data 0.378s batch 1.799s
+[2026-10-26 22:14:18] epoch 145/300 step 30/32 loss 3.6446 (avg 3.5611) lr 1.3995 data 0.256s batch 1.670s
+[2026-10-26 22:14:19] epoch 145 done | loss 3.5607 | 53.2s
+[2026-10-26 22:14:29] epoch 146/300 step 0/32 loss 3.5620 (avg 3.5620) lr 1.3987 data 8.005s batch 9.442s
+[2026-10-26 22:14:44] epoch 146/300 step 10/32 loss 3.5974 (avg 3.5679) lr 1.3944 data 0.728s batch 2.157s
+[2026-10-26 22:14:58] epoch 146/300 step 20/32 loss 3.5416 (avg 3.5645) lr 1.3901 data 0.381s batch 1.804s
+[2026-10-26 22:15:12] epoch 146/300 step 30/32 loss 3.5817 (avg 3.5656) lr 1.3858 data 0.258s batch 1.675s
+[2026-10-26 22:15:13] epoch 146 done | loss 3.5666 | 53.3s
+[2026-10-26 22:15:24] epoch 147/300 step 0/32 loss 3.5304 (avg 3.5304) lr 1.3849 data 8.698s batch 10.119s
+[2026-10-26 22:15:41] epoch 147/300 step 10/32 loss 3.5504 (avg 3.5509) lr 1.3806 data 1.045s batch 2.464s
+[2026-10-26 22:15:56] epoch 147/300 step 20/32 loss 3.5531 (avg 3.5519) lr 1.3763 data 0.547s batch 1.967s
+[2026-10-26 22:16:10] epoch 147/300 step 30/32 loss 3.5341 (avg 3.5568) lr 1.3720 data 0.371s batch 1.784s
+[2026-10-26 22:16:11] epoch 147 done | loss 3.5567 | 56.7s
+[2026-10-26 22:16:22] epoch 148/300 step 0/32 loss 3.5122 (avg 3.5122) lr 1.3712 data 8.266s batch 9.693s
+[2026-10-26 22:16:36] epoch 148/300 step 10/32 loss 3.4716 (avg 3.5427) lr 1.3669 data 0.752s batch 2.175s
+[2026-10-26 22:16:50] epoch 148/300 step 20/32 loss 3.5453 (avg 3.5491) lr 1.3626 data 0.394s batch 1.814s
+[2026-10-26 22:17:04] epoch 148/300 step 30/32 loss 3.5218 (avg 3.5508) lr 1.3582 data 0.267s batch 1.679s
+[2026-10-26 22:17:05] epoch 148 done | loss 3.5531 | 53.4s
+[2026-10-26 22:17:16] epoch 149/300 step 0/32 loss 3.5489 (avg 3.5489) lr 1.3574 data 8.114s batch 9.539s
+[2026-10-26 22:17:31] epoch 149/300 step 10/32 loss 3.5356 (avg 3.5717) lr 1.3531 data 0.738s batch 2.160s
+[2026-10-26 22:17:45] epoch 149/300 step 20/32 loss 3.5318 (avg 3.5512) lr 1.3488 data 0.386s batch 1.806s
+[2026-10-26 22:17:59] epoch 149/300 step 30/32 loss 3.5739 (avg 3.5521) lr 1.3445 data 0.262s batch 1.675s
+[2026-10-26 22:18:00] epoch 149 done | loss 3.5510 | 53.3s
+[2026-10-26 22:18:11] epoch 150/300 step 0/32 loss 3.5316 (avg 3.5316) lr 1.3436 data 8.193s batch 9.631s
+[2026-10-26 22:18:29] epoch 150/300 step 10/32 loss 3.5246 (avg 3.5340) lr 1.3393 data 1.101s batch 2.524s
+[2026-10-26 22:18:43] epoch 150/300 step 20/32 loss 3.5337 (avg 3.5406) lr 1.3350 data 0.577s batch 2.000s
+[2026-10-26 22:18:57] epoch 150/300 step 30/32 loss 3.5579 (avg 3.5444) lr 1.3307 data 0.391s batch 1.806s
+[2026-10-26 22:18:58] epoch 150 done | loss 3.5452 | 57.4s
+[2026-10-26 22:19:09] epoch 151/300 step 0/32 loss 3.5777 (avg 3.5777) lr 1.3298 data 8.095s batch 9.523s
+[2026-10-26 22:19:23] epoch 151/300 step 10/32 loss 3.5131 (avg 3.5466) lr 1.3255 data 0.736s batch 2.162s
+[2026-10-26 22:19:37] epoch 151/300 step 20/32 loss 3.5704 (avg 3.5457) lr 1.3212 data 0.386s batch 1.810s
+[2026-10-26 22:19:51] epoch 151/300 step 30/32 loss 3.5478 (avg 3.5452) lr 1.3169 data 0.261s batch 1.677s
+[2026-10-26 22:19:53] epoch 151 done | loss 3.5447 | 53.4s
+[2026-10-26 22:20:03] epoch 152/300 step 0/32 loss 3.5892 (avg 3.5892) lr 1.3160 data 7.862s batch 9.285s
+[2026-10-26 22:20:18] epoch 152/300 step 10/32 loss 3.6133 (avg 3.5511) lr 1.3117 data 0.715s batch 2.141s
+[2026-10-26 22:20:32] epoch 152/300 step 20/32 loss 3.5532 (avg 3.5432) lr 1.3074 data 0.375s batch 1.798s
+[2026-10-26 22:20:46] epoch 152/300 step 30/32 loss 3.5533 (avg 3.5414) lr 1.3031 data 0.254s batch 1.667s
+[2026-10-26 22:20:47] epoch 152 done | loss 3.5429 | 53.1s
+[2026-10-26 22:20:58] epoch 153/300 step 0/32 loss 3.5591 (avg 3.5591) lr 1.3022 data 8.360s batch 9.798s
+[2026-10-26 22:21:12] epoch 153/300 step 10/32 loss 3.4624 (avg 3.5352) lr 1.2979 data 0.760s batch 2.184s
+[2026-10-26 22:21:26] epoch 153/300 step 20/32 loss 3.5579 (avg 3.5345) lr 1.2936 data 0.398s batch 1.822s
+[2026-10-26 22:21:40] epoch 153/300 step 30/32 loss 3.5566 (avg 3.5353) lr 1.2892 data 0.270s batch 1.686s
+[2026-10-26 22:21:42] epoch 153 done | loss 3.5353 | 53.7s
+[2026-10-26 22:21:54] epoch 154/300 step 0/32 loss 3.5759 (avg 3.5759) lr 1.2884 data 8.663s batch 10.096s
+[2026-10-26 22:22:08] epoch 154/300 step 10/32 loss 3.5428 (avg 3.5494) lr 1.2841 data 0.788s batch 2.211s
+[2026-10-26 22:22:22] epoch 154/300 step 20/32 loss 3.5717 (avg 3.5412) lr 1.2797 data 0.413s batch 1.833s
+[2026-10-26 22:22:36] epoch 154/300 step 30/32 loss 3.5078 (avg 3.5379) lr 1.2754 data 0.280s batch 1.693s
+[2026-10-26 22:22:38] epoch 154 done | loss 3.5374 | 53.9s
+[2026-10-26 22:22:48] epoch 155/300 step 0/32 loss 3.5521 (avg 3.5521) lr 1.2746 data 7.685s batch 9.094s
+[2026-10-26 22:23:02] epoch 155/300 step 10/32 loss 3.5266 (avg 3.5406) lr 1.2703 data 0.699s batch 2.121s
+[2026-10-26 22:23:16] epoch 155/300 step 20/32 loss 3.5681 (avg 3.5459) lr 1.2659 data 0.366s batch 1.786s
+[2026-10-26 22:23:30] epoch 155/300 step 30/32 loss 3.5260 (avg 3.5412) lr 1.2616 data 0.248s batch 1.661s
+[2026-10-26 22:23:32] epoch 155 done | loss 3.5420 | 52.9s
+[2026-10-26 22:23:42] epoch 156/300 step 0/32 loss 3.5410 (avg 3.5410) lr 1.2608 data 8.302s batch 9.731s
+[2026-10-26 22:23:57] epoch 156/300 step 10/32 loss 3.5495 (avg 3.5381) lr 1.2564 data 0.755s batch 2.180s
+[2026-10-26 22:24:11] epoch 156/300 step 20/32 loss 3.4812 (avg 3.5320) lr 1.2521 data 0.395s batch 1.817s
+[2026-10-26 22:24:25] epoch 156/300 step 30/32 loss 3.5468 (avg 3.5301) lr 1.2478 data 0.268s batch 1.682s
+[2026-10-26 22:24:26] epoch 156 done | loss 3.5296 | 53.6s
+[2026-10-26 22:24:37] epoch 157/300 step 0/32 loss 3.4977 (avg 3.4977) lr 1.2469 data 7.970s batch 9.397s
+[2026-10-26 22:24:51] epoch 157/300 step 10/32 loss 3.5193 (avg 3.5189) lr 1.2426 data 0.725s batch 2.149s
+[2026-10-26 22:25:05] epoch 157/300 step 20/32 loss 3.5123 (avg 3.5249) lr 1.2383 data 0.380s batch 1.802s
+[2026-10-26 22:25:19] epoch 157/300 step 30/32 loss 3.5479 (avg 3.5275) lr 1.2340 data 0.257s batch 1.672s
+[2026-10-26 22:25:21] epoch 157 done | loss 3.5260 | 53.2s
+[2026-10-26 22:25:34] epoch 158/300 step 0/32 loss 3.5170 (avg 3.5170) lr 1.2331 data 9.107s batch 10.528s
+[2026-10-26 22:25:48] epoch 158/300 step 10/32 loss 3.4563 (avg 3.5129) lr 1.2288 data 0.828s batch 2.249s
+[2026-10-26 22:26:02] epoch 158/300 step 20/32 loss 3.5207 (avg 3.5210) lr 1.2245 data 0.434s batch 1.853s
+[2026-10-26 22:26:16] epoch 158/300 step 30/32 loss 3.5306 (avg 3.5276) lr 1.2202 data 0.294s batch 1.706s
+[2026-10-26 22:26:18] epoch 158 done | loss 3.5287 | 54.3s
+[2026-10-26 22:26:28] epoch 159/300 step 0/32 loss 3.5305 (avg 3.5305) lr 1.2193 data 8.029s batch 9.454s
+[2026-10-26 22:26:42] epoch 159/300 step 10/32 loss 3.5482 (avg 3.5236) lr 1.2150 data 0.730s batch 2.156s
+[2026-10-26 22:26:56] epoch 159/300 step 20/32 loss 3.5357 (avg 3.5238) lr 1.2107 data 0.382s batch 1.805s
+[2026-10-26 22:27:10] epoch 159/300 step 30/32 loss 3.4991 (avg 3.5254) lr 1.2064 data 0.259s batch 1.674s
+[2026-10-26 22:27:12] epoch 159 done | loss 3.5267 | 53.3s
+[2026-10-26 22:27:23] epoch 160/300 step 0/32 loss 3.5342 (avg 3.5342) lr 1.2055 data 7.967s batch 9.396s
+[2026-10-26 22:27:37] epoch 160/300 step 10/32 loss 3.5522 (avg 3.5315) lr 1.2012 data 0.724s batch 2.153s
+[2026-10-26 22:27:51] epoch 160/300 step 20/32 loss 3.5022 (avg 3.5229) lr 1.1969 data 0.380s batch 1.803s
+[2026-10-26 22:28:05] epoch 160/300 step 30/32 loss 3.5868 (avg 3.5289) lr 1.1926 data 0.257s batch 1.672s
+[2026-10-26 22:28:07] epoch 160 done | loss 3.5297 | 53.2s
+[2026-10-26 22:28:17] epoch 161/300 step 0/32 loss 3.5575 (avg 3.5575) lr 1.1918 data 8.091s batch 9.527s
+[2026-10-26 22:28:32] epoch 161/300 step 10/32 loss 3.5336 (avg 3.5261) lr 1.1874 data 0.736s batch 2.160s
+[2026-10-26 22:28:46] epoch 161/300 step 20/32 loss 3.4894 (avg 3.5206) lr 1.1831 data 0.385s batch 1.803s
+[2026-10-26 22:29:00] epoch 161/300 step 30/32 loss 3.4890 (avg 3.5165) lr 1.1788 data 0.261s batch 1.672s
+[2026-10-26 22:29:01] epoch 161 done | loss 3.5153 | 53.2s
+[2026-10-26 22:29:11] epoch 162/300 step 0/32 loss 3.5081 (avg 3.5081) lr 1.1780 data 7.740s batch 9.177s
+[2026-10-26 22:29:25] epoch 162/300 step 10/32 loss 3.5238 (avg 3.5094) lr 1.1737 data 0.712s batch 2.128s
+[2026-10-26 22:29:40] epoch 162/300 step 20/32 loss 3.5597 (avg 3.5182) lr 1.1694 data 0.373s batch 1.792s
+[2026-10-26 22:29:54] epoch 162/300 step 30/32 loss 3.4789 (avg 3.5205) lr 1.1651 data 0.253s batch 1.666s
+[2026-10-26 22:29:55] epoch 162 done | loss 3.5209 | 53.1s
+[2026-10-26 22:30:05] epoch 163/300 step 0/32 loss 3.5408 (avg 3.5408) lr 1.1642 data 7.663s batch 9.091s
+[2026-10-26 22:30:20] epoch 163/300 step 10/32 loss 3.5514 (avg 3.5319) lr 1.1599 data 0.697s batch 2.121s
+[2026-10-26 22:30:34] epoch 163/300 step 20/32 loss 3.5280 (avg 3.5199) lr 1.1556 data 0.365s batch 1.787s
+[2026-10-26 22:30:48] epoch 163/300 step 30/32 loss 3.5330 (avg 3.5206) lr 1.1513 data 0.247s batch 1.661s
+[2026-10-26 22:30:49] epoch 163 done | loss 3.5207 | 52.9s
+[2026-10-26 22:30:59] epoch 164/300 step 0/32 loss 3.5214 (avg 3.5214) lr 1.1505 data 7.804s batch 9.248s
+[2026-10-26 22:31:14] epoch 164/300 step 10/32 loss 3.4866 (avg 3.5133) lr 1.1462 data 0.710s batch 2.133s
+[2026-10-26 22:31:28] epoch 164/300 step 20/32 loss 3.4774 (avg 3.5122) lr 1.1419 data 0.372s batch 1.794s
+[2026-10-26 22:31:42] epoch 164/300 step 30/32 loss 3.5673 (avg 3.5145) lr 1.1376 data 0.252s batch 1.667s
+[2026-10-26 22:31:43] epoch 164 done | loss 3.5149 | 53.1s
+[2026-10-26 22:31:54] epoch 165/300 step 0/32 loss 3.4696 (avg 3.4696) lr 1.1367 data 8.334s batch 9.757s
+[2026-10-26 22:32:08] epoch 165/300 step 10/32 loss 3.4871 (avg 3.5061) lr 1.1324 data 0.758s batch 2.183s
+[2026-10-26 22:32:23] epoch 165/300 step 20/32 loss 3.5313 (avg 3.5155) lr 1.1281 data 0.397s batch 1.819s
+[2026-10-26 22:32:37] epoch 165/300 step 30/32 loss 3.4967 (avg 3.5148) lr 1.1239 data 0.269s batch 1.683s
+[2026-10-26 22:32:38] epoch 165 done | loss 3.5158 | 53.6s
+[2026-10-26 22:32:49] epoch 166/300 step 0/32 loss 3.4649 (avg 3.4649) lr 1.1230 data 8.452s batch 9.878s
+[2026-10-26 22:33:03] epoch 166/300 step 10/32 loss 3.5175 (avg 3.5138) lr 1.1187 data 0.768s batch 2.193s
+[2026-10-26 22:33:17] epoch 166/300 step 20/32 loss 3.5572 (avg 3.5180) lr 1.1144 data 0.403s batch 1.823s
+[2026-10-26 22:33:31] epoch 166/300 step 30/32 loss 3.5486 (avg 3.5162) lr 1.1101 data 0.273s batch 1.686s
+[2026-10-26 22:33:33] epoch 166 done | loss 3.5166 | 53.7s
+[2026-10-26 22:33:43] epoch 167/300 step 0/32 loss 3.4720 (avg 3.4720) lr 1.1093 data 8.170s batch 9.588s
+[2026-10-26 22:33:57] epoch 167/300 step 10/32 loss 3.4803 (avg 3.4787) lr 1.1050 data 0.743s batch 2.168s
+[2026-10-26 22:34:12] epoch 167/300 step 20/32 loss 3.5116 (avg 3.4888) lr 1.1007 data 0.389s batch 1.813s
+[2026-10-26 22:34:26] epoch 167/300 step 30/32 loss 3.4627 (avg 3.4889) lr 1.0965 data 0.264s batch 1.680s
+[2026-10-26 22:34:27] epoch 167 done | loss 3.4896 | 53.5s
+[2026-10-26 22:34:38] epoch 168/300 step 0/32 loss 3.4550 (avg 3.4550) lr 1.0956 data 8.274s batch 9.720s
+[2026-10-26 22:34:52] epoch 168/300 step 10/32 loss 3.4733 (avg 3.4989) lr 1.0913 data 0.752s batch 2.177s
+[2026-10-26 22:35:06] epoch 168/300 step 20/32 loss 3.4678 (avg 3.5030) lr 1.0871 data 0.394s batch 1.816s
+[2026-10-26 22:35:20] epoch 168/300 step 30/32 loss 3.5245 (avg 3.5049) lr 1.0828 data 0.267s batch 1.681s
+[2026-10-26 22:35:22] epoch 168 done | loss 3.5049 | 53.5s
+[2026-10-26 22:35:32] epoch 169/300 step 0/32 loss 3.4921 (avg 3.4921) lr 1.0819 data 7.891s batch 9.319s
+[2026-10-26 22:35:47] epoch 169/300 step 10/32 loss 3.4831 (avg 3.4894) lr 1.0777 data 0.717s batch 2.137s
+[2026-10-26 22:36:01] epoch 169/300 step 20/32 loss 3.5642 (avg 3.4905) lr 1.0734 data 0.376s batch 1.793s
+[2026-10-26 22:36:15] epoch 169/300 step 30/32 loss 3.5438 (avg 3.4924) lr 1.0692 data 0.255s batch 1.667s
+[2026-10-26 22:36:16] epoch 169 done | loss 3.4918 | 53.1s
+[2026-10-26 22:36:28] epoch 170/300 step 0/32 loss 3.4498 (avg 3.4498) lr 1.0683 data 8.224s batch 9.658s
+[2026-10-26 22:36:42] epoch 170/300 step 10/32 loss 3.4820 (avg 3.4894) lr 1.0640 data 0.748s batch 2.175s
+[2026-10-26 22:36:56] epoch 170/300 step 20/32 loss 3.5469 (avg 3.4886) lr 1.0598 data 0.392s batch 1.816s
+[2026-10-26 22:37:10] epoch 170/300 step 30/32 loss 3.5399 (avg 3.4941) lr 1.0555 data 0.265s batch 1.681s
+[2026-10-26 22:37:12] epoch 170 done | loss 3.4938 | 53.5s
+[2026-10-26 22:37:22] epoch 171/300 step 0/32 loss 3.4577 (avg 3.4577) lr 1.0547 data 8.119s batch 9.562s
+[2026-10-26 22:37:36] epoch 171/300 step 10/32 loss 3.4933 (avg 3.4959) lr 1.0504 data 0.738s batch 2.162s
+[2026-10-26 22:37:51] epoch 171/300 step 20/32 loss 3.5222 (avg 3.4934) lr 1.0462 data 0.387s batch 1.808s
+[2026-10-26 22:38:05] epoch 171/300 step 30/32 loss 3.4867 (avg 3.4979) lr 1.0419 data 0.262s batch 1.675s
+[2026-10-26 22:38:06] epoch 171 done | loss 3.4987 | 53.3s
+[2026-10-26 22:38:17] epoch 172/300 step 0/32 loss 3.4395 (avg 3.4395) lr 1.0411 data 8.598s batch 10.034s
+[2026-10-26 22:38:31] epoch 172/300 step 10/32 loss 3.4630 (avg 3.4763) lr 1.0369 data 0.782s batch 2.205s
+[2026-10-26 22:38:46] epoch 172/300 step 20/32 loss 3.5283 (avg 3.4909) lr 1.0326 data 0.410s batch 1.829s
+[2026-10-26 22:39:00] epoch 172/300 step 30/32 loss 3.4614 (avg 3.4915) lr 1.0284 data 0.277s batch 1.690s
+[2026-10-26 22:39:01] epoch 172 done | loss 3.4928 | 53.8s
+[2026-10-26 22:39:12] epoch 173/300 step 0/32 loss 3.4902 (avg 3.4902) lr 1.0275 data 8.418s batch 9.845s
+[2026-10-26 22:39:26] epoch 173/300 step 10/32 loss 3.5208 (avg 3.4989) lr 1.0233 data 0.765s batch 2.186s
+[2026-10-26 22:39:40] epoch 173/300 step 20/32 loss 3.5156 (avg 3.4972) lr 1.0191 data 0.411s batch 1.830s
+[2026-10-26 22:39:54] epoch 173/300 step 30/32 loss 3.4636 (avg 3.4940) lr 1.0148 data 0.279s batch 1.693s
+[2026-10-26 22:39:56] epoch 173 done | loss 3.4951 | 53.9s
+[2026-10-26 22:40:07] epoch 174/300 step 0/32 loss 3.5179 (avg 3.5179) lr 1.0140 data 8.090s batch 9.536s
+[2026-10-26 22:40:21] epoch 174/300 step 10/32 loss 3.4788 (avg 3.4859) lr 1.0098 data 0.736s batch 2.171s
+[2026-10-26 22:40:35] epoch 174/300 step 20/32 loss 3.5039 (avg 3.4835) lr 1.0056 data 0.386s batch 1.814s
+[2026-10-26 22:40:49] epoch 174/300 step 30/32 loss 3.5109 (avg 3.4895) lr 1.0013 data 0.261s batch 1.681s
+[2026-10-26 22:40:51] epoch 174 done | loss 3.4885 | 53.5s
+[2026-10-26 22:41:01] epoch 175/300 step 0/32 loss 3.4330 (avg 3.4330) lr 1.0005 data 7.986s batch 9.414s
+[2026-10-26 22:41:15] epoch 175/300 step 10/32 loss 3.4729 (avg 3.4884) lr 0.9963 data 0.726s batch 2.153s
+[2026-10-26 22:41:29] epoch 175/300 step 20/32 loss 3.4824 (avg 3.4839) lr 0.9921 data 0.380s batch 1.803s
+[2026-10-26 22:41:43] epoch 175/300 step 30/32 loss 3.4605 (avg 3.4808) lr 0.9879 data 0.258s batch 1.673s
+[2026-10-26 22:41:45] epoch 175 done | loss 3.4794 | 53.3s
+[2026-10-26 22:41:55] epoch 176/300 step 0/32 loss 3.4821 (avg 3.4821) lr 0.9870 data 7.809s batch 9.225s
+[2026-10-26 22:42:09] epoch 176/300 step 10/32 loss 3.4785 (avg 3.4891) lr 0.9828 data 0.710s batch 2.134s
+[2026-10-26 22:42:23] epoch 176/300 step 20/32 loss 3.4783 (avg 3.4884) lr 0.9786 data 0.372s batch 1.793s
+[2026-10-26 22:42:37] epoch 176/300 step 30/32 loss 3.4641 (avg 3.4846) lr 0.9744 data 0.252s batch 1.667s
+[2026-10-26 22:42:39] epoch 176 done | loss 3.4847 | 53.1s
+[2026-10-26 22:42:49] epoch 177/300 step 0/32 loss 3.4508 (avg 3.4508) lr 0.9736 data 8.155s batch 9.596s
+[2026-10-26 22:43:04] epoch 177/300 step 10/32 loss 3.4623 (avg 3.4751) lr 0.9694 data 0.742s batch 2.171s
+[2026-10-26 22:43:18] epoch 177/300 step 20/32 loss 3.4781 (avg 3.4798) lr 0.9652 data 0.389s batch 1.813s
+[2026-10-26 22:43:32] epoch 177/300 step 30/32 loss 3.4661 (avg 3.4793) lr 0.9610 data 0.263s batch 1.679s
+[2026-10-26 22:43:33] epoch 177 done | loss 3.4789 | 53.5s
+[2026-10-26 22:43:43] epoch 178/300 step 0/32 loss 3.4998 (avg 3.4998) lr 0.9602 data 7.933s batch 9.367s
+[2026-10-26 22:43:58] epoch 178/300 step 10/32 loss 3.4545 (avg 3.4723) lr 0.9560 data 0.721s batch 2.145s
+[2026-10-26 22:44:12] epoch 178/300 step 20/32 loss 3.4331 (avg 3.4687) lr 0.9518 data 0.378s batch 1.797s
+[2026-10-26 22:44:26] epoch 178/300 step 30/32 loss 3.4739 (avg 3.4711) lr 0.9476 data 0.256s batch 1.669s
+[2026-10-26 22:44:27] epoch 178 done | loss 3.4719 | 53.1s
+[2026-10-26 22:44:38] epoch 179/300 step 0/32 loss 3.4985 (avg 3.4985) lr 0.9468 data 7.943s batch 9.366s
+[2026-10-26 22:44:52] epoch 179/300 step 10/32 loss 3.5057 (avg 3.4769) lr 0.9426 data 0.722s batch 2.145s
+[2026-10-26 22:45:06] epoch 179/300 step 20/32 loss 3.4797 (avg 3.4756) lr 0.9385 data 0.378s batch 1.799s
+[2026-10-26 22:45:20] epoch 179/300 step 30/32 loss 3.4952 (avg 3.4781) lr 0.9343 data 0.256s batch 1.671s
+[2026-10-26 22:45:21] epoch 179 done | loss 3.4784 | 53.2s
+[2026-10-26 22:45:32] epoch 180/300 step 0/32 loss 3.4724 (avg 3.4724) lr 0.9335 data 7.244s batch 8.688s
+[2026-10-26 22:45:46] epoch 180/300 step 10/32 loss 3.4352 (avg 3.4651) lr 0.9293 data 0.659s batch 2.086s
+[2026-10-26 22:46:01] epoch 180/300 step 20/32 loss 3.5041 (avg 3.4722) lr 0.9252 data 0.345s batch 1.770s
+[2026-10-26 22:46:15] epoch 180/300 step 30/32 loss 3.5052 (avg 3.4811) lr 0.9210 data 0.234s batch 1.650s
+[2026-10-26 22:46:16] epoch 180 done | loss 3.4798 | 52.6s
+[2026-10-26 22:46:27] epoch 181/300 step 0/32 loss 3.4924 (avg 3.4924) lr 0.9202 data 8.428s batch 9.836s
+[2026-10-26 22:46:41] epoch 181/300 step 10/32 loss 3.4490 (avg 3.4612) lr 0.9161 data 0.790s batch 2.217s
+[2026-10-26 22:46:56] epoch 181/300 step 20/32 loss 3.4463 (avg 3.4681) lr 0.9119 data 0.414s batch 1.839s
+[2026-10-26 22:47:09] epoch 181/300 step 30/32 loss 3.4848 (avg 3.4724) lr 0.9078 data 0.280s batch 1.695s
+[2026-10-26 22:47:11] epoch 181 done | loss 3.4721 | 53.9s
+[2026-10-26 22:47:21] epoch 182/300 step 0/32 loss 3.4464 (avg 3.4464) lr 0.9070 data 7.776s batch 9.245s
+[2026-10-26 22:47:35] epoch 182/300 step 10/32 loss 3.4355 (avg 3.4699) lr 0.9028 data 0.707s batch 2.132s
+[2026-10-26 22:47:49] epoch 182/300 step 20/32 loss 3.4967 (avg 3.4692) lr 0.8987 data 0.370s batch 1.794s
+[2026-10-26 22:48:03] epoch 182/300 step 30/32 loss 3.4544 (avg 3.4691) lr 0.8946 data 0.251s batch 1.667s
+[2026-10-26 22:48:05] epoch 182 done | loss 3.4679 | 53.1s
+[2026-10-26 22:48:15] epoch 183/300 step 0/32 loss 3.4443 (avg 3.4443) lr 0.8938 data 7.510s batch 8.970s
+[2026-10-26 22:48:29] epoch 183/300 step 10/32 loss 3.4847 (avg 3.4713) lr 0.8896 data 0.683s batch 2.108s
+[2026-10-26 22:48:43] epoch 183/300 step 20/32 loss 3.4983 (avg 3.4716) lr 0.8855 data 0.358s batch 1.782s
+[2026-10-26 22:48:57] epoch 183/300 step 30/32 loss 3.5080 (avg 3.4702) lr 0.8814 data 0.242s batch 1.659s
+[2026-10-26 22:48:59] epoch 183 done | loss 3.4691 | 52.8s
+[2026-10-26 22:49:11] epoch 184/300 step 0/32 loss 3.4923 (avg 3.4923) lr 0.8806 data 8.812s batch 10.277s
+[2026-10-26 22:49:25] epoch 184/300 step 10/32 loss 3.4281 (avg 3.4651) lr 0.8765 data 0.801s batch 2.230s
+[2026-10-26 22:49:39] epoch 184/300 step 20/32 loss 3.4637 (avg 3.4643) lr 0.8724 data 0.420s batch 1.841s
+[2026-10-26 22:49:53] epoch 184/300 step 30/32 loss 3.4007 (avg 3.4625) lr 0.8683 data 0.284s batch 1.699s
+[2026-10-26 22:49:55] epoch 184 done | loss 3.4635 | 54.1s
+[2026-10-26 22:50:05] epoch 185/300 step 0/32 loss 3.4491 (avg 3.4491) lr 0.8675 data 7.652s batch 9.114s
+[2026-10-26 22:50:19] epoch 185/300 step 10/32 loss 3.4315 (avg 3.4518) lr 0.8634 data 0.696s batch 2.122s
+[2026-10-26 22:50:33] epoch 185/300 step 20/32 loss 3.4337 (avg 3.4573) lr 0.8593 data 0.364s batch 1.787s
+[2026-10-26 22:50:47] epoch 185/300 step 30/32 loss 3.4779 (avg 3.4607) lr 0.8552 data 0.247s batch 1.662s
+[2026-10-26 22:50:49] epoch 185 done | loss 3.4609 | 52.9s
+[2026-10-26 22:50:58] epoch 186/300 step 0/32 loss 3.4405 (avg 3.4405) lr 0.8544 data 7.289s batch 8.723s
+[2026-10-26 22:51:12] epoch 186/300 step 10/32 loss 3.4863 (avg 3.4604) lr 0.8503 data 0.663s batch 2.090s
+[2026-10-26 22:51:27] epoch 186/300 step 20/32 loss 3.4781 (avg 3.4657) lr 0.8463 data 0.347s batch 1.774s
+[2026-10-26 22:51:41] epoch 186/300 step 30/32 loss 3.4502 (avg 3.4644) lr 0.8422 data 0.235s batch 1.654s
+[2026-10-26 22:51:42] epoch 186 done | loss 3.4648 | 52.7s
+[2026-10-26 22:51:53] epoch 187/300 step 0/32 loss 3.4741 (avg 3.4741) lr 0.8414 data 7.941s batch 9.422s
+[2026-10-26 22:52:07] epoch 187/300 step 10/32 loss 3.4580 (avg 3.4499) lr 0.8373 data 0.722s batch 2.154s
+[2026-10-26 22:52:21] epoch 187/300 step 20/32 loss 3.4751 (avg 3.4573) lr 0.8333 data 0.378s batch 1.806s
+[2026-10-26 22:52:35] epoch 187/300 step 30/32 loss 3.4676 (avg 3.4591) lr 0.8292 data 0.256s batch 1.675s
+[2026-10-26 22:52:36] epoch 187 done | loss 3.4586 | 53.3s
+[2026-10-26 22:52:46] epoch 188/300 step 0/32 loss 3.4827 (avg 3.4827) lr 0.8284 data 7.550s batch 8.995s
+[2026-10-26 22:53:01] epoch 188/300 step 10/32 loss 3.4677 (avg 3.4478) lr 0.8244 data 0.686s batch 2.114s
+[2026-10-26 22:53:15] epoch 188/300 step 20/32 loss 3.4770 (avg 3.4518) lr 0.8204 data 0.360s batch 1.782s
+[2026-10-26 22:53:29] epoch 188/300 step 30/32 loss 3.4543 (avg 3.4537) lr 0.8163 data 0.244s batch 1.660s
+[2026-10-26 22:53:31] epoch 188 done | loss 3.4533 | 52.9s
+[2026-10-26 22:53:45] epoch 189/300 step 0/32 loss 3.4697 (avg 3.4697) lr 0.8155 data 9.718s batch 11.147s
+[2026-10-26 22:53:59] epoch 189/300 step 10/32 loss 3.4740 (avg 3.4519) lr 0.8115 data 0.884s batch 2.304s
+[2026-10-26 22:54:13] epoch 189/300 step 20/32 loss 3.3812 (avg 3.4491) lr 0.8075 data 0.463s batch 1.884s
+[2026-10-26 22:54:27] epoch 189/300 step 30/32 loss 3.4331 (avg 3.4455) lr 0.8035 data 0.314s batch 1.728s
+[2026-10-26 22:54:29] epoch 189 done | loss 3.4457 | 55.0s
+[2026-10-26 22:54:41] epoch 190/300 step 0/32 loss 3.4467 (avg 3.4467) lr 0.8027 data 9.234s batch 10.667s
+[2026-10-26 22:54:55] epoch 190/300 step 10/32 loss 3.4431 (avg 3.4552) lr 0.7987 data 0.840s batch 2.264s
+[2026-10-26 22:55:10] epoch 190/300 step 20/32 loss 3.4664 (avg 3.4589) lr 0.7947 data 0.440s batch 1.862s
+[2026-10-26 22:55:24] epoch 190/300 step 30/32 loss 3.4370 (avg 3.4579) lr 0.7907 data 0.298s batch 1.712s
+[2026-10-26 22:55:25] epoch 190 done | loss 3.4579 | 54.5s
+[2026-10-26 22:55:36] epoch 191/300 step 0/32 loss 3.4654 (avg 3.4654) lr 0.7899 data 8.239s batch 9.659s
+[2026-10-26 22:55:50] epoch 191/300 step 10/32 loss 3.4546 (avg 3.4563) lr 0.7859 data 0.749s batch 2.169s
+[2026-10-26 22:56:04] epoch 191/300 step 20/32 loss 3.4637 (avg 3.4582) lr 0.7819 data 0.392s batch 1.811s
+[2026-10-26 22:56:18] epoch 191/300 step 30/32 loss 3.4458 (avg 3.4548) lr 0.7779 data 0.266s batch 1.679s
+[2026-10-26 22:56:20] epoch 191 done | loss 3.4538 | 53.5s
+[2026-10-26 22:56:31] epoch 192/300 step 0/32 loss 3.4434 (avg 3.4434) lr 0.7771 data 8.184s batch 9.640s
+[2026-10-26 22:56:45] epoch 192/300 step 10/32 loss 3.4507 (avg 3.4472) lr 0.7732 data 0.744s batch 2.174s
+[2026-10-26 22:56:59] epoch 192/300 step 20/32 loss 3.4359 (avg 3.4492) lr 0.7692 data 0.390s batch 1.815s
+[2026-10-26 22:57:13] epoch 192/300 step 30/32 loss 3.4182 (avg 3.4485) lr 0.7652 data 0.264s batch 1.682s
+[2026-10-26 22:57:14] epoch 192 done | loss 3.4474 | 53.5s
+[2026-10-26 22:57:25] epoch 193/300 step 0/32 loss 3.4318 (avg 3.4318) lr 0.7644 data 8.220s batch 9.645s
+[2026-10-26 22:57:39] epoch 193/300 step 10/32 loss 3.4120 (avg 3.4365) lr 0.7605 data 0.747s batch 2.176s
+[2026-10-26 22:57:54] epoch 193/300 step 20/32 loss 3.4249 (avg 3.4383) lr 0.7565 data 0.392s batch 1.815s
+[2026-10-26 22:58:08] epoch 193/300 step 30/32 loss 3.4604 (avg 3.4396) lr 0.7526 data 0.265s batch 1.683s
+[2026-10-26 22:58:09] epoch 193 done | loss 3.4397 | 53.6s
+[2026-10-26 22:58:20] epoch 194/300 step 0/32 loss 3.4774 (avg 3.4774) lr 0.7518 data 8.557s batch 9.989s
+[2026-10-26 22:58:34] epoch 194/300 step 10/32 loss 3.4634 (avg 3.4425) lr 0.7479 data 0.778s batch 2.210s
+[2026-10-26 22:58:48] epoch 194/300 step 20/32 loss 3.4119 (avg 3.4431) lr 0.7440 data 0.408s batch 1.834s
+[2026-10-26 22:59:02] epoch 194/300 step 30/32 loss 3.4116 (avg 3.4418) lr 0.7400 data 0.276s batch 1.694s
+[2026-10-26 22:59:04] epoch 194 done | loss 3.4406 | 53.9s
+[2026-10-26 22:59:14] epoch 195/300 step 0/32 loss 3.4173 (avg 3.4173) lr 0.7392 data 7.417s batch 8.848s
+[2026-10-26 22:59:28] epoch 195/300 step 10/32 loss 3.4573 (avg 3.4382) lr 0.7353 data 0.674s batch 2.110s
+[2026-10-26 22:59:42] epoch 195/300 step 20/32 loss 3.4080 (avg 3.4383) lr 0.7314 data 0.353s batch 1.783s
+[2026-10-26 22:59:56] epoch 195/300 step 30/32 loss 3.4525 (avg 3.4396) lr 0.7275 data 0.239s batch 1.661s
+[2026-10-26 22:59:58] epoch 195 done | loss 3.4394 | 52.9s
+[2026-10-26 23:00:08] epoch 196/300 step 0/32 loss 3.4261 (avg 3.4261) lr 0.7267 data 7.424s batch 8.934s
+[2026-10-26 23:00:22] epoch 196/300 step 10/32 loss 3.4712 (avg 3.4271) lr 0.7229 data 0.675s batch 2.115s
+[2026-10-26 23:00:36] epoch 196/300 step 20/32 loss 3.4561 (avg 3.4254) lr 0.7190 data 0.354s batch 1.784s
+[2026-10-26 23:00:50] epoch 196/300 step 30/32 loss 3.4382 (avg 3.4333) lr 0.7151 data 0.240s batch 1.661s
+[2026-10-26 23:00:52] epoch 196 done | loss 3.4338 | 52.9s
+[2026-10-26 23:01:02] epoch 197/300 step 0/32 loss 3.4348 (avg 3.4348) lr 0.7143 data 7.906s batch 9.348s
+[2026-10-26 23:01:16] epoch 197/300 step 10/32 loss 3.4196 (avg 3.4314) lr 0.7104 data 0.719s batch 2.147s
+[2026-10-26 23:01:30] epoch 197/300 step 20/32 loss 3.4658 (avg 3.4308) lr 0.7066 data 0.377s batch 1.801s
+[2026-10-26 23:01:44] epoch 197/300 step 30/32 loss 3.4610 (avg 3.4341) lr 0.7027 data 0.255s batch 1.673s
+[2026-10-26 23:01:46] epoch 197 done | loss 3.4335 | 53.3s
+[2026-10-26 23:01:56] epoch 198/300 step 0/32 loss 3.4141 (avg 3.4141) lr 0.7019 data 7.947s batch 9.403s
+[2026-10-26 23:02:10] epoch 198/300 step 10/32 loss 3.4877 (avg 3.4267) lr 0.6981 data 0.723s batch 2.156s
+[2026-10-26 23:02:25] epoch 198/300 step 20/32 loss 3.4366 (avg 3.4233) lr 0.6942 data 0.379s batch 1.808s
+[2026-10-26 23:02:39] epoch 198/300 step 30/32 loss 3.4500 (avg 3.4229) lr 0.6904 data 0.256s batch 1.677s
+[2026-10-26 23:02:40] epoch 198 done | loss 3.4261 | 53.4s
+[2026-10-26 23:02:50] epoch 199/300 step 0/32 loss 3.4295 (avg 3.4295) lr 0.6896 data 7.870s batch 9.297s
+[2026-10-26 23:03:05] epoch 199/300 step 10/32 loss 3.3952 (avg 3.4293) lr 0.6858 data 0.716s batch 2.145s
+[2026-10-26 23:03:19] epoch 199/300 step 20/32 loss 3.4141 (avg 3.4308) lr 0.6820 data 0.375s batch 1.801s
+[2026-10-26 23:03:33] epoch 199/300 step 30/32 loss 3.4290 (avg 3.4286) lr 0.6782 data 0.254s batch 1.673s
+[2026-10-26 23:03:34] epoch 199 done | loss 3.4283 | 53.3s
+[2026-10-26 23:03:45] epoch 200/300 step 0/32 loss 3.4551 (avg 3.4551) lr 0.6774 data 7.821s batch 9.250s
+[2026-10-26 23:03:59] epoch 200/300 step 10/32 loss 3.3901 (avg 3.4169) lr 0.6736 data 0.711s batch 2.137s
+[2026-10-26 23:04:14] epoch 200/300 step 20/32 loss 3.4101 (avg 3.4158) lr 0.6698 data 0.373s batch 1.795s
+[2026-10-26 23:04:28] epoch 200/300 step 30/32 loss 3.4029 (avg 3.4178) lr 0.6660 data 0.252s batch 1.669s
+[2026-10-26 23:04:29] epoch 200 done | loss 3.4176 | 53.1s
+[2026-10-26 23:04:39] epoch 201/300 step 0/32 loss 3.3560 (avg 3.3560) lr 0.6652 data 7.702s batch 9.179s
+[2026-10-26 23:04:54] epoch 201/300 step 10/32 loss 3.4157 (avg 3.4157) lr 0.6614 data 0.700s batch 2.136s
+[2026-10-26 23:05:08] epoch 201/300 step 20/32 loss 3.4270 (avg 3.4190) lr 0.6577 data 0.367s batch 1.797s
+[2026-10-26 23:05:22] epoch 201/300 step 30/32 loss 3.4005 (avg 3.4195) lr 0.6539 data 0.249s batch 1.670s
+[2026-10-26 23:05:23] epoch 201 done | loss 3.4204 | 53.2s
+[2026-10-26 23:05:34] epoch 202/300 step 0/32 loss 3.4420 (avg 3.4420) lr 0.6531 data 7.975s batch 9.407s
+[2026-10-26 23:05:48] epoch 202/300 step 10/32 loss 3.4763 (avg 3.4374) lr 0.6494 data 0.725s batch 2.151s
+[2026-10-26 23:06:02] epoch 202/300 step 20/32 loss 3.3830 (avg 3.4296) lr 0.6456 data 0.380s batch 1.806s
+[2026-10-26 23:06:16] epoch 202/300 step 30/32 loss 3.4156 (avg 3.4290) lr 0.6419 data 0.257s batch 1.675s
+[2026-10-26 23:06:18] epoch 202 done | loss 3.4287 | 53.3s
+[2026-10-26 23:06:28] epoch 203/300 step 0/32 loss 3.3684 (avg 3.3684) lr 0.6411 data 7.571s batch 9.079s
+[2026-10-26 23:06:42] epoch 203/300 step 10/32 loss 3.4343 (avg 3.4189) lr 0.6374 data 0.688s batch 2.122s
+[2026-10-26 23:06:56] epoch 203/300 step 20/32 loss 3.4266 (avg 3.4247) lr 0.6336 data 0.361s batch 1.790s
+[2026-10-26 23:07:10] epoch 203/300 step 30/32 loss 3.4500 (avg 3.4266) lr 0.6299 data 0.244s batch 1.666s
+[2026-10-26 23:07:12] epoch 203 done | loss 3.4269 | 53.0s
+[2026-10-26 23:07:22] epoch 204/300 step 0/32 loss 3.4192 (avg 3.4192) lr 0.6292 data 8.142s batch 9.570s
+[2026-10-26 23:07:37] epoch 204/300 step 10/32 loss 3.4313 (avg 3.4204) lr 0.6255 data 0.740s batch 2.170s
+[2026-10-26 23:07:51] epoch 204/300 step 20/32 loss 3.3900 (avg 3.4182) lr 0.6217 data 0.388s batch 1.815s
+[2026-10-26 23:08:05] epoch 204/300 step 30/32 loss 3.4173 (avg 3.4199) lr 0.6180 data 0.263s batch 1.682s
+[2026-10-26 23:08:06] epoch 204 done | loss 3.4200 | 53.6s
+[2026-10-26 23:08:17] epoch 205/300 step 0/32 loss 3.4310 (avg 3.4310) lr 0.6173 data 7.775s batch 9.242s
+[2026-10-26 23:08:31] epoch 205/300 step 10/32 loss 3.4242 (avg 3.4175) lr 0.6136 data 0.707s batch 2.140s
+[2026-10-26 23:08:45] epoch 205/300 step 20/32 loss 3.4081 (avg 3.4200) lr 0.6099 data 0.370s batch 1.800s
+[2026-10-26 23:08:59] epoch 205/300 step 30/32 loss 3.3872 (avg 3.4209) lr 0.6062 data 0.251s batch 1.672s
+[2026-10-26 23:09:01] epoch 205 done | loss 3.4211 | 53.2s
+[2026-10-26 23:09:12] epoch 206/300 step 0/32 loss 3.4714 (avg 3.4714) lr 0.6055 data 8.273s batch 9.758s
+[2026-10-26 23:09:27] epoch 206/300 step 10/32 loss 3.4105 (avg 3.4208) lr 0.6018 data 0.752s batch 2.185s
+[2026-10-26 23:09:41] epoch 206/300 step 20/32 loss 3.3883 (avg 3.4168) lr 0.5982 data 0.394s batch 1.823s
+[2026-10-26 23:09:55] epoch 206/300 step 30/32 loss 3.3768 (avg 3.4184) lr 0.5945 data 0.267s batch 1.689s
+[2026-10-26 23:09:56] epoch 206 done | loss 3.4170 | 53.8s
+[2026-10-26 23:10:06] epoch 207/300 step 0/32 loss 3.4037 (avg 3.4037) lr 0.5938 data 7.459s batch 8.885s
+[2026-10-26 23:10:21] epoch 207/300 step 10/32 loss 3.4287 (avg 3.4084) lr 0.5901 data 0.678s batch 2.109s
+[2026-10-26 23:10:35] epoch 207/300 step 20/32 loss 3.4054 (avg 3.4135) lr 0.5865 data 0.355s batch 1.785s
+[2026-10-26 23:10:49] epoch 207/300 step 30/32 loss 3.4110 (avg 3.4172) lr 0.5829 data 0.241s batch 1.662s
+[2026-10-26 23:10:50] epoch 207 done | loss 3.4165 | 52.9s
+[2026-10-26 23:11:03] epoch 208/300 step 0/32 loss 3.4150 (avg 3.4150) lr 0.5822 data 10.180s batch 11.621s
+[2026-10-26 23:11:17] epoch 208/300 step 10/32 loss 3.3744 (avg 3.4084) lr 0.5785 data 0.926s batch 2.356s
+[2026-10-26 23:11:31] epoch 208/300 step 20/32 loss 3.4033 (avg 3.4113) lr 0.5749 data 0.485s batch 1.914s
+[2026-10-26 23:11:45] epoch 208/300 step 30/32 loss 3.4303 (avg 3.4139) lr 0.5713 data 0.328s batch 1.749s
+[2026-10-26 23:11:47] epoch 208 done | loss 3.4139 | 55.6s
+[2026-10-26 23:11:57] epoch 209/300 step 0/32 loss 3.3948 (avg 3.3948) lr 0.5706 data 7.982s batch 9.407s
+[2026-10-26 23:12:12] epoch 209/300 step 10/32 loss 3.3868 (avg 3.3967) lr 0.5670 data 0.726s batch 2.161s
+[2026-10-26 23:12:26] epoch 209/300 step 20/32 loss 3.3943 (avg 3.4053) lr 0.5634 data 0.380s batch 1.810s
+[2026-10-26 23:12:40] epoch 209/300 step 30/32 loss 3.3775 (avg 3.4041) lr 0.5598 data 0.258s batch 1.679s
+[2026-10-26 23:12:41] epoch 209 done | loss 3.4035 | 53.5s
+[2026-10-26 23:12:51] epoch 210/300 step 0/32 loss 3.3548 (avg 3.3548) lr 0.5591 data 7.372s batch 8.805s
+[2026-10-26 23:13:05] epoch 210/300 step 10/32 loss 3.3966 (avg 3.3944) lr 0.5556 data 0.670s batch 2.098s
+[2026-10-26 23:13:19] epoch 210/300 step 20/32 loss 3.4170 (avg 3.4081) lr 0.5520 data 0.351s batch 1.774s
+[2026-10-26 23:13:34] epoch 210/300 step 30/32 loss 3.4068 (avg 3.4071) lr 0.5485 data 0.238s batch 1.655s
+[2026-10-26 23:13:35] epoch 210 done | loss 3.4068 | 52.7s
+[2026-10-26 23:13:45] epoch 211/300 step 0/32 loss 3.3942 (avg 3.3942) lr 0.5477 data 7.672s batch 9.104s
+[2026-10-26 23:13:59] epoch 211/300 step 10/32 loss 3.4062 (avg 3.4036) lr 0.5442 data 0.698s batch 2.129s
+[2026-10-26 23:14:14] epoch 211/300 step 20/32 loss 3.3998 (avg 3.4043) lr 0.5407 data 0.365s batch 1.796s
+[2026-10-26 23:14:28] epoch 211/300 step 30/32 loss 3.4038 (avg 3.4096) lr 0.5371 data 0.248s batch 1.669s
+[2026-10-26 23:14:29] epoch 211 done | loss 3.4113 | 53.2s
+[2026-10-26 23:14:44] epoch 212/300 step 0/32 loss 3.3852 (avg 3.3852) lr 0.5364 data 12.291s batch 13.726s
+[2026-10-26 23:14:59] epoch 212/300 step 10/32 loss 3.4540 (avg 3.3981) lr 0.5329 data 1.117s batch 2.547s
+[2026-10-26 23:15:13] epoch 212/300 step 20/32 loss 3.3895 (avg 3.4016) lr 0.5294 data 0.585s batch 2.012s
+[2026-10-26 23:15:27] epoch 212/300 step 30/32 loss 3.4637 (avg 3.4042) lr 0.5259 data 0.397s batch 1.816s
+[2026-10-26 23:15:28] epoch 212 done | loss 3.4061 | 57.7s
+[2026-10-26 23:15:39] epoch 213/300 step 0/32 loss 3.3992 (avg 3.3992) lr 0.5252 data 7.827s batch 9.259s
+[2026-10-26 23:15:53] epoch 213/300 step 10/32 loss 3.4009 (avg 3.3984) lr 0.5217 data 0.712s batch 2.144s
+[2026-10-26 23:16:07] epoch 213/300 step 20/32 loss 3.4117 (avg 3.4004) lr 0.5183 data 0.373s batch 1.801s
+[2026-10-26 23:16:21] epoch 213/300 step 30/32 loss 3.4217 (avg 3.4045) lr 0.5148 data 0.253s batch 1.673s
+[2026-10-26 23:16:23] epoch 213 done | loss 3.4064 | 53.3s
+[2026-10-26 23:16:32] epoch 214/300 step 0/32 loss 3.4226 (avg 3.4226) lr 0.5141 data 7.527s batch 8.959s
+[2026-10-26 23:16:47] epoch 214/300 step 10/32 loss 3.3893 (avg 3.3978) lr 0.5106 data 0.684s batch 2.117s
+[2026-10-26 23:17:01] epoch 214/300 step 20/32 loss 3.4008 (avg 3.3918) lr 0.5072 data 0.359s batch 1.785s
+[2026-10-26 23:17:15] epoch 214/300 step 30/32 loss 3.3917 (avg 3.3956) lr 0.5037 data 0.243s batch 1.663s
+[2026-10-26 23:17:16] epoch 214 done | loss 3.3949 | 52.9s
+[2026-10-26 23:17:27] epoch 215/300 step 0/32 loss 3.3973 (avg 3.3973) lr 0.5031 data 8.047s batch 9.477s
+[2026-10-26 23:17:41] epoch 215/300 step 10/32 loss 3.4024 (avg 3.3962) lr 0.4996 data 0.732s batch 2.171s
+[2026-10-26 23:17:56] epoch 215/300 step 20/32 loss 3.4915 (avg 3.4023) lr 0.4962 data 0.383s batch 1.815s
+[2026-10-26 23:18:10] epoch 215/300 step 30/32 loss 3.3471 (avg 3.4003) lr 0.4928 data 0.260s batch 1.682s
+[2026-10-26 23:18:11] epoch 215 done | loss 3.4013 | 53.5s
+[2026-10-26 23:18:22] epoch 216/300 step 0/32 loss 3.4084 (avg 3.4084) lr 0.4921 data 8.308s batch 9.736s
+[2026-10-26 23:18:36] epoch 216/300 step 10/32 loss 3.3664 (avg 3.3957) lr 0.4887 data 0.755s batch 2.185s
+[2026-10-26 23:18:50] epoch 216/300 step 20/32 loss 3.4634 (avg 3.4090) lr 0.4853 data 0.396s batch 1.825s
+[2026-10-26 23:19:04] epoch 216/300 step 30/32 loss 3.3844 (avg 3.4015) lr 0.4819 data 0.268s batch 1.689s
+[2026-10-26 23:19:06] epoch 216 done | loss 3.4028 | 53.8s
+[2026-10-26 23:19:16] epoch 217/300 step 0/32 loss 3.4352 (avg 3.4352) lr 0.4813 data 7.896s batch 9.356s
+[2026-10-26 23:19:30] epoch 217/300 step 10/32 loss 3.4050 (avg 3.3968) lr 0.4779 data 0.718s batch 2.152s
+[2026-10-26 23:19:44] epoch 217/300 step 20/32 loss 3.3711 (avg 3.4026) lr 0.4745 data 0.376s batch 1.803s
+[2026-10-26 23:19:58] epoch 217/300 step 30/32 loss 3.4206 (avg 3.3997) lr 0.4712 data 0.255s batch 1.674s
+[2026-10-26 23:20:00] epoch 217 done | loss 3.3986 | 53.3s
+[2026-10-26 23:20:10] epoch 218/300 step 0/32 loss 3.3841 (avg 3.3841) lr 0.4705 data 7.736s batch 9.174s
+[2026-10-26 23:20:24] epoch 218/300 step 10/32 loss 3.4008 (avg 3.3933) lr 0.4671 data 0.703s batch 2.132s
+[2026-10-26 23:20:39] epoch 218/300 step 20/32 loss 3.3745 (avg 3.3906) lr 0.4638 data 0.369s batch 1.795s
+[2026-10-26 23:20:53] epoch 218/300 step 30/32 loss 3.3762 (avg 3.3913) lr 0.4605 data 0.250s batch 1.668s
+[2026-10-26 23:20:54] epoch 218 done | loss 3.3902 | 53.1s
+[2026-10-26 23:21:05] epoch 219/300 step 0/32 loss 3.4034 (avg 3.4034) lr 0.4598 data 8.242s batch 9.673s
+[2026-10-26 23:21:19] epoch 219/300 step 10/32 loss 3.3865 (avg 3.3775) lr 0.4565 data 0.749s batch 2.182s
+[2026-10-26 23:21:33] epoch 219/300 step 20/32 loss 3.3742 (avg 3.3838) lr 0.4532 data 0.393s batch 1.820s
+[2026-10-26 23:21:47] epoch 219/300 step 30/32 loss 3.4161 (avg 3.3842) lr 0.4499 data 0.266s batch 1.685s
+[2026-10-26 23:21:48] epoch 219 done | loss 3.3836 | 53.6s
+[2026-10-26 23:22:00] epoch 220/300 step 0/32 loss 3.3737 (avg 3.3737) lr 0.4493 data 7.818s batch 9.247s
+[2026-10-26 23:22:14] epoch 220/300 step 10/32 loss 3.4085 (avg 3.3949) lr 0.4460 data 0.711s batch 2.138s
+[2026-10-26 23:22:28] epoch 220/300 step 20/32 loss 3.3934 (avg 3.3930) lr 0.4427 data 0.372s batch 1.798s
+[2026-10-26 23:22:42] epoch 220/300 step 30/32 loss 3.4350 (avg 3.3920) lr 0.4394 data 0.252s batch 1.671s
+[2026-10-26 23:22:44] epoch 220 done | loss 3.3932 | 53.2s
+[2026-10-26 23:22:53] epoch 221/300 step 0/32 loss 3.3849 (avg 3.3849) lr 0.4388 data 7.541s batch 8.979s
+[2026-10-26 23:23:08] epoch 221/300 step 10/32 loss 3.3590 (avg 3.3785) lr 0.4355 data 0.686s batch 2.115s
+[2026-10-26 23:23:22] epoch 221/300 step 20/32 loss 3.3683 (avg 3.3845) lr 0.4323 data 0.362s batch 1.786s
+[2026-10-26 23:23:36] epoch 221/300 step 30/32 loss 3.3672 (avg 3.3829) lr 0.4290 data 0.245s batch 1.659s
+[2026-10-26 23:23:37] epoch 221 done | loss 3.3826 | 52.8s
+[2026-10-26 23:23:47] epoch 222/300 step 0/32 loss 3.3628 (avg 3.3628) lr 0.4284 data 7.455s batch 8.878s
+[2026-10-26 23:24:01] epoch 222/300 step 10/32 loss 3.3765 (avg 3.3743) lr 0.4252 data 0.678s batch 2.105s
+[2026-10-26 23:24:15] epoch 222/300 step 20/32 loss 3.3467 (avg 3.3762) lr 0.4220 data 0.355s batch 1.778s
+[2026-10-26 23:24:29] epoch 222/300 step 30/32 loss 3.3876 (avg 3.3769) lr 0.4188 data 0.241s batch 1.655s
+[2026-10-26 23:24:31] epoch 222 done | loss 3.3788 | 52.7s
+[2026-10-26 23:24:41] epoch 223/300 step 0/32 loss 3.4054 (avg 3.4054) lr 0.4181 data 7.529s batch 8.952s
+[2026-10-26 23:24:55] epoch 223/300 step 10/32 loss 3.3587 (avg 3.3766) lr 0.4149 data 0.723s batch 2.143s
+[2026-10-26 23:25:10] epoch 223/300 step 20/32 loss 3.4028 (avg 3.3881) lr 0.4118 data 0.379s batch 1.799s
+[2026-10-26 23:25:24] epoch 223/300 step 30/32 loss 3.4063 (avg 3.3873) lr 0.4086 data 0.257s batch 1.670s
+[2026-10-26 23:25:25] epoch 223 done | loss 3.3880 | 53.2s
+[2026-10-26 23:25:39] epoch 224/300 step 0/32 loss 3.4024 (avg 3.4024) lr 0.4079 data 10.636s batch 12.069s
+[2026-10-26 23:25:53] epoch 224/300 step 10/32 loss 3.3791 (avg 3.3968) lr 0.4048 data 0.967s batch 2.395s
+[2026-10-26 23:26:08] epoch 224/300 step 20/32 loss 3.3476 (avg 3.3873) lr 0.4016 data 0.507s batch 1.926s
+[2026-10-26 23:26:22] epoch 224/300 step 30/32 loss 3.3392 (avg 3.3878) lr 0.3985 data 0.343s batch 1.756s
+[2026-10-26 23:26:23] epoch 224 done | loss 3.3878 | 55.8s
+[2026-10-26 23:26:35] epoch 225/300 step 0/32 loss 3.3538 (avg 3.3538) lr 0.3979 data 9.074s batch 10.504s
+[2026-10-26 23:26:49] epoch 225/300 step 10/32 loss 3.4047 (avg 3.3848) lr 0.3947 data 0.825s batch 2.254s
+[2026-10-26 23:27:03] epoch 225/300 step 20/32 loss 3.3895 (avg 3.3796) lr 0.3916 data 0.432s batch 1.852s
+[2026-10-26 23:27:17] epoch 225/300 step 30/32 loss 3.3756 (avg 3.3766) lr 0.3885 data 0.293s batch 1.706s
+[2026-10-26 23:27:18] epoch 225 done | loss 3.3791 | 54.3s
+[2026-10-26 23:27:30] epoch 226/300 step 0/32 loss 3.3549 (avg 3.3549) lr 0.3879 data 9.762s batch 11.195s
+[2026-10-26 23:27:45] epoch 226/300 step 10/32 loss 3.3435 (avg 3.3736) lr 0.3848 data 0.888s batch 2.316s
+[2026-10-26 23:27:59] epoch 226/300 step 20/32 loss 3.4067 (avg 3.3744) lr 0.3817 data 0.465s batch 1.884s
+[2026-10-26 23:28:13] epoch 226/300 step 30/32 loss 3.3705 (avg 3.3785) lr 0.3786 data 0.315s batch 1.728s
+[2026-10-26 23:28:14] epoch 226 done | loss 3.3784 | 55.0s
+[2026-10-26 23:28:26] epoch 227/300 step 0/32 loss 3.3844 (avg 3.3844) lr 0.3780 data 9.519s batch 10.953s
+[2026-10-26 23:28:40] epoch 227/300 step 10/32 loss 3.3797 (avg 3.3693) lr 0.3750 data 0.865s batch 2.290s
+[2026-10-26 23:28:55] epoch 227/300 step 20/32 loss 3.3802 (avg 3.3727) lr 0.3719 data 0.477s batch 1.897s
+[2026-10-26 23:29:09] epoch 227/300 step 30/32 loss 3.3986 (avg 3.3751) lr 0.3689 data 0.323s batch 1.737s
+[2026-10-26 23:29:10] epoch 227 done | loss 3.3753 | 55.2s
+[2026-10-26 23:29:21] epoch 228/300 step 0/32 loss 3.3956 (avg 3.3956) lr 0.3683 data 8.735s batch 10.173s
+[2026-10-26 23:29:36] epoch 228/300 step 10/32 loss 3.3585 (avg 3.3809) lr 0.3652 data 0.794s batch 2.225s
+[2026-10-26 23:29:50] epoch 228/300 step 20/32 loss 3.4122 (avg 3.3797) lr 0.3622 data 0.416s batch 1.838s
+[2026-10-26 23:30:04] epoch 228/300 step 30/32 loss 3.3856 (avg 3.3776) lr 0.3592 data 0.282s batch 1.697s
+[2026-10-26 23:30:05] epoch 228 done | loss 3.3775 | 54.0s
+[2026-10-26 23:30:17] epoch 229/300 step 0/32 loss 3.3498 (avg 3.3498) lr 0.3586 data 9.115s batch 10.549s
+[2026-10-26 23:30:31] epoch 229/300 step 10/32 loss 3.4044 (avg 3.3643) lr 0.3556 data 0.829s batch 2.253s
+[2026-10-26 23:30:45] epoch 229/300 step 20/32 loss 3.3556 (avg 3.3723) lr 0.3526 data 0.434s batch 1.853s
+[2026-10-26 23:30:59] epoch 229/300 step 30/32 loss 3.3915 (avg 3.3735) lr 0.3497 data 0.294s batch 1.708s
+[2026-10-26 23:31:01] epoch 229 done | loss 3.3750 | 54.4s
+[2026-10-26 23:31:15] epoch 230/300 step 0/32 loss 3.3097 (avg 3.3097) lr 0.3491 data 11.860s batch 13.286s
+[2026-10-26 23:31:29] epoch 230/300 step 10/32 loss 3.4226 (avg 3.3686) lr 0.3461 data 1.078s batch 2.503s
+[2026-10-26 23:31:44] epoch 230/300 step 20/32 loss 3.3897 (avg 3.3702) lr 0.3431 data 0.565s batch 1.986s
+[2026-10-26 23:31:58] epoch 230/300 step 30/32 loss 3.3629 (avg 3.3727) lr 0.3402 data 0.383s batch 1.797s
+[2026-10-26 23:31:59] epoch 230 done | loss 3.3740 | 57.1s
+[2026-10-26 23:32:11] epoch 231/300 step 0/32 loss 3.4245 (avg 3.4245) lr 0.3396 data 9.458s batch 10.890s
+[2026-10-26 23:32:25] epoch 231/300 step 10/32 loss 3.3750 (avg 3.3813) lr 0.3367 data 0.860s batch 2.290s
+[2026-10-26 23:32:39] epoch 231/300 step 20/32 loss 3.3925 (avg 3.3764) lr 0.3338 data 0.450s batch 1.871s
+[2026-10-26 23:32:53] epoch 231/300 step 30/32 loss 3.4229 (avg 3.3805) lr 0.3309 data 0.305s batch 1.719s
+[2026-10-26 23:32:55] epoch 231 done | loss 3.3804 | 54.7s
+[2026-10-26 23:33:04] epoch 232/300 step 0/32 loss 3.3573 (avg 3.3573) lr 0.3303 data 7.231s batch 8.681s
+[2026-10-26 23:33:19] epoch 232/300 step 10/32 loss 3.3429 (avg 3.3630) lr 0.3274 data 0.657s batch 2.089s
+[2026-10-26 23:33:33] epoch 232/300 step 20/32 loss 3.3753 (avg 3.3618) lr 0.3245 data 0.344s batch 1.769s
+[2026-10-26 23:33:47] epoch 232/300 step 30/32 loss 3.3822 (avg 3.3644) lr 0.3216 data 0.233s batch 1.649s
+[2026-10-26 23:33:48] epoch 232 done | loss 3.3646 | 52.5s
+[2026-10-26 23:33:59] epoch 233/300 step 0/32 loss 3.3726 (avg 3.3726) lr 0.3211 data 8.486s batch 9.922s
+[2026-10-26 23:34:13] epoch 233/300 step 10/32 loss 3.3301 (avg 3.3608) lr 0.3182 data 0.772s batch 2.199s
+[2026-10-26 23:34:27] epoch 233/300 step 20/32 loss 3.3578 (avg 3.3656) lr 0.3154 data 0.404s batch 1.826s
+[2026-10-26 23:34:41] epoch 233/300 step 30/32 loss 3.3452 (avg 3.3644) lr 0.3125 data 0.274s batch 1.689s
+[2026-10-26 23:34:43] epoch 233 done | loss 3.3633 | 53.8s
+[2026-10-26 23:34:54] epoch 234/300 step 0/32 loss 3.3443 (avg 3.3443) lr 0.3120 data 9.256s batch 10.669s
+[2026-10-26 23:35:09] epoch 234/300 step 10/32 loss 3.3618 (avg 3.3719) lr 0.3091 data 0.842s batch 2.267s
+[2026-10-26 23:35:23] epoch 234/300 step 20/32 loss 3.3814 (avg 3.3641) lr 0.3063 data 0.441s batch 1.860s
+[2026-10-26 23:35:37] epoch 234/300 step 30/32 loss 3.3680 (avg 3.3638) lr 0.3035 data 0.299s batch 1.711s
+[2026-10-26 23:35:38] epoch 234 done | loss 3.3644 | 54.5s
+[2026-10-26 23:35:52] epoch 235/300 step 0/32 loss 3.3733 (avg 3.3733) lr 0.3030 data 11.813s batch 13.252s
+[2026-10-26 23:36:07] epoch 235/300 step 10/32 loss 3.3739 (avg 3.3625) lr 0.3002 data 1.074s batch 2.501s
+[2026-10-26 23:36:21] epoch 235/300 step 20/32 loss 3.3381 (avg 3.3564) lr 0.2974 data 0.563s batch 1.984s
+[2026-10-26 23:36:35] epoch 235/300 step 30/32 loss 3.3852 (avg 3.3594) lr 0.2946 data 0.381s batch 1.796s
+[2026-10-26 23:36:36] epoch 235 done | loss 3.3597 | 57.1s
+[2026-10-26 23:36:50] epoch 236/300 step 0/32 loss 3.3812 (avg 3.3812) lr 0.2941 data 11.751s batch 13.203s
+[2026-10-26 23:37:05] epoch 236/300 step 10/32 loss 3.3482 (avg 3.3658) lr 0.2913 data 1.068s batch 2.498s
+[2026-10-26 23:37:19] epoch 236/300 step 20/32 loss 3.4062 (avg 3.3697) lr 0.2886 data 0.560s batch 1.981s
+[2026-10-26 23:37:33] epoch 236/300 step 30/32 loss 3.3547 (avg 3.3711) lr 0.2859 data 0.379s batch 1.793s
+[2026-10-26 23:37:34] epoch 236 done | loss 3.3707 | 57.0s
+[2026-10-26 23:37:46] epoch 237/300 step 0/32 loss 3.3301 (avg 3.3301) lr 0.2853 data 9.231s batch 10.659s
+[2026-10-26 23:38:00] epoch 237/300 step 10/32 loss 3.3503 (avg 3.3523) lr 0.2826 data 0.839s batch 2.264s
+[2026-10-26 23:38:14] epoch 237/300 step 20/32 loss 3.3371 (avg 3.3513) lr 0.2799 data 0.440s batch 1.856s
+[2026-10-26 23:38:28] epoch 237/300 step 30/32 loss 3.3627 (avg 3.3572) lr 0.2772 data 0.298s batch 1.708s
+[2026-10-26 23:38:29] epoch 237 done | loss 3.3577 | 54.4s
+[2026-10-26 23:38:40] epoch 238/300 step 0/32 loss 3.3651 (avg 3.3651) lr 0.2767 data 8.235s batch 9.681s
+[2026-10-26 23:38:55] epoch 238/300 step 10/32 loss 3.3893 (avg 3.3627) lr 0.2740 data 0.773s batch 2.199s
+[2026-10-26 23:39:09] epoch 238/300 step 20/32 loss 3.3708 (avg 3.3640) lr 0.2713 data 0.405s batch 1.825s
+[2026-10-26 23:39:23] epoch 238/300 step 30/32 loss 3.3574 (avg 3.3636) lr 0.2687 data 0.274s batch 1.687s
+[2026-10-26 23:39:24] epoch 238 done | loss 3.3637 | 53.7s
+[2026-10-26 23:39:36] epoch 239/300 step 0/32 loss 3.3715 (avg 3.3715) lr 0.2681 data 9.564s batch 10.994s
+[2026-10-26 23:39:50] epoch 239/300 step 10/32 loss 3.3713 (avg 3.3679) lr 0.2655 data 0.870s batch 2.296s
+[2026-10-26 23:40:04] epoch 239/300 step 20/32 loss 3.3522 (avg 3.3608) lr 0.2629 data 0.456s batch 1.873s
+[2026-10-26 23:40:18] epoch 239/300 step 30/32 loss 3.3947 (avg 3.3595) lr 0.2602 data 0.309s batch 1.719s
+[2026-10-26 23:40:20] epoch 239 done | loss 3.3618 | 54.7s
+[2026-10-26 23:40:32] epoch 240/300 step 0/32 loss 3.3398 (avg 3.3398) lr 0.2597 data 9.171s batch 10.592s
+[2026-10-26 23:40:46] epoch 240/300 step 10/32 loss 3.3799 (avg 3.3647) lr 0.2571 data 0.834s batch 2.255s
+[2026-10-26 23:41:00] epoch 240/300 step 20/32 loss 3.3553 (avg 3.3617) lr 0.2545 data 0.437s batch 1.852s
+[2026-10-26 23:41:14] epoch 240/300 step 30/32 loss 3.3331 (avg 3.3537) lr 0.2519 data 0.296s batch 1.707s
+[2026-10-26 23:41:16] epoch 240 done | loss 3.3535 | 54.3s
+[2026-10-26 23:41:26] epoch 241/300 step 0/32 loss 3.3188 (avg 3.3188) lr 0.2514 data 7.963s batch 9.408s
+[2026-10-26 23:41:40] epoch 241/300 step 10/32 loss 3.3646 (avg 3.3542) lr 0.2489 data 0.724s batch 2.152s
+[2026-10-26 23:41:55] epoch 241/300 step 20/32 loss 3.3620 (avg 3.3541) lr 0.2463 data 0.379s batch 1.800s
+[2026-10-26 23:42:09] epoch 241/300 step 30/32 loss 3.3771 (avg 3.3546) lr 0.2438 data 0.257s batch 1.670s
+[2026-10-26 23:42:10] epoch 241 done | loss 3.3534 | 53.2s
+[2026-10-26 23:42:20] epoch 242/300 step 0/32 loss 3.3700 (avg 3.3700) lr 0.2432 data 7.644s batch 9.117s
+[2026-10-26 23:42:34] epoch 242/300 step 10/32 loss 3.3942 (avg 3.3551) lr 0.2407 data 0.695s batch 2.127s
+[2026-10-26 23:42:48] epoch 242/300 step 20/32 loss 3.3754 (avg 3.3616) lr 0.2382 data 0.364s batch 1.789s
+[2026-10-26 23:43:02] epoch 242/300 step 30/32 loss 3.3593 (avg 3.3583) lr 0.2357 data 0.247s batch 1.664s
+[2026-10-26 23:43:04] epoch 242 done | loss 3.3588 | 53.0s
+[2026-10-26 23:43:14] epoch 243/300 step 0/32 loss 3.3249 (avg 3.3249) lr 0.2352 data 7.821s batch 9.249s
+[2026-10-26 23:43:28] epoch 243/300 step 10/32 loss 3.3722 (avg 3.3578) lr 0.2327 data 0.711s batch 2.137s
+[2026-10-26 23:43:42] epoch 243/300 step 20/32 loss 3.3176 (avg 3.3513) lr 0.2302 data 0.373s batch 1.791s
+[2026-10-26 23:43:57] epoch 243/300 step 30/32 loss 3.3730 (avg 3.3522) lr 0.2278 data 0.256s batch 1.670s
+[2026-10-26 23:43:58] epoch 243 done | loss 3.3521 | 53.2s
+[2026-10-26 23:44:09] epoch 244/300 step 0/32 loss 3.3387 (avg 3.3387) lr 0.2273 data 8.684s batch 10.127s
+[2026-10-26 23:44:24] epoch 244/300 step 10/32 loss 3.3001 (avg 3.3461) lr 0.2248 data 0.790s batch 2.221s
+[2026-10-26 23:44:38] epoch 244/300 step 20/32 loss 3.3588 (avg 3.3526) lr 0.2224 data 0.414s batch 1.835s
+[2026-10-26 23:44:52] epoch 244/300 step 30/32 loss 3.3528 (avg 3.3538) lr 0.2199 data 0.280s batch 1.694s
+[2026-10-26 23:44:53] epoch 244 done | loss 3.3543 | 53.9s
+[2026-10-26 23:45:05] epoch 245/300 step 0/32 loss 3.3484 (avg 3.3484) lr 0.2195 data 8.780s batch 10.210s
+[2026-10-26 23:45:19] epoch 245/300 step 10/32 loss 3.3562 (avg 3.3574) lr 0.2170 data 0.798s batch 2.225s
+[2026-10-26 23:45:33] epoch 245/300 step 20/32 loss 3.3537 (avg 3.3593) lr 0.2146 data 0.418s batch 1.837s
+[2026-10-26 23:45:47] epoch 245/300 step 30/32 loss 3.3585 (avg 3.3584) lr 0.2122 data 0.283s batch 1.697s
+[2026-10-26 23:45:49] epoch 245 done | loss 3.3596 | 54.0s
+[2026-10-26 23:46:00] epoch 246/300 step 0/32 loss 3.3380 (avg 3.3380) lr 0.2118 data 8.636s batch 10.056s
+[2026-10-26 23:46:14] epoch 246/300 step 10/32 loss 3.3751 (avg 3.3594) lr 0.2094 data 0.785s batch 2.208s
+[2026-10-26 23:46:28] epoch 246/300 step 20/32 loss 3.3999 (avg 3.3570) lr 0.2070 data 0.411s batch 1.825s
+[2026-10-26 23:46:42] epoch 246/300 step 30/32 loss 3.3794 (avg 3.3569) lr 0.2047 data 0.279s batch 1.687s
+[2026-10-26 23:46:43] epoch 246 done | loss 3.3560 | 53.7s
+[2026-10-26 23:46:53] epoch 247/300 step 0/32 loss 3.3533 (avg 3.3533) lr 0.2042 data 7.816s batch 9.308s
+[2026-10-26 23:47:08] epoch 247/300 step 10/32 loss 3.3943 (avg 3.3569) lr 0.2019 data 0.711s batch 2.139s
+[2026-10-26 23:47:22] epoch 247/300 step 20/32 loss 3.3294 (avg 3.3556) lr 0.1995 data 0.372s batch 1.797s
+[2026-10-26 23:47:36] epoch 247/300 step 30/32 loss 3.3560 (avg 3.3515) lr 0.1972 data 0.252s batch 1.669s
+[2026-10-26 23:47:37] epoch 247 done | loss 3.3522 | 53.1s
+[2026-10-26 23:47:48] epoch 248/300 step 0/32 loss 3.3303 (avg 3.3303) lr 0.1968 data 7.374s batch 8.847s
+[2026-10-26 23:48:02] epoch 248/300 step 10/32 loss 3.3301 (avg 3.3329) lr 0.1945 data 0.671s batch 2.099s
+[2026-10-26 23:48:16] epoch 248/300 step 20/32 loss 3.3060 (avg 3.3386) lr 0.1922 data 0.351s batch 1.773s
+[2026-10-26 23:48:30] epoch 248/300 step 30/32 loss 3.3995 (avg 3.3462) lr 0.1899 data 0.238s batch 1.651s
+[2026-10-26 23:48:31] epoch 248 done | loss 3.3470 | 52.6s
+[2026-10-26 23:48:42] epoch 249/300 step 0/32 loss 3.3249 (avg 3.3249) lr 0.1895 data 8.029s batch 9.464s
+[2026-10-26 23:48:56] epoch 249/300 step 10/32 loss 3.3240 (avg 3.3421) lr 0.1872 data 0.730s batch 2.156s
+[2026-10-26 23:49:10] epoch 249/300 step 20/32 loss 3.3825 (avg 3.3411) lr 0.1850 data 0.382s batch 1.802s
+[2026-10-26 23:49:24] epoch 249/300 step 30/32 loss 3.3480 (avg 3.3439) lr 0.1827 data 0.259s batch 1.672s
+[2026-10-26 23:49:26] epoch 249 done | loss 3.3439 | 53.2s
+[2026-10-26 23:49:36] epoch 250/300 step 0/32 loss 3.2983 (avg 3.2983) lr 0.1823 data 7.623s batch 9.067s
+[2026-10-26 23:49:50] epoch 250/300 step 10/32 loss 3.3517 (avg 3.3462) lr 0.1801 data 0.693s batch 2.115s
+[2026-10-26 23:50:04] epoch 250/300 step 20/32 loss 3.3541 (avg 3.3404) lr 0.1779 data 0.363s batch 1.785s
+[2026-10-26 23:50:18] epoch 250/300 step 30/32 loss 3.3712 (avg 3.3468) lr 0.1757 data 0.246s batch 1.660s
+[2026-10-26 23:50:19] epoch 250 done | loss 3.3473 | 52.9s
+[2026-10-26 23:50:29] epoch 251/300 step 0/32 loss 3.3648 (avg 3.3648) lr 0.1752 data 7.547s batch 8.982s
+[2026-10-26 23:50:47] epoch 251/300 step 10/32 loss 3.3598 (avg 3.3434) lr 0.1731 data 1.038s batch 2.460s
+[2026-10-26 23:51:02] epoch 251/300 step 20/32 loss 3.3515 (avg 3.3479) lr 0.1709 data 0.544s batch 1.966s
+[2026-10-26 23:51:16] epoch 251/300 step 30/32 loss 3.2698 (avg 3.3456) lr 0.1687 data 0.369s batch 1.783s
+[2026-10-26 23:51:17] epoch 251 done | loss 3.3450 | 56.7s
+[2026-10-26 23:51:27] epoch 252/300 step 0/32 loss 3.3451 (avg 3.3451) lr 0.1683 data 7.719s batch 9.216s
+[2026-10-26 23:51:41] epoch 252/300 step 10/32 loss 3.3351 (avg 3.3469) lr 0.1662 data 0.702s batch 2.131s
+[2026-10-26 23:51:56] epoch 252/300 step 20/32 loss 3.3415 (avg 3.3444) lr 0.1640 data 0.368s batch 1.791s
+[2026-10-26 23:52:10] epoch 252/300 step 30/32 loss 3.3296 (avg 3.3487) lr 0.1619 data 0.249s batch 1.665s
+[2026-10-26 23:52:11] epoch 252 done | loss 3.3489 | 53.0s
+[2026-10-26 23:52:22] epoch 253/300 step 0/32 loss 3.3457 (avg 3.3457) lr 0.1615 data 8.573s batch 9.999s
+[2026-10-26 23:52:36] epoch 253/300 step 10/32 loss 3.3482 (avg 3.3428) lr 0.1594 data 0.779s batch 2.200s
+[2026-10-26 23:52:50] epoch 253/300 step 20/32 loss 3.3439 (avg 3.3468) lr 0.1573 data 0.408s batch 1.827s
+[2026-10-26 23:53:04] epoch 253/300 step 30/32 loss 3.3674 (avg 3.3456) lr 0.1553 data 0.277s batch 1.689s
+[2026-10-26 23:53:06] epoch 253 done | loss 3.3471 | 53.7s
+[2026-10-26 23:53:16] epoch 254/300 step 0/32 loss 3.2905 (avg 3.2905) lr 0.1549 data 7.921s batch 9.383s
+[2026-10-26 23:53:30] epoch 254/300 step 10/32 loss 3.3324 (avg 3.3333) lr 0.1528 data 0.720s batch 2.150s
+[2026-10-26 23:53:44] epoch 254/300 step 20/32 loss 3.3619 (avg 3.3425) lr 0.1508 data 0.377s batch 1.801s
+[2026-10-26 23:53:59] epoch 254/300 step 30/32 loss 3.3059 (avg 3.3413) lr 0.1487 data 0.256s batch 1.673s
+[2026-10-26 23:54:00] epoch 254 done | loss 3.3412 | 53.3s
+[2026-10-26 23:54:12] epoch 255/300 step 0/32 loss 3.3039 (avg 3.3039) lr 0.1483 data 9.322s batch 10.758s
+[2026-10-26 23:54:26] epoch 255/300 step 10/32 loss 3.3453 (avg 3.3313) lr 0.1463 data 0.848s batch 2.277s
+[2026-10-26 23:54:41] epoch 255/300 step 20/32 loss 3.3060 (avg 3.3355) lr 0.1443 data 0.444s batch 1.866s
+[2026-10-26 23:54:55] epoch 255/300 step 30/32 loss 3.2958 (avg 3.3348) lr 0.1423 data 0.301s batch 1.717s
+[2026-10-26 23:54:56] epoch 255 done | loss 3.3350 | 54.6s
+[2026-10-26 23:55:07] epoch 256/300 step 0/32 loss 3.3285 (avg 3.3285) lr 0.1419 data 8.486s batch 9.914s
+[2026-10-26 23:55:21] epoch 256/300 step 10/32 loss 3.3446 (avg 3.3508) lr 0.1399 data 0.772s batch 2.201s
+[2026-10-26 23:55:35] epoch 256/300 step 20/32 loss 3.3409 (avg 3.3505) lr 0.1380 data 0.404s batch 1.827s
+[2026-10-26 23:55:49] epoch 256/300 step 30/32 loss 3.3328 (avg 3.3519) lr 0.1360 data 0.274s batch 1.690s
+[2026-10-26 23:55:51] epoch 256 done | loss 3.3517 | 53.8s
+[2026-10-26 23:56:03] epoch 257/300 step 0/32 loss 3.3024 (avg 3.3024) lr 0.1357 data 9.824s batch 11.256s
+[2026-10-26 23:56:17] epoch 257/300 step 10/32 loss 3.3659 (avg 3.3247) lr 0.1337 data 0.893s batch 2.318s
+[2026-10-26 23:56:31] epoch 257/300 step 20/32 loss 3.3284 (avg 3.3297) lr 0.1318 data 0.468s batch 1.886s
+[2026-10-26 23:56:45] epoch 257/300 step 30/32 loss 3.3556 (avg 3.3326) lr 0.1299 data 0.317s batch 1.729s
+[2026-10-26 23:56:47] epoch 257 done | loss 3.3333 | 55.0s
+[2026-10-26 23:57:00] epoch 258/300 step 0/32 loss 3.3102 (avg 3.3102) lr 0.1295 data 9.336s batch 10.785s
+[2026-10-26 23:57:15] epoch 258/300 step 10/32 loss 3.3335 (avg 3.3349) lr 0.1276 data 0.849s batch 2.279s
+[2026-10-26 23:57:29] epoch 258/300 step 20/32 loss 3.3120 (avg 3.3361) lr 0.1258 data 0.445s batch 1.867s
+[2026-10-26 23:57:43] epoch 258/300 step 30/32 loss 3.3520 (avg 3.3363) lr 0.1239 data 0.306s batch 1.723s
+[2026-10-26 23:57:44] epoch 258 done | loss 3.3370 | 54.8s
+[2026-10-26 23:57:56] epoch 259/300 step 0/32 loss 3.3589 (avg 3.3589) lr 0.1235 data 8.913s batch 10.339s
+[2026-10-26 23:58:10] epoch 259/300 step 10/32 loss 3.3630 (avg 3.3411) lr 0.1217 data 0.810s batch 2.237s
+[2026-10-26 23:58:24] epoch 259/300 step 20/32 loss 3.3408 (avg 3.3413) lr 0.1198 data 0.425s batch 1.844s
+[2026-10-26 23:58:38] epoch 259/300 step 30/32 loss 3.3298 (avg 3.3392) lr 0.1180 data 0.288s batch 1.701s
+[2026-10-26 23:58:40] epoch 259 done | loss 3.3398 | 54.1s
+[2026-10-26 23:58:52] epoch 260/300 step 0/32 loss 3.3824 (avg 3.3824) lr 0.1177 data 9.253s batch 10.683s
+[2026-10-26 23:59:06] epoch 260/300 step 10/32 loss 3.3438 (avg 3.3496) lr 0.1159 data 0.841s batch 2.266s
+[2026-10-26 23:59:20] epoch 260/300 step 20/32 loss 3.3202 (avg 3.3357) lr 0.1141 data 0.441s batch 1.858s
+[2026-10-26 23:59:34] epoch 260/300 step 30/32 loss 3.3485 (avg 3.3376) lr 0.1123 data 0.299s batch 1.711s
+[2026-10-26 23:59:36] epoch 260 done | loss 3.3373 | 54.4s
+[2026-10-26 23:59:47] epoch 261/300 step 0/32 loss 3.3052 (avg 3.3052) lr 0.1119 data 9.173s batch 10.606s
+[2026-10-27 00:00:02] epoch 261/300 step 10/32 loss 3.3284 (avg 3.3449) lr 0.1102 data 0.834s batch 2.259s
+[2026-10-27 00:00:16] epoch 261/300 step 20/32 loss 3.3155 (avg 3.3399) lr 0.1084 data 0.437s batch 1.855s
+[2026-10-27 00:00:30] epoch 261/300 step 30/32 loss 3.3647 (avg 3.3397) lr 0.1067 data 0.296s batch 1.708s
+[2026-10-27 00:00:31] epoch 261 done | loss 3.3393 | 54.4s
+[2026-10-27 00:00:43] epoch 262/300 step 0/32 loss 3.3137 (avg 3.3137) lr 0.1063 data 9.818s batch 11.245s
+[2026-10-27 00:00:58] epoch 262/300 step 10/32 loss 3.3110 (avg 3.3231) lr 0.1046 data 0.893s batch 2.318s
+[2026-10-27 00:01:12] epoch 262/300 step 20/32 loss 3.3719 (avg 3.3331) lr 0.1029 data 0.468s batch 1.886s
+[2026-10-27 00:01:26] epoch 262/300 step 30/32 loss 3.3281 (avg 3.3330) lr 0.1012 data 0.317s batch 1.730s
+[2026-10-27 00:01:27] epoch 262 done | loss 3.3333 | 55.0s
+[2026-10-27 00:01:39] epoch 263/300 step 0/32 loss 3.3273 (avg 3.3273) lr 0.1009 data 9.396s batch 10.829s
+[2026-10-27 00:01:53] epoch 263/300 step 10/32 loss 3.3640 (avg 3.3346) lr 0.0992 data 0.854s batch 2.279s
+[2026-10-27 00:02:07] epoch 263/300 step 20/32 loss 3.3651 (avg 3.3376) lr 0.0975 data 0.448s batch 1.864s
+[2026-10-27 00:02:21] epoch 263/300 step 30/32 loss 3.3150 (avg 3.3344) lr 0.0959 data 0.303s batch 1.714s
+[2026-10-27 00:02:23] epoch 263 done | loss 3.3342 | 54.5s
+[2026-10-27 00:02:34] epoch 264/300 step 0/32 loss 3.2901 (avg 3.2901) lr 0.0956 data 8.705s batch 10.133s
+[2026-10-27 00:02:48] epoch 264/300 step 10/32 loss 3.3626 (avg 3.3336) lr 0.0939 data 0.791s batch 2.217s
+[2026-10-27 00:03:02] epoch 264/300 step 20/32 loss 3.3024 (avg 3.3337) lr 0.0923 data 0.415s batch 1.831s
+[2026-10-27 00:03:16] epoch 264/300 step 30/32 loss 3.3614 (avg 3.3321) lr 0.0907 data 0.281s batch 1.691s
+[2026-10-27 00:03:18] epoch 264 done | loss 3.3325 | 53.8s
+[2026-10-27 00:03:29] epoch 265/300 step 0/32 loss 3.3058 (avg 3.3058) lr 0.0904 data 9.363s batch 10.797s
+[2026-10-27 00:03:44] epoch 265/300 step 10/32 loss 3.3694 (avg 3.3389) lr 0.0888 data 0.851s batch 2.279s
+[2026-10-27 00:03:58] epoch 265/300 step 20/32 loss 3.3659 (avg 3.3373) lr 0.0872 data 0.446s batch 1.866s
+[2026-10-27 00:04:14] epoch 265/300 step 30/32 loss 3.3470 (avg 3.3350) lr 0.0857 data 0.387s batch 1.801s
+[2026-10-27 00:04:16] epoch 265 done | loss 3.3353 | 57.2s
+[2026-10-27 00:04:33] epoch 266/300 step 0/32 loss 3.3319 (avg 3.3319) lr 0.0854 data 14.220s batch 15.648s
+[2026-10-27 00:04:47] epoch 266/300 step 10/32 loss 3.2623 (avg 3.3271) lr 0.0838 data 1.293s batch 2.717s
+[2026-10-27 00:05:01] epoch 266/300 step 20/32 loss 3.3102 (avg 3.3304) lr 0.0823 data 0.677s batch 2.094s
+[2026-10-27 00:05:15] epoch 266/300 step 30/32 loss 3.3410 (avg 3.3306) lr 0.0808 data 0.459s batch 1.869s
+[2026-10-27 00:05:17] epoch 266 done | loss 3.3311 | 59.3s
+[2026-10-27 00:05:27] epoch 267/300 step 0/32 loss 3.3390 (avg 3.3390) lr 0.0805 data 7.766s batch 9.172s
+[2026-10-27 00:05:41] epoch 267/300 step 10/32 loss 3.3660 (avg 3.3398) lr 0.0790 data 0.706s batch 2.125s
+[2026-10-27 00:05:55] epoch 267/300 step 20/32 loss 3.2775 (avg 3.3367) lr 0.0775 data 0.370s batch 1.786s
+[2026-10-27 00:06:09] epoch 267/300 step 30/32 loss 3.3192 (avg 3.3355) lr 0.0760 data 0.251s batch 1.662s
+[2026-10-27 00:06:10] epoch 267 done | loss 3.3345 | 52.9s
+[2026-10-27 00:06:21] epoch 268/300 step 0/32 loss 3.3551 (avg 3.3551) lr 0.0757 data 7.818s batch 9.255s
+[2026-10-27 00:06:35] epoch 268/300 step 10/32 loss 3.3416 (avg 3.3400) lr 0.0742 data 0.726s batch 2.145s
+[2026-10-27 00:06:50] epoch 268/300 step 20/32 loss 3.3001 (avg 3.3318) lr 0.0728 data 0.381s batch 1.799s
+[2026-10-27 00:07:04] epoch 268/300 step 30/32 loss 3.3287 (avg 3.3322) lr 0.0714 data 0.258s batch 1.670s
+[2026-10-27 00:07:05] epoch 268 done | loss 3.3325 | 53.2s
+[2026-10-27 00:07:17] epoch 269/300 step 0/32 loss 3.3082 (avg 3.3082) lr 0.0711 data 9.485s batch 10.913s
+[2026-10-27 00:07:31] epoch 269/300 step 10/32 loss 3.3189 (avg 3.3393) lr 0.0697 data 0.862s batch 2.289s
+[2026-10-27 00:07:45] epoch 269/300 step 20/32 loss 3.3436 (avg 3.3298) lr 0.0683 data 0.452s batch 1.870s
+[2026-10-27 00:07:59] epoch 269/300 step 30/32 loss 3.3267 (avg 3.3266) lr 0.0669 data 0.306s batch 1.718s
+[2026-10-27 00:08:01] epoch 269 done | loss 3.3267 | 54.7s
+[2026-10-27 00:08:12] epoch 270/300 step 0/32 loss 3.3764 (avg 3.3764) lr 0.0666 data 9.298s batch 10.724s
+[2026-10-27 00:08:27] epoch 270/300 step 10/32 loss 3.3275 (avg 3.3376) lr 0.0652 data 0.845s batch 2.272s
+[2026-10-27 00:08:41] epoch 270/300 step 20/32 loss 3.2966 (avg 3.3318) lr 0.0639 data 0.443s batch 1.861s
+[2026-10-27 00:08:55] epoch 270/300 step 30/32 loss 3.3064 (avg 3.3267) lr 0.0625 data 0.300s batch 1.712s
+[2026-10-27 00:08:56] epoch 270 done | loss 3.3288 | 54.5s
+[2026-10-27 00:09:06] epoch 271/300 step 0/32 loss 3.2850 (avg 3.2850) lr 0.0623 data 7.801s batch 9.240s
+[2026-10-27 00:09:20] epoch 271/300 step 10/32 loss 3.3229 (avg 3.3238) lr 0.0609 data 0.709s batch 2.138s
+[2026-10-27 00:09:35] epoch 271/300 step 20/32 loss 3.3658 (avg 3.3250) lr 0.0596 data 0.372s batch 1.795s
+[2026-10-27 00:09:49] epoch 271/300 step 30/32 loss 3.3393 (avg 3.3245) lr 0.0583 data 0.252s batch 1.667s
+[2026-10-27 00:09:50] epoch 271 done | loss 3.3247 | 53.1s
+[2026-10-27 00:10:00] epoch 272/300 step 0/32 loss 3.2961 (avg 3.2961) lr 0.0581 data 7.252s batch 8.707s
+[2026-10-27 00:10:14] epoch 272/300 step 10/32 loss 3.3303 (avg 3.3231) lr 0.0568 data 0.659s batch 2.087s
+[2026-10-27 00:10:28] epoch 272/300 step 20/32 loss 3.3085 (avg 3.3250) lr 0.0555 data 0.345s batch 1.768s
+[2026-10-27 00:10:42] epoch 272/300 step 30/32 loss 3.3147 (avg 3.3261) lr 0.0543 data 0.234s batch 1.650s
+[2026-10-27 00:10:44] epoch 272 done | loss 3.3263 | 52.6s
+[2026-10-27 00:11:01] epoch 273/300 step 0/32 loss 3.3844 (avg 3.3844) lr 0.0540 data 14.603s batch 16.013s
+[2026-10-27 00:11:20] epoch 273/300 step 10/32 loss 3.3578 (avg 3.3342) lr 0.0528 data 1.775s batch 3.192s
+[2026-10-27 00:11:34] epoch 273/300 step 20/32 loss 3.3153 (avg 3.3284) lr 0.0516 data 0.930s batch 2.346s
+[2026-10-27 00:11:48] epoch 273/300 step 30/32 loss 3.3425 (avg 3.3285) lr 0.0504 data 0.630s batch 2.041s
+[2026-10-27 00:11:50] epoch 273 done | loss 3.3294 | 64.7s
+[2026-10-27 00:11:59] epoch 274/300 step 0/32 loss 3.3343 (avg 3.3343) lr 0.0501 data 7.325s batch 8.762s
+[2026-10-27 00:12:13] epoch 274/300 step 10/32 loss 3.2969 (avg 3.3253) lr 0.0489 data 0.666s batch 2.091s
+[2026-10-27 00:12:28] epoch 274/300 step 20/32 loss 3.3167 (avg 3.3253) lr 0.0478 data 0.349s batch 1.769s
+[2026-10-27 00:12:42] epoch 274/300 step 30/32 loss 3.3241 (avg 3.3259) lr 0.0466 data 0.236s batch 1.650s
+[2026-10-27 00:12:43] epoch 274 done | loss 3.3250 | 52.5s
+[2026-10-27 00:12:53] epoch 275/300 step 0/32 loss 3.3383 (avg 3.3383) lr 0.0464 data 7.439s batch 8.873s
+[2026-10-27 00:13:07] epoch 275/300 step 10/32 loss 3.3199 (avg 3.3239) lr 0.0452 data 0.676s batch 2.099s
+[2026-10-27 00:13:21] epoch 275/300 step 20/32 loss 3.3033 (avg 3.3283) lr 0.0441 data 0.354s batch 1.772s
+[2026-10-27 00:13:35] epoch 275/300 step 30/32 loss 3.3750 (avg 3.3283) lr 0.0430 data 0.240s batch 1.652s
+[2026-10-27 00:13:37] epoch 275 done | loss 3.3284 | 52.6s
+[2026-10-27 00:13:48] epoch 276/300 step 0/32 loss 3.3796 (avg 3.3796) lr 0.0427 data 8.685s batch 10.117s
+[2026-10-27 00:14:02] epoch 276/300 step 10/32 loss 3.3271 (avg 3.3473) lr 0.0416 data 0.790s batch 2.213s
+[2026-10-27 00:14:16] epoch 276/300 step 20/32 loss 3.3645 (avg 3.3347) lr 0.0406 data 0.414s batch 1.831s
+[2026-10-27 00:14:30] epoch 276/300 step 30/32 loss 3.3382 (avg 3.3335) lr 0.0395 data 0.280s batch 1.691s
+[2026-10-27 00:14:31] epoch 276 done | loss 3.3331 | 53.8s
+[2026-10-27 00:14:42] epoch 277/300 step 0/32 loss 3.2880 (avg 3.2880) lr 0.0393 data 8.609s batch 10.043s
+[2026-10-27 00:14:56] epoch 277/300 step 10/32 loss 3.3232 (avg 3.3251) lr 0.0382 data 0.783s batch 2.206s
+[2026-10-27 00:15:11] epoch 277/300 step 20/32 loss 3.3205 (avg 3.3263) lr 0.0372 data 0.410s batch 1.828s
+[2026-10-27 00:15:25] epoch 277/300 step 30/32 loss 3.3532 (avg 3.3270) lr 0.0361 data 0.278s batch 1.689s
+[2026-10-27 00:15:26] epoch 277 done | loss 3.3275 | 53.8s
+[2026-10-27 00:15:35] epoch 278/300 step 0/32 loss 3.3497 (avg 3.3497) lr 0.0359 data 7.021s batch 8.448s
+[2026-10-27 00:15:50] epoch 278/300 step 10/32 loss 3.3314 (avg 3.3315) lr 0.0349 data 0.638s batch 2.075s
+[2026-10-27 00:16:04] epoch 278/300 step 20/32 loss 3.3123 (avg 3.3230) lr 0.0339 data 0.334s batch 1.763s
+[2026-10-27 00:16:18] epoch 278/300 step 30/32 loss 3.2922 (avg 3.3269) lr 0.0329 data 0.227s batch 1.647s
+[2026-10-27 00:16:19] epoch 278 done | loss 3.3251 | 52.5s
+[2026-10-27 00:16:30] epoch 279/300 step 0/32 loss 3.3956 (avg 3.3956) lr 0.0328 data 8.260s batch 9.690s
+[2026-10-27 00:16:45] epoch 279/300 step 10/32 loss 3.3419 (avg 3.3232) lr 0.0318 data 0.751s batch 2.181s
+[2026-10-27 00:16:59] epoch 279/300 step 20/32 loss 3.3412 (avg 3.3242) lr 0.0308 data 0.393s batch 1.820s
+[2026-10-27 00:17:13] epoch 279/300 step 30/32 loss 3.3182 (avg 3.3204) lr 0.0299 data 0.267s batch 1.686s
+[2026-10-27 00:17:14] epoch 279 done | loss 3.3209 | 53.7s
+[2026-10-27 00:17:25] epoch 280/300 step 0/32 loss 3.3169 (avg 3.3169) lr 0.0297 data 7.731s batch 9.192s
+[2026-10-27 00:17:40] epoch 280/300 step 10/32 loss 3.3137 (avg 3.3245) lr 0.0288 data 0.703s batch 2.134s
+[2026-10-27 00:17:54] epoch 280/300 step 20/32 loss 3.3441 (avg 3.3177) lr 0.0279 data 0.368s batch 1.794s
+[2026-10-27 00:18:08] epoch 280/300 step 30/32 loss 3.3609 (avg 3.3229) lr 0.0270 data 0.249s batch 1.669s
+[2026-10-27 00:18:09] epoch 280 done | loss 3.3219 | 53.1s
+[2026-10-27 00:18:20] epoch 281/300 step 0/32 loss 3.3278 (avg 3.3278) lr 0.0268 data 7.184s batch 8.625s
+[2026-10-27 00:18:34] epoch 281/300 step 10/32 loss 3.3760 (avg 3.3273) lr 0.0260 data 0.653s batch 2.085s
+[2026-10-27 00:18:48] epoch 281/300 step 20/32 loss 3.3117 (avg 3.3297) lr 0.0251 data 0.342s batch 1.772s
+[2026-10-27 00:19:03] epoch 281/300 step 30/32 loss 3.3140 (avg 3.3251) lr 0.0242 data 0.232s batch 1.653s
+[2026-10-27 00:19:04] epoch 281 done | loss 3.3239 | 52.6s
+[2026-10-27 00:19:14] epoch 282/300 step 0/32 loss 3.2868 (avg 3.2868) lr 0.0241 data 7.441s batch 8.879s
+[2026-10-27 00:19:28] epoch 282/300 step 10/32 loss 3.3526 (avg 3.3334) lr 0.0233 data 0.677s batch 2.108s
+[2026-10-27 00:19:42] epoch 282/300 step 20/32 loss 3.3289 (avg 3.3301) lr 0.0224 data 0.354s batch 1.782s
+[2026-10-27 00:19:56] epoch 282/300 step 30/32 loss 3.3055 (avg 3.3245) lr 0.0216 data 0.240s batch 1.660s
+[2026-10-27 00:19:58] epoch 282 done | loss 3.3233 | 52.9s
+[2026-10-27 00:20:08] epoch 283/300 step 0/32 loss 3.3411 (avg 3.3411) lr 0.0215 data 7.231s batch 8.657s
+[2026-10-27 00:20:22] epoch 283/300 step 10/32 loss 3.3391 (avg 3.3382) lr 0.0207 data 0.661s batch 2.086s
+[2026-10-27 00:20:36] epoch 283/300 step 20/32 loss 3.3230 (avg 3.3320) lr 0.0199 data 0.346s batch 1.771s
+[2026-10-27 00:20:50] epoch 283/300 step 30/32 loss 3.3208 (avg 3.3304) lr 0.0192 data 0.235s batch 1.653s
+[2026-10-27 00:20:52] epoch 283 done | loss 3.3307 | 52.7s
+[2026-10-27 00:21:02] epoch 284/300 step 0/32 loss 3.3847 (avg 3.3847) lr 0.0190 data 7.692s batch 9.159s
+[2026-10-27 00:21:16] epoch 284/300 step 10/32 loss 3.3658 (avg 3.3363) lr 0.0183 data 0.699s batch 2.133s
+[2026-10-27 00:21:30] epoch 284/300 step 20/32 loss 3.3410 (avg 3.3333) lr 0.0176 data 0.366s batch 1.799s
+[2026-10-27 00:21:45] epoch 284/300 step 30/32 loss 3.2782 (avg 3.3269) lr 0.0169 data 0.248s batch 1.672s
+[2026-10-27 00:21:46] epoch 284 done | loss 3.3261 | 53.2s
+[2026-10-27 00:21:56] epoch 285/300 step 0/32 loss 3.3356 (avg 3.3356) lr 0.0167 data 7.311s batch 8.743s
+[2026-10-27 00:22:10] epoch 285/300 step 10/32 loss 3.3631 (avg 3.3252) lr 0.0160 data 0.665s batch 2.097s
+[2026-10-27 00:22:24] epoch 285/300 step 20/32 loss 3.3359 (avg 3.3257) lr 0.0154 data 0.348s batch 1.774s
+[2026-10-27 00:22:38] epoch 285/300 step 30/32 loss 3.3244 (avg 3.3279) lr 0.0147 data 0.236s batch 1.655s
+[2026-10-27 00:22:40] epoch 285 done | loss 3.3283 | 52.7s
+[2026-10-27 00:22:50] epoch 286/300 step 0/32 loss 3.3569 (avg 3.3569) lr 0.0146 data 7.972s batch 9.405s
+[2026-10-27 00:23:04] epoch 286/300 step 10/32 loss 3.3331 (avg 3.3260) lr 0.0139 data 0.725s batch 2.159s
+[2026-10-27 00:23:19] epoch 286/300 step 20/32 loss 3.3224 (avg 3.3267) lr 0.0133 data 0.380s batch 1.805s
+[2026-10-27 00:23:33] epoch 286/300 step 30/32 loss 3.3222 (avg 3.3291) lr 0.0127 data 0.257s batch 1.676s
+[2026-10-27 00:23:34] epoch 286 done | loss 3.3288 | 53.3s
+[2026-10-27 00:23:43] epoch 287/300 step 0/32 loss 3.3148 (avg 3.3148) lr 0.0126 data 7.016s batch 8.460s
+[2026-10-27 00:23:58] epoch 287/300 step 10/32 loss 3.2992 (avg 3.3228) lr 0.0120 data 0.638s batch 2.078s
+[2026-10-27 00:24:12] epoch 287/300 step 20/32 loss 3.3364 (avg 3.3190) lr 0.0114 data 0.334s batch 1.764s
+[2026-10-27 00:24:26] epoch 287/300 step 30/32 loss 3.3252 (avg 3.3167) lr 0.0108 data 0.226s batch 1.647s
+[2026-10-27 00:24:27] epoch 287 done | loss 3.3163 | 52.4s
+[2026-10-27 00:24:37] epoch 288/300 step 0/32 loss 3.3433 (avg 3.3433) lr 0.0107 data 7.461s batch 8.888s
+[2026-10-27 00:24:52] epoch 288/300 step 10/32 loss 3.3215 (avg 3.3277) lr 0.0102 data 0.678s batch 2.107s
+[2026-10-27 00:25:06] epoch 288/300 step 20/32 loss 3.3515 (avg 3.3280) lr 0.0096 data 0.376s batch 1.802s
+[2026-10-27 00:25:20] epoch 288/300 step 30/32 loss 3.3337 (avg 3.3251) lr 0.0091 data 0.255s batch 1.674s
+[2026-10-27 00:25:22] epoch 288 done | loss 3.3237 | 53.3s
+[2026-10-27 00:25:32] epoch 289/300 step 0/32 loss 3.2821 (avg 3.2821) lr 0.0090 data 7.683s batch 9.122s
+[2026-10-27 00:25:46] epoch 289/300 step 10/32 loss 3.3112 (avg 3.3179) lr 0.0085 data 0.699s batch 2.128s
+[2026-10-27 00:26:00] epoch 289/300 step 20/32 loss 3.3369 (avg 3.3159) lr 0.0080 data 0.366s batch 1.792s
+[2026-10-27 00:26:14] epoch 289/300 step 30/32 loss 3.3254 (avg 3.3173) lr 0.0075 data 0.248s batch 1.667s
+[2026-10-27 00:26:16] epoch 289 done | loss 3.3169 | 53.1s
+[2026-10-27 00:26:25] epoch 290/300 step 0/32 loss 3.3380 (avg 3.3380) lr 0.0074 data 7.329s batch 8.766s
+[2026-10-27 00:26:40] epoch 290/300 step 10/32 loss 3.3413 (avg 3.3220) lr 0.0070 data 0.666s batch 2.094s
+[2026-10-27 00:26:54] epoch 290/300 step 20/32 loss 3.3393 (avg 3.3181) lr 0.0065 data 0.349s batch 1.775s
+[2026-10-27 00:27:08] epoch 290/300 step 30/32 loss 3.2711 (avg 3.3154) lr 0.0061 data 0.237s batch 1.655s
+[2026-10-27 00:27:09] epoch 290 done | loss 3.3150 | 52.7s
+[2026-10-27 00:27:22] epoch 291/300 step 0/32 loss 3.3604 (avg 3.3604) lr 0.0060 data 10.185s batch 11.618s
+[2026-10-27 00:27:36] epoch 291/300 step 10/32 loss 3.3184 (avg 3.3189) lr 0.0056 data 0.926s batch 2.355s
+[2026-10-27 00:27:50] epoch 291/300 step 20/32 loss 3.2988 (avg 3.3152) lr 0.0052 data 0.485s batch 1.913s
+[2026-10-27 00:28:04] epoch 291/300 step 30/32 loss 3.3389 (avg 3.3159) lr 0.0048 data 0.329s batch 1.748s
+[2026-10-27 00:28:06] epoch 291 done | loss 3.3156 | 55.6s
+[2026-10-27 00:28:16] epoch 292/300 step 0/32 loss 3.2627 (avg 3.2627) lr 0.0047 data 7.455s batch 8.892s
+[2026-10-27 00:28:30] epoch 292/300 step 10/32 loss 3.3279 (avg 3.3303) lr 0.0044 data 0.678s batch 2.108s
+[2026-10-27 00:28:44] epoch 292/300 step 20/32 loss 3.3328 (avg 3.3297) lr 0.0040 data 0.355s batch 1.783s
+[2026-10-27 00:28:58] epoch 292/300 step 30/32 loss 3.3292 (avg 3.3294) lr 0.0037 data 0.241s batch 1.660s
+[2026-10-27 00:29:00] epoch 292 done | loss 3.3299 | 52.9s
+[2026-10-27 00:29:10] epoch 293/300 step 0/32 loss 3.3509 (avg 3.3509) lr 0.0036 data 7.980s batch 9.431s
+[2026-10-27 00:29:24] epoch 293/300 step 10/32 loss 3.3313 (avg 3.3240) lr 0.0033 data 0.726s batch 2.159s
+[2026-10-27 00:29:39] epoch 293/300 step 20/32 loss 3.3367 (avg 3.3285) lr 0.0030 data 0.380s batch 1.809s
+[2026-10-27 00:29:53] epoch 293/300 step 30/32 loss 3.3006 (avg 3.3263) lr 0.0027 data 0.258s batch 1.678s
+[2026-10-27 00:29:54] epoch 293 done | loss 3.3261 | 53.4s
+[2026-10-27 00:30:04] epoch 294/300 step 0/32 loss 3.3287 (avg 3.3287) lr 0.0027 data 7.262s batch 8.704s
+[2026-10-27 00:30:18] epoch 294/300 step 10/32 loss 3.2877 (avg 3.3143) lr 0.0024 data 0.660s batch 2.090s
+[2026-10-27 00:30:33] epoch 294/300 step 20/32 loss 3.3089 (avg 3.3224) lr 0.0021 data 0.346s batch 1.770s
+[2026-10-27 00:30:47] epoch 294/300 step 30/32 loss 3.3201 (avg 3.3213) lr 0.0019 data 0.234s batch 1.652s
+[2026-10-27 00:30:48] epoch 294 done | loss 3.3217 | 52.6s
+[2026-10-27 00:30:58] epoch 295/300 step 0/32 loss 3.3116 (avg 3.3116) lr 0.0018 data 7.829s batch 9.315s
+[2026-10-27 00:31:13] epoch 295/300 step 10/32 loss 3.3947 (avg 3.3252) lr 0.0016 data 0.712s batch 2.150s
+[2026-10-27 00:31:27] epoch 295/300 step 20/32 loss 3.2571 (avg 3.3262) lr 0.0014 data 0.373s batch 1.801s
+[2026-10-27 00:31:41] epoch 295/300 step 30/32 loss 3.3380 (avg 3.3271) lr 0.0012 data 0.253s batch 1.671s
+[2026-10-27 00:31:42] epoch 295 done | loss 3.3278 | 53.2s
+[2026-10-27 00:32:01] epoch 296/300 step 0/32 loss 3.3080 (avg 3.3080) lr 0.0012 data 15.826s batch 17.263s
+[2026-10-27 00:32:16] epoch 296/300 step 10/32 loss 3.3070 (avg 3.3143) lr 0.0010 data 1.476s batch 2.902s
+[2026-10-27 00:32:30] epoch 296/300 step 20/32 loss 3.3631 (avg 3.3184) lr 0.0008 data 0.773s batch 2.199s
+[2026-10-27 00:32:44] epoch 296/300 step 30/32 loss 3.3414 (avg 3.3216) lr 0.0007 data 0.524s batch 1.940s
+[2026-10-27 00:32:45] epoch 296 done | loss 3.3213 | 61.5s
+[2026-10-27 00:32:55] epoch 297/300 step 0/32 loss 3.2954 (avg 3.2954) lr 0.0007 data 7.392s batch 8.847s
+[2026-10-27 00:33:09] epoch 297/300 step 10/32 loss 3.3636 (avg 3.3388) lr 0.0005 data 0.672s batch 2.098s
+[2026-10-27 00:33:24] epoch 297/300 step 20/32 loss 3.3501 (avg 3.3271) lr 0.0004 data 0.352s batch 1.776s
+[2026-10-27 00:33:38] epoch 297/300 step 30/32 loss 3.3511 (avg 3.3264) lr 0.0003 data 0.239s batch 1.655s
+[2026-10-27 00:33:39] epoch 297 done | loss 3.3269 | 52.7s
+[2026-10-27 00:33:49] epoch 298/300 step 0/32 loss 3.3140 (avg 3.3140) lr 0.0003 data 7.562s batch 9.041s
+[2026-10-27 00:34:04] epoch 298/300 step 10/32 loss 3.3028 (avg 3.3275) lr 0.0002 data 0.688s batch 2.122s
+[2026-10-27 00:34:18] epoch 298/300 step 20/32 loss 3.3149 (avg 3.3158) lr 0.0001 data 0.360s batch 1.788s
+[2026-10-27 00:34:32] epoch 298/300 step 30/32 loss 3.3480 (avg 3.3199) lr 0.0001 data 0.244s batch 1.664s
+[2026-10-27 00:34:33] epoch 298 done | loss 3.3197 | 53.0s
+[2026-10-27 00:34:45] epoch 299/300 step 0/32 loss 3.3184 (avg 3.3184) lr 0.0001 data 9.290s batch 10.724s
+[2026-10-27 00:34:59] epoch 299/300 step 10/32 loss 3.3621 (avg 3.3330) lr 0.0000 data 0.845s batch 2.279s
+[2026-10-27 00:35:14] epoch 299/300 step 20/32 loss 3.3126 (avg 3.3269) lr 0.0000 data 0.442s batch 1.867s
+[2026-10-27 00:35:28] epoch 299/300 step 30/32 loss 3.3190 (avg 3.3211) lr 0.0000 data 0.300s batch 1.717s
+[2026-10-27 00:35:29] epoch 299 done | loss 3.3205 | 54.6s
+[2026-10-27 00:35:33] training complete
+probing /janaki/common/rishiraj/checkpoints/simclr_c_128_384/ckpt_ep100.pt [encoder] ...
+probing /janaki/common/rishiraj/checkpoints/simclr_c_128_384/ckpt_ep100.pt [encoder] ...
+probing /janaki/common/rishiraj/checkpoints/simclr_c_128_384/ckpt_ep100.pt [encoder] ...
+probing /janaki/common/rishiraj/checkpoints/simclr_c_128_384/ckpt_ep100.pt [encoder] ...
+probing /janaki/common/rishiraj/checkpoints/simclr_c_128_384/ckpt_ep100.pt [encoder] ...

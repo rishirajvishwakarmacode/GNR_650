@@ -3,8 +3,8 @@ from pathlib import Path
 from collections import Counter
 from PIL import Image
 
-ROOT = Path("D:\IIT Bombay\Academics\Semester 3\gnr650_projects\Datasets\dataset")  # Change to your dataset root
-
+# ROOT = Path("D:\IIT Bombay\Academics\Semester 3\gnr650_projects\Datasets\dataset")  # Change to your dataset root
+ROOT=Path("/janaki/common/rishiraj/dataset")
 unlabelled = ROOT / "unlabelled_data"
 labelled = ROOT / "labelled_data"
 
