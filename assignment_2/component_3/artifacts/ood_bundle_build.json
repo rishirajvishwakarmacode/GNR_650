@@ -1,0 +1,32 @@
+{
+  "checkpoint": "/janaki/common/rishiraj/checkpoints/pre_final/encoder_final.pt",
+  "checkpoint_sha256": "5417925d886115bbb02be0ef094ace3a8768e6286c15367d3690a9abcfa65192",
+  "checkpoint_check": {
+    "experiment": "simclr_c_128_768_jit2_300ep",
+    "arch_mismatch": [],
+    "recipe_mismatch": [],
+    "has_head": true,
+    "epochs_done": null,
+    "encoder": "resnet18",
+    "stem": "cifar",
+    "image_size": 128
+  },
+  "locked_config": "simclr_c_128_768_jit2_300ep.json",
+  "allow_other_encoder": false,
+  "data_root": "/janaki/common/rishiraj/dataset/labelled_data",
+  "bundle": "/users/student/pg/pg25/rishiraj/GNR_650/assignment_2/component_3/artifacts/ood_bundle.pt",
+  "size_mb": 44.25051307678223,
+  "frozen": {
+    "--feature-layer": "proj1",
+    "--clean-labels": null,
+    "--cls-loss": "gce",
+    "--probe-seeds": "5",
+    "--probe-epochs": "auto",
+    "--scorer": "ncm",
+    "--quantile": "0.95",
+    "--ood-probe-epochs": "500",
+    "--seed": "0"
+  },
+  "problems": [],
+  "elapsed_s": 85.29307913780212
+}

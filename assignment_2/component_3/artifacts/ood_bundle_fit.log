@@ -1,0 +1,47 @@
+encoder simclr_c_128_768_jit2_300ep | resnet18 stem cifar | 128px | features proj1 | /janaki/common/rishiraj/checkpoints/pre_final/encoder_final.pt
+labelled features (1300, 512) | 50 known classes
+proxy unknowns: patch_shuffled=1300
+
+detection probe epochs (uncleaned labels, plain CE):
+  epoch    1: 8.25%
+  epoch    5: 35.71%
+  epoch   10: 42.96%
+  epoch   15: 43.52%
+  epoch   20: 44.08%
+  epoch   30: 42.69%
+  epoch   50: 40.54%
+  epoch   75: 38.53%
+  epoch  100: 38.42%
+  -> 18 epochs (43.91%; peak 44.15%, epoch 100: 38.42%)
+
+label audit (1300 images, k=10, detection probe 18 epochs): clean 628 (48.3%), relabel 62 (4.8%), ambiguous 572 (44.0%), outlier 38 (2.9%) | relabel capped 0, floor promoted 15
+  per-fold audits (train part only): fold 0: clean 498 relabel 49 ambiguous 445 outlier 30; fold 1: clean 507 relabel 38 ambiguous 455 outlier 28; fold 2: clean 497 relabel 48 ambiguous 463 outlier 31; fold 3: clean 512 relabel 38 ambiguous 467 outlier 32; fold 4: clean 521 relabel 51 ambiguous 462 outlier 28
+  audit CSV (most suspicious first): /users/student/pg/pg25/rishiraj/GNR_650/assignment_2/component_3/artifacts/ood_bundle_noise_audit.csv
+
+classification probe epochs (5-fold accuracy on CLEAN held-out images, mean):
+  epoch    1: 10.02%
+  epoch    5: 58.36%
+  epoch   10: 75.78%
+  epoch   15: 79.87%
+  epoch   20: 82.19%
+  epoch   30: 85.58%
+  epoch   50: 86.53%
+  epoch   75: 86.66%
+  epoch  100: 86.36%
+  -> 63 epochs (86.64%; peak 86.83%, epoch 100: 86.36%)
+OOD probe epochs 500 (label smoothing 0.1, soft targets alpha 0.5, OUTLIER excluded)
+
+out-of-fold known accuracy (folder labels, all images): 45.62%
+out-of-fold known accuracy (CLEAN images only):         86.94%
+threshold calibrated on 690 trusted knowns (CLEAN + RELABEL) of 1300
+
+scorer      AUROC patch_shuffled   threshold    flagged patch_shuffled
+msp                       0.7710     -0.1179                     23.7%
+energy                    0.6691     -4.4484                      9.8%
+ncm                       0.8477      0.6492                     38.6%  <- selected
+(trusted knowns flagged as unknown by construction: 5.0%)
+audit OUTLIER images flagged unknown by the ncm threshold: 76.3% of 38
+out-of-fold known accuracy after unknown rejection: 43.23%
+
+recipe: clean_labels=True loss=gce trust_weighting=False cls_soft_alpha=1.0 mixup=0.0 probe_seeds=5 | probe epochs 63 | OOF acc 45.62% (CLEAN 86.94%)
+bundle written to /users/student/pg/pg25/rishiraj/GNR_650/assignment_2/component_3/artifacts/ood_bundle.pt (44.3 MB) | features proj1 | OOD probe epochs 500 | scorer ncm | threshold 0.6492 | 82s
