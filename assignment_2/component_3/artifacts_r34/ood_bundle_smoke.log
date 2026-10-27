@@ -1,0 +1,2 @@
+device cuda | features proj1 | OOD probe separate | scorer ncm | threshold 0.6250 | 38 images | 8 labelled unknown (50) | 0 unreadable | 3.4s
+predictions written to /users/student/pg/pg25/rishiraj/GNR_650/assignment_2/component_3/artifacts_r34/ood_bundle_smoke/predictions.csv

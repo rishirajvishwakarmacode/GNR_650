@@ -1,0 +1,6 @@
+ground truth: 38 rows | knowns 29 | unknowns 9
+
+predictions                               overall  known acc  known->50  known wrong  unk recall  pred 50
+...34/ood_bundle_smoke/predictions.csv      68.4%      72.4%      10.3%        17.2%       55.6%    21.1%
+
+known acc = knowns named correctly | known->50 = knowns wrongly rejected | unk recall = unknowns labelled 50
