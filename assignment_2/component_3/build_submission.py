@@ -16,7 +16,8 @@ choice frozen to the configuration selected on the hand-verified held-out tests:
 The encoder is locked to the run every experiment used, configs/simclr_c_128_768_jit2_300ep.json
 (ResNet-18, cifar stem, 128px, 2-layer 512-512-128 head): a checkpoint with a different
 architecture is refused, a different training recipe or an unfinished run is reported.
---allow-other-encoder lifts the lock for side experiments only (e.g. ResNet-34).
+--allow-other-encoder lifts the lock for side experiments only. For the ResNet-34 run use
+component_3/build_submission_r34.py, which is this build locked to the ResNet-34 config.
 
 Steps: check the checkpoint against that config -> fit (component_3/fit_submission.py with
 the frozen flags) -> check the bundle (loads,
@@ -134,18 +135,19 @@ def check_bundle(path):
     return bundle, size_mb, problems
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Checkpoint -> frozen Component 3 submission bundle.")
+def main(argv=None, locked_config=EXPECTED_CONFIG, default_output=DEFAULT_OUTPUT):
+    parser = argparse.ArgumentParser(
+        description=f"Checkpoint -> frozen Component 3 bundle (encoder locked to {locked_config.name}).")
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--data-root", required=True, help="labelled_data (class folders)")
-    parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
+    parser.add_argument("--output", default=str(default_output))
     parser.add_argument("--test-csv", default=None, help="optional smoke test: id,file_path (absolute)")
     parser.add_argument("--truth", default=None, help="optional id,label (50 = unknown) to score the smoke test")
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--allow-other-encoder", action="store_true",
-                        help="side experiments only: skip the lock to " + EXPECTED_CONFIG.name)
-    args = parser.parse_args()
+                        help="side experiments only: skip the lock to " + locked_config.name)
+    args = parser.parse_args(argv)
     if args.truth and not args.test_csv:
         parser.error("--truth needs --test-csv")
 
@@ -161,9 +163,9 @@ def main():
     print(f"checkpoint {ckpt}\ndata root  {data_root}\nbundle     {out}")
     print("frozen config: " + " ".join(frozen_args()) + "\n")
 
-    expected = json.loads(EXPECTED_CONFIG.read_text())
+    expected = json.loads(locked_config.read_text())
     info = check_checkpoint(ckpt, expected)
-    print(f"checkpoint check against {EXPECTED_CONFIG.name}: experiment {info['experiment']} | "
+    print(f"checkpoint check against {locked_config.name}: experiment {info['experiment']} | "
           f"{info['encoder']} stem {info['stem']} | {info['image_size']}px | "
           f"epochs trained {info['epochs_done']}")
     if not info["has_head"]:
@@ -173,8 +175,8 @@ def main():
         msg = "  architecture differs from the locked config:\n    - " + "\n    - ".join(
             info["arch_mismatch"])
         if not args.allow_other_encoder:
-            sys.exit(msg + "\n  REFUSED. Every Component 3 setting was chosen on the locked "
-                     "encoder; pass --allow-other-encoder only for side experiments.")
+            sys.exit(msg + f"\n  REFUSED: this build is locked to {locked_config.name}; pass "
+                     "--allow-other-encoder only for side experiments.")
         print(msg + "\n  continuing because --allow-other-encoder was given")
     if info["recipe_mismatch"]:
         print("  WARNING, training recipe differs from the locked config:\n    - "
@@ -203,7 +205,7 @@ def main():
         print("  ok: loads, frozen settings recorded, under the GitHub size limit")
 
     summary = {"checkpoint": str(ckpt), "checkpoint_sha256": sha256(ckpt),
-               "checkpoint_check": info, "locked_config": EXPECTED_CONFIG.name,
+               "checkpoint_check": info, "locked_config": locked_config.name,
                "allow_other_encoder": args.allow_other_encoder,
                "data_root": str(data_root), "bundle": str(out),
                "size_mb": size_mb, "frozen": FROZEN, "problems": problems}

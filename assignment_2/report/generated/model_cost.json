@@ -1,0 +1,20 @@
+{
+  "image_size": 128,
+  "params_encoder": 11168832,
+  "params_head": 328704,
+  "params_proj1": 263168,
+  "params_ssl_total": 11497536,
+  "params_probe": 25650,
+  "params_ood_probe": 25650,
+  "params_ncm_centroids": 25600,
+  "params_inference_total": 11483300,
+  "macs_encoder": 8886681600,
+  "macs_ssl_forward": 8887009280,
+  "macs_inference": 8887020544,
+  "elementwise_inference": 18744832,
+  "flops_encoder": 17773363200,
+  "flops_ssl_forward": 17774018560,
+  "flops_inference": 17774041088,
+  "trainable_ssl": 11497536,
+  "trainable_probe_stage": 51300
+}
