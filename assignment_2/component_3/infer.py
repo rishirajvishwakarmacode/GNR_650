@@ -6,7 +6,8 @@ Invoked through assignment_2/test.py exactly as the grader runs it:
     python test.py --test-csv <abs path to test.csv> --output-path <abs output dir>
 
 Reads `id,file_path` rows, loads the self-contained bundle
-(component_3/artifacts/ood_bundle.pt), and writes <output-path>/predictions.csv with
+(component_3/artifacts_r34/ood_bundle.pt, the ResNet-34 submission built by
+component_3/build_submission_r34.py), and writes <output-path>/predictions.csv with
 `id,file_path,label`. Every input row yields exactly one output row; an unreadable image
 is labelled K (unknown) instead of crashing.
 """
@@ -31,7 +32,7 @@ from data.labelled_dataset import EvalTransform
 from eval.linear_probe import build_feature_model
 from utility.workers import cap_workers
 
-DEFAULT_BUNDLE = REPO_ROOT / "component_3" / "artifacts" / "ood_bundle.pt"
+DEFAULT_BUNDLE = REPO_ROOT / "component_3" / "artifacts_r34" / "ood_bundle.pt"
 
 
 class TestCSVDataset(Dataset):

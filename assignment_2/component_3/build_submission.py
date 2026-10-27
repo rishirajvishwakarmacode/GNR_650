@@ -17,7 +17,9 @@ The encoder is locked to the run every experiment used, configs/simclr_c_128_768
 (ResNet-18, cifar stem, 128px, 2-layer 512-512-128 head): a checkpoint with a different
 architecture is refused, a different training recipe or an unfinished run is reported.
 --allow-other-encoder lifts the lock for side experiments only. For the ResNet-34 run use
-component_3/build_submission_r34.py, which is this build locked to the ResNet-34 config.
+component_3/build_submission_r34.py, which is this build locked to the ResNet-34 config and
+writes the graded bundle (component_3/artifacts_r34/ood_bundle.pt, the path test.py loads).
+This ResNet-18 build writes component_3/artifacts/ood_bundle.pt, kept for comparison.
 
 Steps: check the checkpoint against that config -> fit (component_3/fit_submission.py with
 the frozen flags) -> check the bundle (loads,
@@ -40,6 +42,11 @@ from pathlib import Path
 import torch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from component_3.infer import DEFAULT_BUNDLE as GRADER_BUNDLE
+
 DEFAULT_OUTPUT = REPO_ROOT / "component_3" / "artifacts" / "ood_bundle.pt"
 GITHUB_LIMIT_MB = 100.0
 EXPECTED_CONFIG = REPO_ROOT / "configs" / "simclr_c_128_768_jit2_300ep.json"
@@ -215,11 +222,12 @@ def main(argv=None, locked_config=EXPECTED_CONFIG, default_output=DEFAULT_OUTPUT
         cmd = [sys.executable, REPO_ROOT / "test.py", "--test-csv", test_csv,
                "--output-path", pred_dir, "--device", args.device,
                "--num-workers", str(args.num_workers)]
-        if out != DEFAULT_OUTPUT.resolve():
+        graded = out == GRADER_BUNDLE.resolve()
+        if not graded:
             cmd += ["--bundle", out]
         print("\nsmoke test through test.py"
-              + (" (grader form: default bundle, no --bundle flag)" if out == DEFAULT_OUTPUT.resolve()
-                 else ""))
+              + (" (grader form: the bundle test.py loads by default, no --bundle flag)" if graded
+                 else " (not the graded path; test.py loads " + str(GRADER_BUNDLE) + ")"))
         run(cmd, log_dir / f"{out.stem}_smoke.log")
         summary["predictions"] = str(pred_dir / "predictions.csv")
         if args.truth:
