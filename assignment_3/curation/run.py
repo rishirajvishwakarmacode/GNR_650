@@ -73,6 +73,19 @@ def apply_offline_env(stage_names, environ=os.environ):
     return True
 
 
+def apply_hf_home(cfg, environ=os.environ):
+    """The config's hf_home always wins over an HF_HOME set in the shell, so
+    the login-node download and the offline jobs use the same cache."""
+    want = cfg.get("hf_home")
+    if not want:
+        return None
+    old = environ.get("HF_HOME")
+    environ["HF_HOME"] = str(want)
+    if old and old != str(want):
+        print(f"[curation] note: HF_HOME={old} from the shell replaced by config hf_home={want}", flush=True)
+    return want
+
+
 def load_config(path):
     cfg = json.loads(Path(path).read_text(encoding="utf-8"))
     for key in ("name", "data_root", "sources", "ingest", "dedup_hash", "detect", "crop", "score",
@@ -105,8 +118,7 @@ def main(argv=None):
     cfg = load_config(args.config)
     # HF cache on the big shared disk and offline mode, both set before
     # transformers / huggingface_hub / vllm are imported
-    if cfg.get("hf_home"):
-        os.environ.setdefault("HF_HOME", cfg["hf_home"])
+    apply_hf_home(cfg)
     from .stages import STAGE_NAMES
     names = parse_stages(args.stages, STAGE_NAMES)
     apply_offline_env(names)

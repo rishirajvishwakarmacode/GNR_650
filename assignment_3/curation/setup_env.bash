@@ -41,8 +41,9 @@ if [ "${PY_PREFIX}" != "${CONDA_PREFIX}" ]; then
 fi
 echo "[setup] installing with pip into ${CONDA_PREFIX}"
 
-python -m pip install --upgrade pip
-python -m pip install --upgrade -r "${REPO_DIR}/requirements-curation.txt"
+# --no-cache-dir: torch + vllm wheels would otherwise leave several GB in ~/.cache/pip
+python -m pip install --no-cache-dir --upgrade pip
+python -m pip install --no-cache-dir --upgrade -r "${REPO_DIR}/requirements-curation.txt"
 
 python - <<'PY'
 import sys

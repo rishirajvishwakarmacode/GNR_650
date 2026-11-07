@@ -215,6 +215,16 @@ def test_offline_env_for_processing_stages():
         assert "login node" in str(e)
 
 
+def test_config_hf_home_overrides_shell():
+    from curation.run import apply_hf_home
+    env = {"HF_HOME": "/home/me/.cache/huggingface"}
+    apply_hf_home({"hf_home": "/janaki/x/hf_home"}, environ=env)
+    assert env["HF_HOME"] == "/janaki/x/hf_home"
+    env = {"HF_HOME": "/keep"}
+    apply_hf_home({"hf_home": None}, environ=env)
+    assert env["HF_HOME"] == "/keep", "no hf_home in config: leave the shell's value"
+
+
 def test_resolve_model_missing_gives_clear_error_without_network():
     from curation.models import resolve_model
     try:

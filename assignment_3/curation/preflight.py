@@ -195,10 +195,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from curation.run import apply_offline_env, load_config
+    from curation.run import apply_hf_home, apply_offline_env, load_config
     cfg = load_config(args.config)
-    if cfg.get("hf_home"):
-        os.environ.setdefault("HF_HOME", cfg["hf_home"])
+    apply_hf_home(cfg)
     if not args.network:
         apply_offline_env([])  # check exactly what the offline jobs will see
 
