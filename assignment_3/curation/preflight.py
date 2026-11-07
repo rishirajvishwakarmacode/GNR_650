@@ -84,11 +84,20 @@ def c_pool():
 def c_network(cfg):
     import requests
     from curation import sources
+    @check("HF token (faster, fewer rate limits on the HF mirror)", critical=False)
+    def token():
+        from huggingface_hub import get_token
+        assert get_token(), "none found; optional: export HF_TOKEN=... before running"
+        return "found (value not shown)"
+    token()
+
     urls = {"oxford_pets": sources.OXFORD_PETS, "tsinghua_dogs": sources.TSINGHUA_LOWRES,
-            "coco": sources.COCO_ANNOTATIONS, "stanford_dogs(official)": sources.STANFORD_OFFICIAL,
+            "coco": sources.COCO_ANNOTATIONS,
             "stanford_dogs(HF mirror)": f"https://huggingface.co/datasets/{sources.STANFORD_HF_REPO}/resolve/main/samples.json",
             "aesthetic weights": cfg["score"]["aesthetic_url"], "sscd weights": cfg["score"]["sscd_url"],
             "huggingface.co": f"https://huggingface.co/{cfg['caption']['model']}/resolve/main/config.json"}
+    if cfg["sources"].get("stanford_dogs", {}).get("use_official"):
+        urls["stanford_dogs(official)"] = sources.STANFORD_OFFICIAL
     for name, url in urls.items():
         critical = not name.startswith("stanford_dogs(official)")  # HF mirror is the fallback
 
@@ -102,9 +111,9 @@ def c_network(cfg):
 
 
 def c_models(cfg, data_root):
-    from huggingface_hub import snapshot_download
+    from curation.models import resolve_model  # the exact lookup the GPU stages use
     for repo in (cfg["detect"]["model"], cfg["score"]["clip_model"], cfg["caption"]["model"]):
-        check(f"model cached: {repo}")(lambda r=repo: snapshot_download(r, local_files_only=True))()
+        check(f"model cached: {repo}")(lambda r=repo: resolve_model(r))()
     files = ["sscd_disc_mixup.torchscript.pt"] + (["aesthetic_l14_linearMSE.pth"] if cfg["score"].get("aesthetic_url") else [])
     for f in files:
         check(f"weights file: {f}")(lambda p=data_root / "models" / f: (_exists(p), str(p))[1])()

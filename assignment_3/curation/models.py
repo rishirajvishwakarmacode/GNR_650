@@ -19,17 +19,46 @@ IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 
 
+# Weight formats the `models` stage never downloads (we only load PyTorch weights).
+SKIP_WEIGHT_FORMATS = ["*.msgpack", "*.h5", "*.onnx", "*.ot", "tf_model*", "flax_model*", "*.mlpackage/*"]
+
+
+def download_ignore_patterns(repo_files):
+    """Patterns for the `models` stage: skip other frameworks' weights, and the
+    .bin copy when the repo also has .safetensors (same weights twice)."""
+    ignore = list(SKIP_WEIGHT_FORMATS)
+    if any(f.endswith(".safetensors") for f in repo_files):
+        ignore.append("*.bin")
+    return ignore
+
+
 def resolve_model(repo_id):
     """Local snapshot folder of a cached HF repo. GPU jobs run on offline SLURM
     nodes, so models are loaded from this path and the Hub is never contacted;
-    a missing model fails here with a clear message instead of a network timeout."""
+    a missing model fails here with a clear message instead of a network timeout.
+
+    huggingface_hub >= 2.x checks an offline snapshot for completeness against
+    the repo's file list, filtered by the patterns passed here. They must match
+    what the `models` stage skipped, or the skipped formats count as "missing".
+    That stage skipped *.bin only for repos that have .safetensors, so the
+    stricter list is tried first, and a folder is only accepted if it actually
+    contains weights."""
     import os
+    from pathlib import Path
     from huggingface_hub import snapshot_download
-    try:
-        return snapshot_download(repo_id, local_files_only=True)
-    except Exception as e:  # noqa: BLE001
-        raise RuntimeError(f"model '{repo_id}' is not cached under HF_HOME={os.environ.get('HF_HOME')}; "
-                           f"run `python -m curation.run --stages models` on the login node") from e
+    last = None
+    for ignore in (SKIP_WEIGHT_FORMATS + ["*.bin"], SKIP_WEIGHT_FORMATS):
+        try:
+            path = snapshot_download(repo_id, local_files_only=True, ignore_patterns=ignore)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            continue
+        if any(Path(path).glob("*.safetensors")) or any(Path(path).glob("*.bin")):
+            return path
+        last = RuntimeError(f"snapshot {path} has no .safetensors/.bin weights")
+    raise RuntimeError(f"model '{repo_id}' is not (completely) cached under HF_HOME={os.environ.get('HF_HOME')}: "
+                       f"{type(last).__name__}: {last}; run `python -m curation.run --stages models` "
+                       f"on the login node") from last
 
 
 def to_tensor(img, size, mean, std, resample=Image.BICUBIC):

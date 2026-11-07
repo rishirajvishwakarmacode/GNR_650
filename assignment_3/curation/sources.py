@@ -56,17 +56,20 @@ def _record(source, data_root, path, breed=None, license=None, captions=None, ex
 # --------------------------------------------------
 def fetch_stanford(data_root, cfg, log):
     raw = Path(data_root) / "raw" / "stanford_dogs"
-    try:
-        tar = http_download(STANFORD_OFFICIAL, raw / "images.tar", retries=2, log=log)
-        safe_extract(tar, raw / "official", log=log)
-        return
-    except DownloadError as e:
-        log(f"[stanford_dogs] official server failed ({e}); using HF mirror {STANFORD_HF_REPO}")
-    from huggingface_hub import snapshot_download
+    if cfg.get("use_official", False):  # the Stanford server has returned 503 since 2026-11
+        try:
+            tar = http_download(STANFORD_OFFICIAL, raw / "images.tar", retries=2, log=log)
+            safe_extract(tar, raw / "official", log=log)
+            return
+        except DownloadError as e:
+            log(f"[stanford_dogs] official server failed ({e}); using HF mirror {STANFORD_HF_REPO}")
+    from huggingface_hub import get_token, snapshot_download
+    log(f"[stanford_dogs] HF mirror {STANFORD_HF_REPO}: "
+        + ("using your HF token" if get_token() else "no HF token (anonymous, stricter rate limit)"))
     for attempt in range(1, 11):  # snapshot_download skips finished files, so retrying resumes
         try:
             snapshot_download(repo_id=STANFORD_HF_REPO, repo_type="dataset",
-                              local_dir=str(raw / "hf"), max_workers=8,
+                              local_dir=str(raw / "hf"), max_workers=cfg.get("hf_workers", 8),
                               allow_patterns=["samples.json", "data/*"])
             return
         except Exception as e:  # noqa: BLE001 - rate limits / transient network

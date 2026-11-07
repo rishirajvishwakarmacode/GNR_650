@@ -234,6 +234,57 @@ def test_resolve_model_missing_gives_clear_error_without_network():
         assert "--stages models" in str(e) and "login node" in str(e)
 
 
+def _fake_hub(snapshot_files, repo_files):
+    """Imitates huggingface_hub 2.x offline snapshot_download: raise
+    IncompleteSnapshotError-like errors for repo files that pass the patterns
+    but are not on disk."""
+    import fnmatch
+
+    def fake(repo_id, local_files_only=False, ignore_patterns=None, **kw):
+        assert local_files_only, "offline lookup must never hit the network"
+        wanted = [f for f in repo_files
+                  if not any(fnmatch.fnmatch(f, p) for p in (ignore_patterns or []))]
+        missing = [f for f in wanted if f not in snapshot_files["names"]]
+        if missing:
+            raise RuntimeError(f"IncompleteSnapshotError: missing {missing}")
+        return snapshot_files["dir"]
+    return fake
+
+
+def test_resolve_model_accepts_snapshots_with_skipped_formats():
+    import huggingface_hub
+    from curation.models import download_ignore_patterns, resolve_model
+    clip_repo = ["config.json", "model.safetensors", "pytorch_model.bin", "tf_model.h5", "flax_model.msgpack"]
+    bin_only_repo = ["config.json", "pytorch_model.bin"]
+    assert "*.bin" in download_ignore_patterns(clip_repo)
+    assert "*.bin" not in download_ignore_patterns(bin_only_repo)
+    real = huggingface_hub.snapshot_download
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            # what the models stage leaves on disk for CLIP / OWLv2 (the case that failed on the cluster)
+            (Path(d) / "config.json").write_text("{}")
+            (Path(d) / "model.safetensors").write_bytes(b"w")
+            huggingface_hub.snapshot_download = _fake_hub({"dir": d, "names": {"config.json", "model.safetensors"}}, clip_repo)
+            assert resolve_model("openai/clip-vit-large-patch14") == d
+        with tempfile.TemporaryDirectory() as d:
+            # repo that only ships .bin: the first (strict) attempt finds no weights, the second succeeds
+            (Path(d) / "config.json").write_text("{}")
+            (Path(d) / "pytorch_model.bin").write_bytes(b"w")
+            huggingface_hub.snapshot_download = _fake_hub({"dir": d, "names": {"config.json", "pytorch_model.bin"}}, bin_only_repo)
+            assert resolve_model("some/bin-only") == d
+        with tempfile.TemporaryDirectory() as d:
+            # weights genuinely missing -> clear error
+            (Path(d) / "config.json").write_text("{}")
+            huggingface_hub.snapshot_download = _fake_hub({"dir": d, "names": {"config.json"}}, clip_repo)
+            try:
+                resolve_model("openai/clip-vit-large-patch14")
+                raise AssertionError("missing weights must fail")
+            except RuntimeError as e:
+                assert "login node" in str(e)
+    finally:
+        huggingface_hub.snapshot_download = real
+
+
 def test_oom_safe_splits_batches():
     calls = []
 

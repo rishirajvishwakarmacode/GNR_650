@@ -117,13 +117,12 @@ def stage_fetch(ctx):
 def stage_models(ctx):
     from huggingface_hub import list_repo_files, snapshot_download
     from .download import http_download
+    from .models import download_ignore_patterns, resolve_model
     c = ctx.cfg
     for repo in (c["detect"]["model"], c["score"]["clip_model"], c["caption"]["model"]):
-        ignore = ["*.msgpack", "*.h5", "*.onnx", "*.ot", "tf_model*", "flax_model*", "*.mlpackage/*"]
-        if any(f.endswith(".safetensors") for f in list_repo_files(repo)):
-            ignore.append("*.bin")  # same weights twice otherwise
         ctx.log.info(f"[models] {repo}")
-        snapshot_download(repo_id=repo, ignore_patterns=ignore)
+        snapshot_download(repo_id=repo, ignore_patterns=download_ignore_patterns(list_repo_files(repo)))
+        ctx.log.info(f"[models] {repo} usable offline at {resolve_model(repo)}")
     if c["score"].get("aesthetic_url"):
         http_download(c["score"]["aesthetic_url"], ctx.model_file("aesthetic_l14_linearMSE.pth"), log=ctx.log.info)
     http_download(c["score"]["sscd_url"], ctx.model_file("sscd_disc_mixup.torchscript.pt"), log=ctx.log.info)

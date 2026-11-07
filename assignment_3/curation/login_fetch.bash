@@ -7,6 +7,10 @@
 #     bash curation/login_fetch.bash 2>&1 | tee logs/curation/login_fetch_$(date +%Y%m%d_%H%M).log
 #
 # Peak RAM is ~4 GB while the COCO instances JSON is parsed once.
+#
+# Optional HF token (higher rate limits for the 20k-file Stanford Dogs mirror):
+#     read -rs HF_TOKEN && export HF_TOKEN    # paste the token; nothing is echoed or saved
+# The token stays in this shell only. Never put it in the config or the repo.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
