@@ -1,0 +1,53 @@
+# Hand-written prompts in the style of the assignment examples. Used by the
+# export stage to check that every content word appears often enough in the
+# training captions. Extend this list (target ~200) before the final run.
+a dog sitting on a bench
+a dog trying to catch a ball while in air
+a dog running down the street
+a dog lying on a sofa
+a puppy sleeping on a blanket
+a golden retriever swimming in a lake
+a black dog running on the beach
+a small white dog sitting on the grass
+a dog jumping over a fence
+a dog catching a frisbee in a park
+a brown dog walking on a leash
+a dog playing with a stick in the snow
+a dog standing in a field of flowers
+two dogs playing together on the grass
+a dog drinking water from a bowl
+a dog wearing a red collar
+a husky running through the snow
+a dog looking out of a car window
+a dog sitting next to a door
+a dog lying on a wooden floor
+a puppy chewing a toy
+a dog running in a park
+a dog sitting in the back of a truck
+a dog walking on a dirt road
+a dog lying under a tree
+a dog standing on a rock near the water
+a fluffy dog sitting on a bed
+a dog carrying a ball in its mouth
+a dog sitting on the sidewalk
+a dog wearing a sweater
+a dog resting on a porch
+a dog running through tall grass
+a german shepherd standing in a yard
+a small dog sitting in a basket
+a dog jumping into a pool
+a dog sitting at the beach at sunset
+a dog playing in the mud
+a dog lying in the sun
+a dog standing in the rain
+a dog walking along a river
+a white puppy sitting on a carpet
+a dog with its tongue out
+a dog sitting in a field
+a dog lying on the grass with a ball
+a dog running toward the camera
+a dog sitting on a chair
+a corgi walking on the sidewalk
+a dog sleeping on a couch
+a dog standing on a hill
+a dog playing tug of war with a rope

@@ -1,0 +1,13 @@
+# Environment for the DATA CURATION pipeline only (not the submission env).
+# No version pins: pip resolves the latest compatible set. The PyPI torch
+# wheels (>= 2.14) are CUDA 13 builds; vllm pins the exact torch it was built
+# against, and setup_env.bash fails if the resolved torch is not CUDA 13.x.
+# Needs an NVIDIA driver >= 580 (CUDA 13).
+vllm
+torch
+transformers
+huggingface_hub
+imagehash
+requests
+numpy
+pillow
