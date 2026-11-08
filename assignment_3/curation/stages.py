@@ -83,15 +83,44 @@ def _reason_key(reason):
 
 def _loader(dataset, batch_size, workers):
     from torch.utils.data import DataLoader
-    return DataLoader(dataset, batch_size=batch_size, shuffle=False,
-                      num_workers=0 if workers <= 1 else min(workers, 16),
-                      collate_fn=_collate_skip_none, persistent_workers=False)
+    n = 0 if workers <= 1 else min(workers, 16)
+    if n:
+        _raise_open_file_limit()
+    return DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=n,
+                      collate_fn=collate_skip_bad, persistent_workers=False)
 
 
-def _collate_skip_none(batch):
-    good = [b for b in batch if b["ok"]]
-    bad = [b["idx"] for b in batch if not b["ok"]]
-    return good, bad
+def collate_skip_bad(items):
+    """Batch the items that loaded, list the indices of those that did not.
+
+    Returns (batch, bad): batch is None or {"idx": [...], key: stacked tensor or
+    list}. Tensors are stacked HERE, in the worker: each tensor sent back from a
+    worker costs one open file descriptor, so per-item tensors (128 images x 2
+    tensors x prefetch x workers) exhausted the 1024-descriptor limit on the
+    cluster ("received 0 items of ancdata")."""
+    import torch
+    good = [b for b in items if b["ok"]]
+    bad = [b["idx"] for b in items if not b["ok"]]
+    if not good:
+        return None, bad
+    batch = {"idx": [b["idx"] for b in good]}
+    for key in good[0]:
+        if key in ("ok", "idx"):
+            continue
+        vals = [b[key] for b in good]
+        batch[key] = torch.stack(vals) if isinstance(vals[0], torch.Tensor) else vals
+    return batch, bad
+
+
+def _raise_open_file_limit():
+    """Lift the soft open-files limit to the hard limit (Linux), for headroom."""
+    try:
+        import resource
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        if hard == resource.RLIM_INFINITY or soft < hard:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (hard if hard != resource.RLIM_INFINITY else 65536, hard))
+    except (ImportError, ValueError, OSError):
+        pass  # Windows, or not permitted: stacking alone keeps descriptor use low
 
 
 # --------------------------------------------------
@@ -210,18 +239,18 @@ def stage_detect(ctx):
         loader = _loader(_DetectDataset(todo, ctx.data_root, c["image_size"]), c["batch_size"], ctx.workers)
         t0, n = time.time(), 0
         with JsonlAppender(partial) as app:
-            for step, (good, bad) in enumerate(loader, 1):
+            for step, (batch, bad) in enumerate(loader, 1):
                 for i in bad:
                     app.write({**todo[i], "status": "load_error"})
-                if not good:
+                n += len(bad)
+                if batch is None:
                     continue
-                px = torch.stack([g["px"] for g in good])
-                sizes = [g["size"] for g in good]
+                px, sizes = batch["px"], batch["size"]
                 dets = oom_safe(lambda s, e: detector(px[s:e], sizes[s:e], c["score_threshold"], c["nms_iou"]),
-                                len(good), log=ctx.log.info)
-                for g, d in zip(good, dets):
-                    app.write({**todo[g["idx"]], "dets": d, "status": "ok"})
-                n += len(good) + len(bad)
+                                len(sizes), log=ctx.log.info)
+                for i, d in zip(batch["idx"], dets):
+                    app.write({**todo[i], "dets": d, "status": "ok"})
+                n += len(sizes)
                 if step % 100 == 0:
                     ctx.log.info(f"[detect] {n}/{len(todo)} ({n / (time.time() - t0):.1f} img/s)")
         done = {r["id"]: r for r in read_jsonl(partial)}
@@ -281,21 +310,20 @@ def stage_score(ctx):
     scorer = ctx.factories.get("scorer", default_scorer)(ctx)
     sscd = ctx.factories.get("sscd", default_sscd)(ctx)
     clip_emb, sscd_emb, ids, out = [], [], [], []
-    for good, bad in _loader(_CropDataset(rows, ctx.work), c["batch_size"], ctx.workers):
+    for batch, bad in _loader(_CropDataset(rows, ctx.work), c["batch_size"], ctx.workers):
         for i in bad:
             out.append({**rows[i], "status": "load_error"})
-        if not good:
+        if batch is None:
             continue
-        cpx = torch.stack([g["clip"] for g in good])
-        spx = torch.stack([g["sscd"] for g in good])
+        cpx, spx = batch["clip"], batch["sscd"]
 
         def run(s, e):
             emb, p, style, aes = scorer.score_images(cpx[s:e])
             se = sscd(spx[s:e])
             return [(emb[k].cpu(), p[k].item(), style[k], None if aes is None else aes[k].item(), se[k].cpu())
                     for k in range(e - s)]
-        for g, (emb, p, style, aes, se) in zip(good, oom_safe(run, len(good), log=ctx.log.info)):
-            r = {**rows[g["idx"]], "p_photo": round(p, 4), "style": style,
+        for i, (emb, p, style, aes, se) in zip(batch["idx"], oom_safe(run, len(batch["idx"]), log=ctx.log.info)):
+            r = {**rows[i], "p_photo": round(p, 4), "style": style,
                  "aesthetic": None if aes is None else round(aes, 3), "status": "ok"}
             out.append(r)
             ids.append(r["id"])
@@ -391,13 +419,14 @@ def stage_caption(ctx):
         with JsonlAppender(partial) as app:
             for s in range(0, len(todo), c["chunk_size"]):
                 chunk = todo[s:s + c["chunk_size"]]
-                good = []
-                for g, bad in _loader(_CaptionDataset(chunk, ctx.data_root, c["image_size"]), 32, ctx.workers):
-                    good.extend(g)
+                good = []  # (index in chunk, PIL image)
+                for batch, bad in _loader(_CaptionDataset(chunk, ctx.data_root, c["image_size"]), 32, ctx.workers):
+                    if batch is not None:
+                        good.extend(zip(batch["idx"], batch["img"]))
                     for i in bad:
                         app.write({"id": chunk[i]["id"], "status": "load_error"})
-                prompts = [build_prompt(chunk[b["idx"]].get("breed"), c["use_breed_hint"]) for b in good]
-                items = [(b["img"], p) for b, p in zip(good, prompts)]
+                prompts = [build_prompt(chunk[i].get("breed"), c["use_breed_hint"]) for i, _ in good]
+                items = [(img, p) for (_, img), p in zip(good, prompts)]
                 texts = backend.generate(items)
                 parsed = [parse_caption_json(t) for t in texts]
                 retry = [k for k, p in enumerate(parsed) if p is None]
@@ -410,8 +439,8 @@ def stage_caption(ctx):
                     sample = texts[retry[0]][:500] if retry else ""
                     raise RuntimeError(f"[caption] {n_fail}/{len(good)} outputs unparseable in one chunk; "
                                        f"systemic problem (prompt/model). Example output: {sample!r}")
-                for b, p, raw in zip(good, parsed, texts):
-                    r = chunk[b["idx"]]
+                for (i, _), p, raw in zip(good, parsed, texts):
+                    r = chunk[i]
                     if p is None:
                         app.write({"id": r["id"], "status": "caption_failed", "raw": raw[:300]})
                         continue

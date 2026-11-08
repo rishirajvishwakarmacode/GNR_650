@@ -7,7 +7,7 @@
   "min_free_disk_gb": 80,
 
   "sources": {
-    "stanford_dogs": {"enabled": true},
+    "stanford_dogs": {"enabled": true, "use_official": false, "hf_workers": 8},
     "tsinghua_dogs": {"enabled": true},
     "oxford_pets": {"enabled": true},
     "coco": {"enabled": true, "splits": ["train2017", "val2017"], "download_workers": 16}

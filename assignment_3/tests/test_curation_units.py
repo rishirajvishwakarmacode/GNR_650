@@ -285,6 +285,43 @@ def test_resolve_model_accepts_snapshots_with_skipped_formats():
         huggingface_hub.snapshot_download = real
 
 
+def test_collate_stacks_tensors_and_lists_bad_items():
+    from curation.stages import collate_skip_bad
+    items = [{"ok": True, "idx": 0, "a": torch.zeros(3, 4), "size": (5, 6)},
+             {"ok": False, "idx": 1},
+             {"ok": True, "idx": 2, "a": torch.ones(3, 4), "size": (7, 8)}]
+    batch, bad = collate_skip_bad(items)
+    assert bad == [1] and batch["idx"] == [0, 2]
+    assert isinstance(batch["a"], torch.Tensor) and batch["a"].shape == (2, 3, 4), "one tensor per batch"
+    assert batch["size"] == [(5, 6), (7, 8)]
+    assert collate_skip_bad([{"ok": False, "idx": 4}]) == (None, [4])
+
+
+class _TwoTensorDS:
+    """Same shape of output as the score stage: two image tensors per item."""
+
+    def __len__(self):
+        return 600
+
+    def __getitem__(self, i):
+        if i % 97 == 0:
+            return {"ok": False, "idx": i}
+        return {"ok": True, "idx": i, "clip": torch.full((3, 32, 32), float(i)),
+                "sscd": torch.full((3, 40, 40), float(i))}
+
+
+def test_multiworker_loader_score_stage_shape():
+    from curation.stages import _loader
+    seen, bad_all = [], []
+    for batch, bad in _loader(_TwoTensorDS(), 128, workers=4):
+        bad_all += bad
+        if batch is not None:
+            assert batch["clip"].shape[0] == len(batch["idx"])
+            assert all(batch["clip"][k, 0, 0, 0].item() == i for k, i in enumerate(batch["idx"]))
+            seen += batch["idx"]
+    assert sorted(seen + bad_all) == list(range(600)) and len(bad_all) == 7
+
+
 def test_oom_safe_splits_batches():
     calls = []
 
