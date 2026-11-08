@@ -49,7 +49,7 @@
     "batch_size": 128
   },
 
-  "select": {"min_p_photo": 0.5, "aesthetic_drop_pct": 10, "blur_drop_pct": 5, "sscd_threshold": 0.75},
+  "select": {"max_nonphoto_prob": 0.5, "aesthetic_drop_pct": 10, "blur_drop_pct": 5, "sscd_threshold": 0.75},
 
   "caption": {
     "backend": "vllm",
@@ -68,6 +68,7 @@
   "export": {
     "val_frac": 0.08,
     "min_word_freq": 5,
+    "coverage_min_freq": 100,
     "coco_caption_min_crop_frac": 0.6,
     "prompts_file": "prompts/ta_style_prompts.txt"
   }

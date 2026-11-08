@@ -74,7 +74,7 @@ def _split_status(ctx, stage, rows):
 
 def _keep_debug(r):
     return {k: r[k] for k in ("dup_of", "dog_score", "dog_area_frac", "cut_frac", "person_frac",
-                              "p_photo", "aesthetic", "blur", "raw") if k in r}
+                              "p_photo", "style", "nonphoto_prob", "aesthetic", "blur", "raw") if k in r}
 
 
 def _reason_key(reason):
@@ -318,12 +318,12 @@ def stage_score(ctx):
         cpx, spx = batch["clip"], batch["sscd"]
 
         def run(s, e):
-            emb, p, style, aes = scorer.score_images(cpx[s:e])
+            emb, p, style, nonphoto, aes = scorer.score_images(cpx[s:e])
             se = sscd(spx[s:e])
-            return [(emb[k].cpu(), p[k].item(), style[k], None if aes is None else aes[k].item(), se[k].cpu())
-                    for k in range(e - s)]
-        for i, (emb, p, style, aes, se) in zip(batch["idx"], oom_safe(run, len(batch["idx"]), log=ctx.log.info)):
-            r = {**rows[i], "p_photo": round(p, 4), "style": style,
+            return [(emb[k].cpu(), p[k].item(), style[k], nonphoto[k].item(),
+                     None if aes is None else aes[k].item(), se[k].cpu()) for k in range(e - s)]
+        for i, (emb, p, style, nonphoto, aes, se) in zip(batch["idx"], oom_safe(run, len(batch["idx"]), log=ctx.log.info)):
+            r = {**rows[i], "p_photo": round(p, 4), "style": style, "nonphoto_prob": round(nonphoto, 4),
                  "aesthetic": None if aes is None else round(aes, 3), "status": "ok"}
             out.append(r)
             ids.append(r["id"])
@@ -352,9 +352,10 @@ def stage_select(ctx):
     aes = [r["aesthetic"] for r in rows if r.get("aesthetic") is not None]
     aes_thr = float(np.percentile(aes, c["aesthetic_drop_pct"])) if aes else None
     blur_thr = float(np.percentile([r["blur"] for r in rows], c["blur_drop_pct"])) if rows else 0.0
-    ctx.log.info(f"[select] thresholds: p_photo>={c['min_p_photo']}, aesthetic>={aes_thr}, blur>={blur_thr:.1f}")
+    ctx.log.info(f"[select] thresholds: non-photo label wins with p<{c['max_nonphoto_prob']}, "
+                 f"aesthetic>={aes_thr}, blur>={blur_thr:.1f}")
     for r in rows:
-        if r["p_photo"] < c["min_p_photo"]:
+        if r["nonphoto_prob"] >= c["max_nonphoto_prob"]:
             r["status"] = "not_photo"
         elif aes_thr is not None and r["aesthetic"] < aes_thr:
             r["status"] = "low_aesthetic"
@@ -518,6 +519,13 @@ def stage_export(ctx):
                      "scores": {k: r.get(k) for k in ("dog_score", "dog_area_frac", "p_photo", "aesthetic", "blur")},
                      "n_dogs_detected": r.get("n_dogs")})
     write_jsonl_atomic(out_dir / "metadata.jsonl", meta)
+    # a re-export after changed filters must not leave images of dropped items behind
+    keep = {Path(m["file"]).name for m in meta}
+    stale = [p for p in img_dir.glob("*.png") if p.name not in keep]
+    for p in stale:
+        p.unlink()
+    if stale:
+        ctx.log.info(f"[export] removed {len(stale)} images of items no longer in the dataset")
     for split in ("train", "val"):
         write_jsonl_atomic(out_dir / f"{split}.jsonl", [m for m in meta if m["split"] == split])
 
@@ -525,7 +533,8 @@ def stage_export(ctx):
     prompts_file = Path(__file__).resolve().parent.parent / c["prompts_file"]
     prompts = [p.strip() for p in prompts_file.read_text(encoding="utf-8").splitlines()
                if p.strip() and not p.startswith("#")] if prompts_file.exists() else []
-    coverage = prompt_coverage(prompts, vocab, c["min_word_freq"])
+    # a word seen 5 times is not learnable; flag prompt words in < coverage_min_freq captions
+    coverage = prompt_coverage(prompts, vocab, c.get("coverage_min_freq", c["min_word_freq"]))
     stats = {
         "name": ctx.cfg["name"],
         "n_images": len(meta),

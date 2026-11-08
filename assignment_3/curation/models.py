@@ -185,17 +185,22 @@ class AestheticHead(torch.nn.Module):
         return self.layers(x)
 
 
-STYLE_PROMPTS = {
-    "photo": "a photo of a dog",
-    "drawing": "a drawing of a dog",
-    "cartoon": "a cartoon of a dog",
-    "painting": "a painting of a dog",
-    "render": "a 3D render of a dog",
-    "toy": "a toy dog or stuffed animal",
-    "statue": "a statue of a dog",
-    "text": "an image with large text or a watermark",
-    "collage": "a collage of several photos",
-}
+# Zero-shot style labels: (name, is_photo, prompt). Several photo prompts, so a
+# real photo is not out-voted when probability spreads over many labels.
+# No "toy dog" label: "toy" is a breed group, and that label rejected 8.9k real
+# photos of toy poodles, bichons, pomeranians in the first full run.
+STYLE_PROMPTS = [
+    ("photo", True, "a photo of a dog"),
+    ("photo_small", True, "a photo of a small fluffy dog"),
+    ("photo_scene", True, "a photo of a dog in a room or outdoors"),
+    ("drawing", False, "a pencil drawing of a dog"),
+    ("cartoon", False, "a cartoon illustration of a dog"),
+    ("painting", False, "an oil painting of a dog"),
+    ("render", False, "a 3D computer render of a dog"),
+    ("statue", False, "a stone or metal statue of a dog"),
+    ("text", False, "an image with large text or a watermark"),
+    ("collage", False, "a collage of several photos"),
+]
 
 
 def pooled_features(out):
@@ -215,8 +220,9 @@ class ClipScorer:
             head = AestheticHead()
             head.load_state_dict(torch.load(aesthetic_path, map_location="cpu"), strict=True)
             self.aesthetic = head.to(device).eval()
-        self.style_names = list(STYLE_PROMPTS)
-        self.style_emb = self.embed_text(list(STYLE_PROMPTS.values()))
+        self.style_names = [n for n, _, _ in STYLE_PROMPTS]
+        self.style_is_photo = torch.tensor([p for _, p, _ in STYLE_PROMPTS], device=device)
+        self.style_emb = self.embed_text([t for _, _, t in STYLE_PROMPTS])
 
     @torch.no_grad()
     def embed_text(self, texts):
@@ -231,13 +237,17 @@ class ClipScorer:
 
     @torch.no_grad()
     def score_images(self, pixel_values):
-        """-> (image embeddings (B, 768), p_photo (B,), style argmax names, aesthetic (B,) or None)"""
+        """-> (image embeddings (B, 768), p_photo (B,) summed over photo labels,
+        winning label names, nonphoto_prob (B,) = winning prob if a non-photo
+        label wins else 0, aesthetic (B,) or None)"""
         emb = self.embed_images(pixel_values)
         probs = (100.0 * emb @ self.style_emb.T).softmax(-1)
-        p_photo = probs[:, self.style_names.index("photo")]
-        style = [self.style_names[i] for i in probs.argmax(-1).tolist()]
+        p_photo = (probs * self.style_is_photo).sum(-1)
+        top_p, top_i = probs.max(-1)
+        style = [self.style_names[i] for i in top_i.tolist()]
+        nonphoto_prob = torch.where(self.style_is_photo[top_i], torch.zeros_like(top_p), top_p)
         aes = self.aesthetic(emb).squeeze(-1) if self.aesthetic is not None else None
-        return emb, p_photo, style, aes
+        return emb, p_photo, style, nonphoto_prob, aes
 
 
 def load_sscd(torchscript_path, device):

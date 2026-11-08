@@ -322,6 +322,37 @@ def test_multiworker_loader_score_stage_shape():
     assert sorted(seen + bad_all) == list(range(600)) and len(bad_all) == 7
 
 
+def test_style_labels_have_no_toy_and_several_photo_prompts():
+    from curation.models import STYLE_PROMPTS
+    assert not any("toy" in text.lower() for _, _, text in STYLE_PROMPTS), "'toy' is a breed group"
+    assert sum(is_photo for _, is_photo, _ in STYLE_PROMPTS) >= 2
+    assert len({n for n, _, _ in STYLE_PROMPTS}) == len(STYLE_PROMPTS)
+
+
+def test_select_rejects_only_confident_non_photo_labels():
+    from curation.common import read_jsonl, write_jsonl_atomic
+    from curation.run import build_ctx
+    from curation.stages import run_stages
+    with tempfile.TemporaryDirectory() as d:
+        cfg = make_config(d)
+        cfg["select"].update(aesthetic_drop_pct=0, blur_drop_pct=0)
+        ctx = build_ctx(cfg, work_dir=Path(d) / "work")
+        base = {"source": "x", "aesthetic": 5.0, "blur": 100.0, "dog_score": 0.8, "status": "ok"}
+        rows = [
+            {**base, "id": "photo_low_p", "style": "photo_small", "p_photo": 0.30, "nonphoto_prob": 0.0},
+            {**base, "id": "drawing_sure", "style": "drawing", "p_photo": 0.10, "nonphoto_prob": 0.70},
+            {**base, "id": "drawing_unsure", "style": "drawing", "p_photo": 0.35, "nonphoto_prob": 0.40},
+        ]
+        write_jsonl_atomic(ctx.manifest("50_score"), rows)
+        (ctx.work / "emb").mkdir(parents=True)
+        (ctx.work / "emb" / "ids.json").write_text(json.dumps([r["id"] for r in rows]))
+        np.save(ctx.work / "emb" / "sscd.npy", np.eye(3, 512, dtype=np.float16))
+        run_stages(ctx, ["select"])
+        kept = {r["id"] for r in read_jsonl(ctx.manifest("60_select"))}
+        assert kept == {"photo_low_p", "drawing_unsure"}, kept
+        assert {r["id"]: r["reason"] for r in read_jsonl(ctx.rejects("select"))} == {"drawing_sure": "not_photo"}
+
+
 def test_oom_safe_splits_batches():
     calls = []
 

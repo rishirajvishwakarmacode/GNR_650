@@ -80,6 +80,36 @@ def test_sscd_catches_near_duplicate_when_phash_disabled():
         assert ("select", "duplicate_sscd") in {(s, r) for s, _, r in rejected}, rejected
 
 
+def test_rescore_then_resume_captions_only_new_images():
+    """The cluster fix sequence: filters loosened -> `--stages score,select --force`,
+    then caption,caption_score,export WITHOUT --force. Only newly admitted images
+    may be captioned, and the re-export removes images of dropped items."""
+    with tempfile.TemporaryDirectory() as d:
+        exp = build_fake_sources(d)
+        cfg = make_config(d)
+        cfg["select"]["aesthetic_drop_pct"] = 50          # strict first run
+        first = FakeCaptioner()
+        ctx = _ctx(d, fake_factories(first), cfg=cfg)
+        run_stages(ctx, PROCESS)
+        n_first = len(read_jsonl(ctx.manifest("60_select")))
+        assert first.items_seen == n_first
+        stale = ctx.dataset_dir / "images" / "not_in_dataset.png"
+        stale.write_bytes(b"x")
+
+        cfg2 = make_config(d)
+        cfg2["select"]["aesthetic_drop_pct"] = 0          # loosened filter
+        run_stages(_ctx(d, fake_factories(), cfg=cfg2, force=True), ["score", "select"])
+        second = FakeCaptioner()
+        ctx2 = _ctx(d, fake_factories(second), cfg=cfg2)
+        run_stages(ctx2, ["caption", "caption_score", "export"])
+        n_second = len(read_jsonl(ctx2.manifest("60_select")))
+        assert n_second > n_first
+        assert second.items_seen == n_second - n_first, "already-captioned images must not be redone"
+        assert not stale.exists(), "re-export must remove stale images"
+        final, _ = _accounting(ctx2, exp["n_candidates"])
+        assert len(list((ctx2.dataset_dir / "images").glob("*.png"))) == len(final)
+
+
 def test_caption_crash_resumes_without_redoing_work():
     with tempfile.TemporaryDirectory() as d:
         exp = build_fake_sources(d)

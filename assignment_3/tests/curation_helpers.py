@@ -118,7 +118,7 @@ class FakeScorer:
         pooled = t.nn.functional.adaptive_avg_pool2d(px.float(), 4).flatten(1)
         emb = t.nn.functional.normalize(t.cat([pooled, t.zeros(len(px), 768 - pooled.shape[1])], 1), dim=-1)
         aes = 5.0 + px.float().mean(dim=(1, 2, 3))
-        return emb, t.full((len(px),), 0.9), ["photo"] * len(px), aes
+        return emb, t.full((len(px),), 0.9), ["photo"] * len(px), t.zeros(len(px)), aes
 
     def embed_text(self, texts):
         seeds = [int(hashlib.md5(s.encode()).hexdigest()[:8], 16) for s in texts]
