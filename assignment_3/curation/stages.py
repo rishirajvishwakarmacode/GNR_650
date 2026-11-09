@@ -47,6 +47,7 @@ class Ctx:
     limit: int | None = None
     force: bool = False
     factories: dict = field(default_factory=dict)
+    only_sources: list | None = None  # fetch: restrict to these sources
 
     def manifest(self, name):
         return self.work / "manifests" / f"{name}.jsonl"
@@ -131,7 +132,7 @@ def stage_fetch(ctx):
     failed = []
     for name, (fetch_fn, _) in SOURCES.items():
         scfg = ctx.cfg["sources"].get(name, {})
-        if not scfg.get("enabled", False):
+        if not scfg.get("enabled", False) or (ctx.only_sources and name not in ctx.only_sources):
             continue
         ctx.log.info(f"[fetch] {name}")
         try:

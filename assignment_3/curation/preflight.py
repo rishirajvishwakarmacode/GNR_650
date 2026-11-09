@@ -98,6 +98,9 @@ def c_network(cfg):
             "huggingface.co": f"https://huggingface.co/{cfg['caption']['model']}/resolve/main/config.json"}
     if cfg["sources"].get("stanford_dogs", {}).get("use_official"):
         urls["stanford_dogs(official)"] = sources.STANFORD_OFFICIAL
+    if cfg["sources"].get("open_images", {}).get("enabled"):
+        urls["open_images annotations"] = sources.OI_FILES["validation"][0]
+        urls["open_images image bucket"] = sources.OI_IMAGE_URL.format(split="validation", image_id="0007cebe1b2ba653")
     for name, url in urls.items():
         critical = not name.startswith("stanford_dogs(official)")  # HF mirror is the fallback
 

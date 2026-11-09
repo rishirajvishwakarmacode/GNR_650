@@ -95,7 +95,7 @@ def load_config(path):
     return cfg
 
 
-def build_ctx(cfg, work_dir=None, limit=None, force=False, factories=None):
+def build_ctx(cfg, work_dir=None, limit=None, force=False, factories=None, only_sources=None):
     from .common import Logger
     from .stages import Ctx
     data_root = Path(cfg["data_root"])
@@ -103,7 +103,7 @@ def build_ctx(cfg, work_dir=None, limit=None, force=False, factories=None):
     dataset_dir = work / "dataset" if work_dir else data_root / "dataset" / cfg["name"]
     log = Logger(work / "logs" / f"curation_{time.strftime('%Y%m%d_%H%M%S')}.log")
     return Ctx(cfg=cfg, data_root=data_root, work=work, dataset_dir=dataset_dir, log=log,
-               limit=limit, force=force, factories=factories or {})
+               limit=limit, force=force, factories=factories or {}, only_sources=only_sources)
 
 
 def main(argv=None):
@@ -113,7 +113,9 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=None, help="max images per source (smoke runs)")
     ap.add_argument("--work-dir", default=None, help="override work dir (smoke runs); dataset goes inside it")
     ap.add_argument("--force", action="store_true", help="rerun stages even if up to date")
+    ap.add_argument("--sources", default=None, help="fetch only these sources (comma list), e.g. open_images")
     args = ap.parse_args(argv)
+    only_sources = [s.strip() for s in args.sources.split(",")] if args.sources else None
 
     cfg = load_config(args.config)
     # HF cache on the big shared disk and offline mode, both set before
@@ -121,9 +123,14 @@ def main(argv=None):
     apply_hf_home(cfg)
     from .stages import STAGE_NAMES
     names = parse_stages(args.stages, STAGE_NAMES)
+    if only_sources:
+        from .sources import SOURCES
+        unknown = [s for s in only_sources if s not in SOURCES]
+        if unknown:
+            raise SystemExit(f"unknown source(s) {unknown}; known: {list(SOURCES)}")
     apply_offline_env(names)
     from .stages import run_stages
-    ctx = build_ctx(cfg, args.work_dir, args.limit, args.force)
+    ctx = build_ctx(cfg, args.work_dir, args.limit, args.force, only_sources=only_sources)
     ctx.log.info(f"config={args.config} stages={names} limit={args.limit} work={ctx.work} "
                  f"HF_HOME={os.environ.get('HF_HOME')} HF_HUB_OFFLINE={os.environ.get('HF_HUB_OFFLINE', '0')}")
     (ctx.work / "config_used.json").parent.mkdir(parents=True, exist_ok=True)

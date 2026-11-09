@@ -44,10 +44,49 @@ def test_enumerate_sources_layouts_breeds_and_limit():
         assert {r["breed"] for r in by["tsinghua_dogs"]} == {"shiba dog"}
         assert all(r["breed"] == "beagle" for r in by["oxford_pets"]), "cat files must be excluded"
         assert all(len(r["human_captions"]) == 2 for r in by["coco"])
+        assert len(by["open_images"]) == 2, "index entries whose image never downloaded are skipped"
+        assert all("CC BY 2.0" in r["license"] and "someone" in r["license"] for r in by["open_images"])
         assert all(not Path(r["path"]).is_absolute() for r in rows), "paths are relative to data_root"
         lim = enumerate_all(Path(d), cfg["sources"], limit=2, seed=0)
         assert all(sum(r["source"] == s for r in lim) <= 2 for s in by)
         assert [r["id"] for r in lim] == [r["id"] for r in enumerate_all(Path(d), cfg["sources"], limit=2, seed=0)]
+
+
+def test_open_images_index_keeps_real_upright_dogs():
+    from curation.sources import OI_DOG, build_open_images_index
+    with tempfile.TemporaryDirectory() as d:
+        bbox = Path(d) / "bbox.csv"
+        bbox.write_text(
+            "ImageID,Source,LabelName,Confidence,XMin,XMax,YMin,YMax,IsOccluded,IsTruncated,IsGroupOf,IsDepiction,IsInside\n"
+            f"dog_real,x,{OI_DOG},1,0,1,0,1,0,0,0,0,0\n"
+            f"dog_real,x,{OI_DOG},1,0,1,0,1,0,0,0,0,0\n"          # second box, same image
+            f"dog_drawing,x,{OI_DOG},1,0,1,0,1,0,0,0,1,0\n"       # depiction only
+            f"dog_mixed,x,{OI_DOG},1,0,1,0,1,0,0,0,1,0\n"
+            f"dog_mixed,x,{OI_DOG},1,0,1,0,1,0,0,0,0,0\n"         # one real dog box -> keep
+            "cat_only,x,/m/01yrx,1,0,1,0,1,0,0,0,0,0\n"
+            f"dog_rotated,x,{OI_DOG},1,0,1,0,1,0,0,0,0,0\n"
+            f"dog_no_rot,x,{OI_DOG},1,0,1,0,1,0,0,0,0,0\n", encoding="utf-8")
+        meta = Path(d) / "meta.csv"
+        hdr = "ImageID,Subset,OriginalURL,OriginalLandingURL,License,AuthorProfileURL,Author,Title,OriginalSize,OriginalMD5,Thumbnail300KURL,Rotation\n"
+        line = "{},train,u,land,https://creativecommons.org/licenses/by/2.0/,a,Ann é,t,1,m,th,{}\n"
+        meta.write_text(hdr + "".join(line.format(i, r) for i, r in [
+            ("dog_real", "0.0"), ("dog_drawing", "0.0"), ("dog_mixed", "0.0"), ("cat_only", "0.0"),
+            ("dog_rotated", "90.0"), ("dog_no_rot", "")]), encoding="utf-8")
+        idx = build_open_images_index(bbox, meta, "train")
+        assert sorted(e["image_id"] for e in idx) == ["dog_mixed", "dog_no_rot", "dog_real"], idx
+        assert idx[0]["split"] == "train" and idx[0]["author"] == "Ann é"
+
+
+def test_shrink_image_caps_longest_side():
+    from curation.sources import shrink_image
+    with tempfile.TemporaryDirectory() as d:
+        rand_image(2048, 1536, seed=3).save(Path(d) / "big.jpg")
+        shrink_image(Path(d) / "big.jpg", Path(d) / "out" / "small.jpg", 1024)
+        assert Image.open(Path(d) / "out" / "small.jpg").size == (1024, 768)
+        rand_image(500, 400, seed=4).save(Path(d) / "s.jpg")
+        shrink_image(Path(d) / "s.jpg", Path(d) / "s2.jpg", 1024)
+        assert Image.open(Path(d) / "s2.jpg").size == (500, 400), "small images are not upscaled"
+        assert not list(Path(d).rglob("*.tmp"))
 
 
 def test_enumerate_handles_missing_sources():

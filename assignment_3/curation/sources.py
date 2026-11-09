@@ -191,11 +191,110 @@ def enumerate_coco(data_root, cfg):
                           captions=e["captions"], extra={"coco_image_id": e["image_id"]})
 
 
+# --------------------------------------------------
+# Open Images V7: real-world photos with a (non-depiction) Dog box. Adds the
+# action/scene variety the breed datasets lack. Images are CC BY 2.0.
+# --------------------------------------------------
+OI_DOG = "/m/0bt9lr"
+OI_BASE = "https://storage.googleapis.com/openimages"
+OI_FILES = {  # split -> (bbox annotations, image metadata with licence/author/rotation)
+    "train": (f"{OI_BASE}/v6/oidv6-train-annotations-bbox.csv",
+              f"{OI_BASE}/2018_04/train/train-images-boxable-with-rotation.csv"),
+    "validation": (f"{OI_BASE}/v5/validation-annotations-bbox.csv",
+                   f"{OI_BASE}/2018_04/validation/validation-images-with-rotation.csv"),
+    "test": (f"{OI_BASE}/v5/test-annotations-bbox.csv",
+             f"{OI_BASE}/2018_04/test/test-images-with-rotation.csv"),
+}
+OI_IMAGE_URL = "https://open-images-dataset.s3.amazonaws.com/{split}/{image_id}.jpg"
+
+
+def fetch_open_images(data_root, cfg, log):
+    raw = Path(data_root) / "raw" / "open_images"
+    splits = cfg.get("splits", ["train", "validation", "test"])
+    for split in splits:
+        for url in OI_FILES[split]:
+            http_download(url, raw / "annotations" / url.rsplit("/", 1)[1], log=log)
+    index_path = raw / "dog_index.json"
+    if not index_path.exists():
+        index = []
+        for split in splits:
+            bbox_url, meta_url = OI_FILES[split]
+            part = build_open_images_index(raw / "annotations" / bbox_url.rsplit("/", 1)[1],
+                                           raw / "annotations" / meta_url.rsplit("/", 1)[1], split)
+            log(f"[open_images] {split}: {len(part)} dog images")
+            index += part
+        if cfg.get("max_images"):
+            index = random.Random(0).sample(index, min(cfg["max_images"], len(index)))
+        index_path.write_text(json.dumps(index), encoding="utf-8")
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    items = [(OI_IMAGE_URL.format(split=e["split"], image_id=e["image_id"]),
+              raw / "images" / e["split"] / f"{e['image_id']}.jpg") for e in index]
+    log(f"[open_images] {len(items)} dog images to fetch (shrunk to <= {cfg.get('max_side', 1024)} px)")
+    failures = download_many(items, workers=cfg.get("download_workers", 32), log=log,
+                             post=lambda src, dst: shrink_image(src, dst, cfg.get("max_side", 1024)))
+    if failures:
+        log(f"[open_images] {len(failures)} images failed (skipped), e.g. {failures[:2]}")
+
+
+def build_open_images_index(bbox_csv, meta_csv, split):
+    """Stream the (2.3 GB for train) annotation CSV: images with at least one Dog
+    box that is not a depiction (drawing/toy/statue). Then drop images whose
+    metadata says they need rotating to be upright."""
+    import csv
+    ids = set()
+    with open(bbox_csv, newline="", encoding="utf-8") as f:
+        rd = csv.reader(f)
+        h = next(rd)
+        i_id, i_lab, i_dep = h.index("ImageID"), h.index("LabelName"), h.index("IsDepiction")
+        for row in rd:
+            if row[i_lab] == OI_DOG and row[i_dep] != "1":
+                ids.add(row[i_id])
+    index = []
+    with open(meta_csv, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["ImageID"] not in ids:
+                continue
+            if row.get("Rotation", "") not in ("", "0", "0.0"):
+                continue
+            index.append({"split": split, "image_id": row["ImageID"], "license": row.get("License", ""),
+                          "author": row.get("Author", ""), "landing_url": row.get("OriginalLandingURL", "")})
+    return index
+
+
+def shrink_image(src, dst, max_side):
+    """Downloaded full-size photo -> JPEG with longest side <= max_side, EXIF
+    orientation applied. Written to a temp name first so a crash never leaves a
+    truncated file that would look finished."""
+    from PIL import Image
+    from .common import load_rgb
+    img = load_rgb(src)
+    if max(img.size) > max_side:
+        img.thumbnail((max_side, max_side), Image.LANCZOS)
+    tmp = Path(dst).with_name(Path(dst).name + ".tmp")
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
+    img.save(tmp, format="JPEG", quality=95)
+    tmp.replace(dst)
+
+
+def enumerate_open_images(data_root, cfg):
+    raw = Path(data_root) / "raw" / "open_images"
+    index_path = raw / "dog_index.json"
+    if not index_path.exists():
+        return
+    for e in json.loads(index_path.read_text(encoding="utf-8")):
+        p = raw / "images" / e["split"] / f"{e['image_id']}.jpg"
+        if p.exists():
+            yield _record("open_images", data_root, p, breed=None,
+                          license=f"CC BY 2.0 ({e['license']}); author: {e['author']}",
+                          extra={"oi_image_id": e["image_id"], "landing_url": e["landing_url"]})
+
+
 SOURCES = {
     "stanford_dogs": (fetch_stanford, enumerate_stanford),
     "tsinghua_dogs": (fetch_tsinghua, enumerate_tsinghua),
     "oxford_pets": (fetch_oxford, enumerate_oxford),
     "coco": (fetch_coco, enumerate_coco),
+    "open_images": (fetch_open_images, enumerate_open_images),
 }
 
 

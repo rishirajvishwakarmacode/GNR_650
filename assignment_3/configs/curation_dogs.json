@@ -10,7 +10,8 @@
     "stanford_dogs": {"enabled": true, "use_official": false, "hf_workers": 8},
     "tsinghua_dogs": {"enabled": true},
     "oxford_pets": {"enabled": true},
-    "coco": {"enabled": true, "splits": ["train2017", "val2017"], "download_workers": 16}
+    "coco": {"enabled": true, "splits": ["train2017", "val2017"], "download_workers": 16},
+    "open_images": {"enabled": true, "splits": ["train", "validation", "test"], "download_workers": 32, "max_side": 1024, "max_images": null}
   },
 
   "ingest": {"min_short_side": 160, "max_aspect": 2.5, "gray_tol": 3.0},

@@ -9,7 +9,7 @@ none of them is part of the generator.
 
 | # | Stage | Where | What it does | Output |
 |---|---|---|---|---|
-| 0 | `fetch` | internet | Downloads Stanford Dogs (official server, else HF mirror `Voxel51/StanfordDogs`), Tsinghua Dogs low-res, Oxford-IIIT Pet (dog breeds only), COCO 2017 images containing a dog (+5 human captions each). Resumable. | `data_root/raw/` |
+| 0 | `fetch` | internet | Downloads Stanford Dogs (HF mirror `Voxel51/StanfordDogs`; the official server returns 503), Tsinghua Dogs low-res, Oxford-IIIT Pet (dog breeds only), COCO 2017 images containing a dog (+5 human captions each), and Open Images V7 images with a non-depiction Dog box (CC BY 2.0, shrunk to ≤1024 px on download, rotated images skipped). Resumable; `--sources a,b` fetches only those. | `data_root/raw/` |
 | 0 | `models` | internet | Caches OWLv2, CLIP ViT-L/14, Qwen2.5-VL-7B in `hf_home`; downloads the LAION aesthetic head and SSCD weights. | `hf_home/`, `data_root/models/` |
 | 1 | `ingest` | CPU | Opens every image (EXIF-rotated), drops corrupt / short side < 160 / aspect > 2.5 / grayscale; md5 + pHash. | `10_ingest` |
 | 2 | `dedup_hash` | CPU | Exact (md5) and perceptual (pHash Hamming ≤ 4) duplicates; keeps the highest resolution. | `20_dedup` |
@@ -44,6 +44,20 @@ bash curation/login_fetch.bash               # preflight --network, fetch, model
 sbatch jobs/curate_smoke.sh                  # whole chain on 40 images/source, real models
 sbatch jobs/curate_full.sh                   # full run; resubmit if killed (finished stages skip, detect/caption resume)
 ```
+
+Adding a source to an existing dataset (e.g. Open Images):
+
+```bash
+# login node
+python -m curation.preflight --config configs/curation_dogs.json --network
+python -m curation.run --config configs/curation_dogs.json --stages fetch --sources open_images
+python -m curation.preflight --config configs/curation_dogs.json --cached
+# SLURM: forces only `ingest`; detect/caption process only the new images
+sbatch jobs/curate_add_source.sh
+```
+
+Changing a filter after a full run: `sbatch jobs/curate_rescore.sh` (forces
+score/select only; captions resume, so only newly admitted images are captioned).
 
 How the offline jobs avoid the network:
 - `curation.run` sets `HF_HUB_OFFLINE`, `TRANSFORMERS_OFFLINE`, `VLLM_NO_USAGE_STATS`,

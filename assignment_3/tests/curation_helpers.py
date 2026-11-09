@@ -85,7 +85,19 @@ def build_fake_sources(data_root):
                       "license": "Attribution License",
                       "captions": ["A dog sitting on a bench.", "A brown dog on a park bench"]})
     (coco / "dog_index.json").write_text(json.dumps(index), encoding="utf-8")
-    return {"n_candidates": 6 + 7 + 5 + 2, "n_exact_dup": 1, "n_near_dup": 1, "n_bad": 3}
+    # Open Images: index + shrunk images (one listed in the index but never downloaded)
+    oi = root / "open_images"
+    (oi / "images" / "train").mkdir(parents=True)
+    oi_index = []
+    for i in range(3):
+        seed += 1
+        iid = f"00000000000000{i:02d}"
+        if i < 2:
+            rand_image(400, 300, seed=seed).save(oi / "images" / "train" / f"{iid}.jpg", quality=95)
+        oi_index.append({"split": "train", "image_id": iid, "license": "https://creativecommons.org/licenses/by/2.0/",
+                         "author": "someone", "landing_url": "https://www.flickr.com/x"})
+    (oi / "dog_index.json").write_text(json.dumps(oi_index), encoding="utf-8")
+    return {"n_candidates": 6 + 7 + 5 + 2 + 2, "n_exact_dup": 1, "n_near_dup": 1, "n_bad": 3}
 
 
 # --------------------------------------------------

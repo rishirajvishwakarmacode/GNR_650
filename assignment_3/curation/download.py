@@ -77,8 +77,10 @@ def _expected_total(response, have):
     return None
 
 
-def download_many(items, *, workers=16, log=print, retries=4, timeout=30):
+def download_many(items, *, workers=16, log=print, retries=4, timeout=30, post=None):
     """Download many small files concurrently. items: iterable of (url, dest).
+    post(downloaded_path, dest), if given, turns the raw download into dest
+    (e.g. shrink a full-size photo); the raw file is then deleted.
     Returns the list of (url, error) that failed; never raises per item."""
     failures = []
     sess = requests.Session()
@@ -86,9 +88,21 @@ def download_many(items, *, workers=16, log=print, retries=4, timeout=30):
     sess.mount("http://", adapter)
     sess.mount("https://", adapter)
     todo = [(u, Path(d)) for u, d in items if not Path(d).exists()]
+
+    def one(url, dest):
+        if post is None:
+            return http_download(url, dest, retries=retries, timeout=timeout,
+                                 backoff=1.0, log=lambda m: None, session=sess)
+        raw = dest.with_name(dest.name + ".orig")
+        http_download(url, raw, retries=retries, timeout=timeout, backoff=1.0, log=lambda m: None, session=sess)
+        try:
+            post(raw, dest)
+        finally:
+            raw.unlink(missing_ok=True)
+        return dest
+
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(http_download, u, d, retries=retries, timeout=timeout,
-                          backoff=1.0, log=lambda m: None, session=sess): u for u, d in todo}
+        futs = {ex.submit(one, u, d): u for u, d in todo}
         for i, fut in enumerate(as_completed(futs), 1):
             try:
                 fut.result()

@@ -175,6 +175,28 @@ def test_download_retries_on_503_then_gives_up():
         srv.shutdown()
 
 
+def test_download_many_with_post_processing():
+    import io as _io
+    from curation.download import download_many
+    from curation.sources import shrink_image
+    global PAYLOAD
+    buf = _io.BytesIO()
+    rand_image(1600, 1200, seed=9).save(buf, "JPEG")
+    old, PAYLOAD = PAYLOAD, buf.getvalue()
+    srv, url = _serve()
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            items = [(url, Path(d) / "a" / f"{i}.jpg") for i in range(5)] + [("http://127.0.0.1:9/dead", Path(d) / "a" / "dead.jpg")]
+            fails = download_many(items, workers=4, log=_quiet, retries=1,
+                                  post=lambda s, t: shrink_image(s, t, 800))
+            assert [u for u, _ in fails] == ["http://127.0.0.1:9/dead"], "one bad URL fails alone"
+            assert all(Image.open(Path(d) / "a" / f"{i}.jpg").size == (800, 600) for i in range(5))
+            assert not list(Path(d).rglob("*.orig")), "raw downloads are deleted after post-processing"
+    finally:
+        PAYLOAD = old
+        srv.shutdown()
+
+
 def test_download_skips_existing_file():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "done.bin"
