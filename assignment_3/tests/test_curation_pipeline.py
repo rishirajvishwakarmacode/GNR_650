@@ -67,6 +67,26 @@ def test_full_pipeline_with_fakes():
         assert len(read_jsonl(ctx.dataset_dir / "train.jsonl")) + len(read_jsonl(ctx.dataset_dir / "val.jsonl")) == len(final)
 
 
+def test_inspection_report_on_pipeline_output():
+    from curation.inspect_dataset import inspect, integrity_issues
+    with tempfile.TemporaryDirectory() as d:
+        build_fake_sources(d)
+        ctx = _ctx(d, fake_factories())
+        run_stages(ctx, PROCESS)
+        text, issues, out = inspect(ctx, per_group=4, per_reason=3)
+        assert issues == [], issues
+        assert "INTEGRITY: OK" in text and "actions" in text
+        page = (out / "report.html").read_text(encoding="utf-8")
+        assert page.count("data:image/jpeg;base64,") >= 10, "thumbnails embedded"
+        assert "ingest / too_small" in page and "Duplicate pairs" in page
+        # a broken dataset is reported, not silently accepted
+        meta = read_jsonl(ctx.dataset_dir / "metadata.jsonl")
+        (ctx.dataset_dir / meta[0]["file"]).unlink()
+        broken = integrity_issues(ctx.dataset_dir, meta + [dict(meta[1], split="val")])
+        assert any("missing image files" in i for i in broken)
+        assert any("more than once" in i for i in broken)
+
+
 def test_sscd_catches_near_duplicate_when_phash_disabled():
     with tempfile.TemporaryDirectory() as d:
         exp = build_fake_sources(d)
