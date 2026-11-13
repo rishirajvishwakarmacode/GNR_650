@@ -21,6 +21,10 @@ import sys
 import time
 from pathlib import Path
 
+if __package__ in (None, ""):  # started as `python curation/run.py`
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    __package__ = "curation"
+
 GROUPS = {
     "network": ["fetch", "models"],
     "cpu_pre": ["ingest", "dedup_hash"],

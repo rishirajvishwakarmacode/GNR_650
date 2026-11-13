@@ -1,0 +1,5 @@
+{"id": "coco_cfd8877dad2f", "source": "coco", "reason": "grayscale"}
+{"id": "tsinghua_dogs_d879b9a74339", "source": "tsinghua_dogs", "reason": "grayscale"}
+{"id": "tsinghua_dogs_74cb4151d06d", "source": "tsinghua_dogs", "reason": "too_small"}
+{"id": "coco_0ff32440898c", "source": "coco", "reason": "grayscale"}
+{"id": "coco_3d4cd6e9e320", "source": "coco", "reason": "grayscale"}

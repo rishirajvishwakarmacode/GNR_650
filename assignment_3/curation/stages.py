@@ -74,7 +74,7 @@ def _split_status(ctx, stage, rows):
 
 
 def _keep_debug(r):
-    return {k: r[k] for k in ("dup_of", "dog_score", "dog_area_frac", "cut_frac", "person_frac",
+    return {k: r[k] for k in ("path", "dup_of", "dog_score", "dog_area_frac", "cut_frac", "person_frac",
                               "p_photo", "style", "nonphoto_prob", "aesthetic", "blur", "raw") if k in r}
 
 

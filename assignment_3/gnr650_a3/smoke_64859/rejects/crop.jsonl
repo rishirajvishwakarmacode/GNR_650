@@ -1,0 +1,19 @@
+{"id": "oxford_pets_14576c601d60", "source": "oxford_pets", "reason": "dog_cut_off", "dog_score": 0.5419, "dog_area_frac": 0.6784, "cut_frac": 0.3638, "person_frac": 0.0}
+{"id": "oxford_pets_cd91b1e2ee87", "source": "oxford_pets", "reason": "dog_cut_off", "dog_score": 0.6388, "dog_area_frac": 0.8158, "cut_frac": 0.344, "person_frac": 0.0}
+{"id": "coco_7da40baac93f", "source": "coco", "reason": "dog_too_small", "dog_score": 0.5, "dog_area_frac": 0.0116}
+{"id": "coco_c3770f21ace5", "source": "coco", "reason": "no_dog"}
+{"id": "stanford_dogs_ade46dfa9746", "source": "stanford_dogs", "reason": "dog_cut_off", "dog_score": 0.4737, "dog_area_frac": 0.3334, "cut_frac": 0.3246, "person_frac": 0.0}
+{"id": "tsinghua_dogs_4318ccb74330", "source": "tsinghua_dogs", "reason": "dog_cut_off", "dog_score": 0.6943, "dog_area_frac": 0.7126, "cut_frac": 0.3119, "person_frac": 0.0}
+{"id": "tsinghua_dogs_650de009297f", "source": "tsinghua_dogs", "reason": "dog_too_small", "dog_score": 0.7432, "dog_area_frac": 0.0313}
+{"id": "oxford_pets_478237f5177f", "source": "oxford_pets", "reason": "no_dog"}
+{"id": "stanford_dogs_034eb0b34d21", "source": "stanford_dogs", "reason": "dog_cut_off", "dog_score": 0.6343, "dog_area_frac": 0.9375, "cut_frac": 0.3748, "person_frac": 0.0}
+{"id": "stanford_dogs_4a1ca22638b5", "source": "stanford_dogs", "reason": "no_dog"}
+{"id": "stanford_dogs_9e3210038fac", "source": "stanford_dogs", "reason": "dog_cut_off", "dog_score": 0.6011, "dog_area_frac": 0.8546, "cut_frac": 0.3098, "person_frac": 0.0}
+{"id": "coco_2cc8565cf981", "source": "coco", "reason": "dog_too_small", "dog_score": 0.531, "dog_area_frac": 0.0163}
+{"id": "coco_92bf71fe9b40", "source": "coco", "reason": "dog_too_small", "dog_score": 0.4634, "dog_area_frac": 0.0402}
+{"id": "coco_dae6e4c3321d", "source": "coco", "reason": "dog_cut_off", "dog_score": 0.4854, "dog_area_frac": 0.977, "cut_frac": 0.2803, "person_frac": 0.0}
+{"id": "coco_8133cbfc783d", "source": "coco", "reason": "dog_too_small", "dog_score": 0.4911, "dog_area_frac": 0.0168}
+{"id": "coco_58da108822f2", "source": "coco", "reason": "no_dog"}
+{"id": "coco_658e9ea25531", "source": "coco", "reason": "dog_too_small", "dog_score": 0.5641, "dog_area_frac": 0.0154}
+{"id": "coco_18025d16c505", "source": "coco", "reason": "dog_too_small", "dog_score": 0.5183, "dog_area_frac": 0.0343}
+{"id": "coco_99699027db1e", "source": "coco", "reason": "no_dog"}

@@ -1,0 +1,24 @@
+[2026-11-08 03:43:29] config=configs/curation_dogs.json stages=['ingest', 'dedup_hash', 'detect', 'crop', 'score', 'select'] limit=40 work=/janaki/common/rishiraj/gnr650_a3/smoke_64859 HF_HOME=/janaki/common/rishiraj/gnr650_assignment3/hf_home HF_HUB_OFFLINE=1
+[2026-11-08 03:43:29] ===== stage ingest =====
+[2026-11-08 03:44:08] [ingest] 160 candidates: {'stanford_dogs': 40, 'tsinghua_dogs': 40, 'oxford_pets': 40, 'coco': 40}
+[2026-11-08 03:44:09] [ingest] kept 155 / 160; rejected: {'grayscale': 4, 'too_small': 1}
+[2026-11-08 03:44:09] [ingest] finished in 40.0 s
+[2026-11-08 03:44:09] ===== stage dedup_hash =====
+[2026-11-08 03:44:09] [dedup_hash] 0 exact + 0 pHash pairs
+[2026-11-08 03:44:09] [dedup_hash] kept 155 / 155; rejected: {}
+[2026-11-08 03:44:09] [dedup_hash] finished in 0.0 s
+[2026-11-08 03:44:09] ===== stage detect =====
+[2026-11-08 03:44:11] [detect] 0 already done, 155 to go
+[2026-11-08 03:44:56] [detect] kept 155 / 155; rejected: {}
+[2026-11-08 03:44:56] [detect] finished in 47.2 s
+[2026-11-08 03:44:57] ===== stage crop =====
+[2026-11-08 03:44:58] [crop] kept 136 / 155; rejected: {'dog_cut_off': 7, 'dog_too_small': 7, 'no_dog': 5}
+[2026-11-08 03:44:58] [crop] finished in 1.1 s
+[2026-11-08 03:44:58] ===== stage score =====
+[2026-11-08 03:45:19] [score] kept 136 / 136; rejected: {}
+[2026-11-08 03:45:19] [score] finished in 21.1 s
+[2026-11-08 03:45:19] ===== stage select =====
+[2026-11-08 03:45:19] [select] thresholds: p_photo>=0.5, aesthetic>=4.2995, blur>=175.3
+[2026-11-08 03:45:19] [select] SSCD near-duplicate pairs: 0
+[2026-11-08 03:45:19] [select] kept 94 / 136; rejected: {'not_photo': 26, 'low_aesthetic': 12, 'blurry': 4}
+[2026-11-08 03:45:19] [select] finished in 0.0 s

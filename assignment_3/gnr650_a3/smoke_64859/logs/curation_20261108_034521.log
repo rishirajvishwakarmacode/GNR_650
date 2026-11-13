@@ -1,0 +1,13 @@
+[2026-11-08 03:45:21] config=configs/curation_dogs.json stages=['caption', 'caption_score', 'export'] limit=40 work=/janaki/common/rishiraj/gnr650_a3/smoke_64859 HF_HOME=/janaki/common/rishiraj/gnr650_assignment3/hf_home HF_HUB_OFFLINE=1
+[2026-11-08 03:45:21] ===== stage caption =====
+[2026-11-08 03:45:21] [caption] 0 already done, 94 to go
+[2026-11-08 03:50:43] [caption] 94/94 (7.69 img/s, 0 failed in chunk)
+[2026-11-08 03:50:43] [caption] kept 94 / 94; rejected: {}
+[2026-11-08 03:50:45] [caption] finished in 323.4 s
+[2026-11-08 03:50:45] ===== stage caption_score =====
+[2026-11-08 03:50:46] [caption_score] scored 622 captions for 94 images
+[2026-11-08 03:50:46] [caption_score] finished in 1.1 s
+[2026-11-08 03:50:47] ===== stage export =====
+[2026-11-08 03:50:47] [export] 93 images -> /janaki/common/rishiraj/gnr650_a3/smoke_64859/dataset (train 87, val 6); prompt-word coverage 0.6064
+[2026-11-08 03:50:47] WARNING: [export] prompt words rare/missing in captions: ['street', 'swimming', 'lake', 'stick', 'bowl', 'husky', 'truck', 'sweater', 'porch', 'yard', 'pool', 'sunset', 'mud', 'sun', 'river', 'toward', 'tug', 'war', 'together', 'carrying', 'rain', 'bench', 'trying', 'catch', 'jumping', 'playing', 'tree', 'basket', 'along', 'catching']
+[2026-11-08 03:50:47] [export] finished in 0.5 s

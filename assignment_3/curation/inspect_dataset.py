@@ -24,6 +24,10 @@ from pathlib import Path
 
 from PIL import Image
 
+if __package__ in (None, ""):  # started as `python curation/inspect_dataset.py`
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    __package__ = "curation"
+
 from .common import read_jsonl
 from .export import action_bucket, caption_list, prompt_coverage, vocabulary
 
@@ -34,7 +38,7 @@ SUBJECT = re.compile(r"\b(dog|dogs|puppy|puppies|pup|pups)\b")
 # --------------------------------------------------
 # Checks and statistics (pure, unit-tested)
 # --------------------------------------------------
-def integrity_issues(dataset_dir, meta, expected_size=256, check_images=True):
+def integrity_issues(dataset_dir, meta, expected_size=256, check_images=True, progress=None):
     """Problems that would break or bias training. Empty list = clean."""
     dataset_dir = Path(dataset_dir)
     issues = []
@@ -59,18 +63,27 @@ def integrity_issues(dataset_dir, meta, expected_size=256, check_images=True):
     if no_short:
         issues.append(f"{len(no_short)} images without a short caption, e.g. {no_short[:3]}")
     if check_images:
-        bad_size, missing, unreadable = [], [], []
-        for m in meta:
+        from concurrent.futures import ThreadPoolExecutor
+
+        def check(m):  # reads only the PNG header; threads hide network-filesystem latency
             p = dataset_dir / m["file"]
             if not p.exists():
-                missing.append(m["id"])
-                continue
+                return "missing", m["id"]
             try:
                 with Image.open(p) as im:
                     if im.size != (expected_size, expected_size):
-                        bad_size.append((m["id"], im.size))
+                        return "bad_size", (m["id"], im.size)
             except Exception:  # noqa: BLE001
-                unreadable.append(m["id"])
+                return "unreadable", m["id"]
+            return None
+        found = defaultdict(list)
+        with ThreadPoolExecutor(max_workers=32) as ex:
+            for k, res in enumerate(ex.map(check, meta, chunksize=64), 1):
+                if res:
+                    found[res[0]].append(res[1])
+                if progress and k % 10000 == 0:
+                    progress(f"checked {k}/{len(meta)} images")
+        bad_size, missing, unreadable = found["bad_size"], found["missing"], found["unreadable"]
         for name, lst in (("missing image files", missing), ("unreadable images", unreadable),
                           (f"images not {expected_size}x{expected_size}", bad_size)):
             if lst:
@@ -181,7 +194,6 @@ figcaption{font-size:12px;color:var(--muted);margin-top:4px;word-wrap:break-word
 
 
 def build_report(ctx, meta, summary_text, issues, per_group=16, n_random=48, per_reason=12, seed=0):
-    from .sources import enumerate_all
     rng = random.Random(seed)
     ds = ctx.dataset_dir
     parts = [f"<h1>Dataset inspection: {html.escape(ctx.cfg['name'])}</h1>",
@@ -219,7 +231,12 @@ def build_report(ctx, meta, summary_text, issues, per_group=16, n_random=48, per
         parts.append(_grid(_card(_thumb(ds / m["file"]), m["captions"]["short"][0], caps(m)) for m in pick))
 
     # rejected examples: the saved crop if the item got that far, else the original photo
-    id_to_path = {r["id"]: ctx.data_root / r["path"] for r in enumerate_all(ctx.data_root, ctx.cfg["sources"])}
+    # Original-photo paths from the ingest manifest (every image that passed
+    # ingest) and from reject rows that carry a path. No scan of the raw folders:
+    # listing 200k+ files on the shared filesystem takes minutes.
+    id_to_path = {r["id"]: ctx.data_root / r["path"] for r in read_jsonl(ctx.manifest("10_ingest"))}
+    for p in (ctx.work / "rejects").glob("*.jsonl"):
+        id_to_path.update({r["id"]: ctx.data_root / r["path"] for r in read_jsonl(p) if r.get("path")})
 
     def img_for(i):
         crop = ctx.work / "crops" / f"{i}.png"
@@ -276,7 +293,14 @@ def main(argv=None):
 def inspect(ctx, per_group=16, per_reason=12, check_images=True):
     """Write summary.txt / summary.json / report.html under <dataset>/inspect.
     Returns (summary text, integrity issues, output dir)."""
+    import time
+    t0 = time.time()
+
+    def step(msg):
+        print(f"[inspect {time.time() - t0:6.1f}s] {msg}", flush=True)
+
     cfg = ctx.cfg
+    step(f"reading {ctx.dataset_dir / 'metadata.jsonl'}")
     meta = read_jsonl(ctx.dataset_dir / "metadata.jsonl")
     if not meta:
         raise SystemExit(f"no metadata.jsonl under {ctx.dataset_dir}; run the export stage first")
@@ -284,7 +308,9 @@ def inspect(ctx, per_group=16, per_reason=12, check_images=True):
     pfile = Path(__file__).resolve().parent.parent / ex["prompts_file"]
     prompts = [p.strip() for p in pfile.read_text(encoding="utf-8").splitlines()
                if p.strip() and not p.startswith("#")] if pfile.exists() else []
-    issues = integrity_issues(ctx.dataset_dir, meta, cfg["crop"]["out_size"], check_images)
+    step(f"{len(meta)} images; integrity checks" + (" (opening every image, 32 threads)" if check_images else ""))
+    issues = integrity_issues(ctx.dataset_dir, meta, cfg["crop"]["out_size"], check_images, progress=step)
+    step("statistics")
     summary = summarize(meta, prompts, ex.get("coverage_min_freq", 100))
     rejects = {p.stem: dict(Counter(str(r.get("reason", "")).split(":")[0] for r in read_jsonl(p)).most_common())
                for p in sorted((ctx.work / "rejects").glob("*.jsonl"))}
@@ -294,8 +320,10 @@ def inspect(ctx, per_group=16, per_reason=12, check_images=True):
     (out / "summary.txt").write_text(text, encoding="utf-8")
     (out / "summary.json").write_text(json.dumps({**summary, "issues": issues, "rejects": rejects}, indent=1),
                                       encoding="utf-8")
+    step("building report.html (thumbnails)")
     (out / "report.html").write_text(build_report(ctx, meta, text, issues, per_group, per_reason=per_reason),
                                      encoding="utf-8")
+    step("done")
     return text, issues, out
 
 

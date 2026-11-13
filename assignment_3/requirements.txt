@@ -1,0 +1,6 @@
+# Test-time dependencies (installed by setup.bash into the Python that runs test.py).
+# PyPI torch wheels (>= 2.14) are CUDA 13 builds.
+torch
+numpy
+pillow
+tokenizers

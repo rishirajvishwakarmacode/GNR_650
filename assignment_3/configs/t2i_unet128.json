@@ -1,0 +1,43 @@
+{
+  "name": "unet128_v1",
+  "dataset_dir": "/janaki/common/rishiraj/gnr650_assignment3/data/dataset/dogs_v1",
+  "packed_dir": "/janaki/common/rishiraj/gnr650_assignment3/data/packed/dogs_v1_128",
+  "out_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/unet128_v1",
+  "prompts_file": "prompts/ta_style_prompts.txt",
+  "res": 128,
+
+  "tokenizer": {"vocab_size": 4096},
+  "text": {"max_len": 64, "dim": 256, "depth": 6, "heads": 4, "mlp_ratio": 4, "dropout": 0.0},
+  "unet": {"ch": 80, "mults": [1, 2, 3, 4], "num_res": 2, "attn_levels": [2, 3], "dropout": 0.0, "head_dim": 64},
+
+  "data": {
+    "caption_type_probs": {"short": 0.6, "medium": 0.15, "long": 0.1, "template": 0.1, "human": 0.05},
+    "action_alpha": 0.5,
+    "hflip": true
+  },
+
+  "train": {
+    "batch_size": 256,
+    "lr": 2e-4,
+    "betas": [0.9, 0.99],
+    "weight_decay": 0.0,
+    "warmup_steps": 1000,
+    "grad_clip": 1.0,
+    "total_steps": 200000,
+    "p_uncond": 0.1,
+    "ema_decays": [0.999, 0.9999],
+    "t": {"mean": 0.0, "std": 1.0, "shift": 2.0},
+    "workers": 8,
+    "compile": true,
+    "log_every": 50,
+    "val_every": 2000,
+    "val_images": 512,
+    "sample_every": 2000,
+    "ckpt_every": 2000,
+    "keep_every": 20000,
+    "max_hours": 23.4,
+    "seed": 0
+  },
+
+  "sample": {"steps": 28, "cfg": 4.0, "shift": 2.0, "method": "euler"}
+}
