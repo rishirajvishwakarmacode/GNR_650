@@ -17,8 +17,8 @@
   },
 
   "train": {
-    "batch_size": 256,
-    "lr": 2e-4,
+    "batch_size": 64,
+    "lr": 1e-4,
     "betas": [0.9, 0.99],
     "weight_decay": 0.0,
     "warmup_steps": 1000,

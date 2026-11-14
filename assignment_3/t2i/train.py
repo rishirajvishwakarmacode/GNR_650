@@ -30,7 +30,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     __package__ = "t2i"
 
-from .data import PackedDataset, action_weights
+from .data import DeviceBatches, PackedDataset, action_weights, read_meta
 from .flow import flow_loss, sample, to_uint8
 from .model import build_model, param_breakdown
 from .tokenizer import TextTokenizer
@@ -55,20 +55,6 @@ def smoke_overrides(cfg):
                         log_every=10, sample_every=150, ckpt_every=150, keep_every=10**9, val_every=150)
     cfg["out_dir"] = str(Path(cfg["out_dir"]).with_name(Path(cfg["out_dir"]).name + "_smoke"))
     return cfg
-
-
-def infinite_batches(dataset, weights, batch_size, workers, seed):
-    """Weighted sampling with replacement, one 'epoch' (len(dataset) draws) at a time."""
-    from torch.utils.data import DataLoader, WeightedRandomSampler
-    epoch = 0
-    while True:
-        g = torch.Generator().manual_seed(seed + epoch)
-        sampler = WeightedRandomSampler(torch.as_tensor(weights), len(dataset), replacement=True, generator=g)
-        loader = DataLoader(dataset, batch_size=batch_size, sampler=sampler, num_workers=workers,
-                            pin_memory=torch.cuda.is_available(), drop_last=True,
-                            persistent_workers=False, prefetch_factor=4 if workers else None)
-        yield from loader
-        epoch += 1
 
 
 def save_atomic(obj, path):
@@ -174,8 +160,11 @@ def train(cfg, log=None, max_steps=None):
     (out / "config.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
     tok = TextTokenizer(out / "tokenizer.json", cfg["text"]["max_len"])
 
-    ds = PackedDataset(cfg["packed_dir"], "train", cfg["data"]["caption_type_probs"], cfg["data"]["hflip"])
-    weights = action_weights(ds.meta, cfg["data"]["action_alpha"])
+    weights = action_weights(read_meta(Path(cfg["packed_dir"]) / "train_meta.jsonl"), cfg["data"]["action_alpha"])
+    # whole training set on the GPU, loaded before the batch-size check so its memory is counted
+    batches = DeviceBatches(cfg["packed_dir"], "train", cfg["data"]["caption_type_probs"], weights,
+                            tc["batch_size"], device, cfg["data"]["hflip"], tc["seed"])
+    log(f"training images on {device}: {tuple(batches.images.shape)}")
     val = PackedDataset(cfg["packed_dir"], "val", {"short": 1.0}, hflip=False)
     n_val = min(tc.get("val_images", 512), len(val))
     val_x = torch.stack([val[i][0] for i in range(n_val)])
@@ -195,7 +184,7 @@ def train(cfg, log=None, max_steps=None):
             log(f"batch size {tc['batch_size']} does not fit; using {bs}")
             tc["batch_size"] = bs
             (out / "config.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
-    batches = infinite_batches(ds, weights, tc["batch_size"], tc["workers"], tc["seed"])
+    batches.batch_size = tc["batch_size"]
     step = 0
     ckpt_path = out / "ckpt_last.pt"
     if ckpt_path.exists():
@@ -260,13 +249,14 @@ def train(cfg, log=None, max_steps=None):
             raise RuntimeError(f"non-finite loss at step {step}")
 
         if step % tc["log_every"] == 0:
-            dt = time.time() - t_log
+            now = time.time()
+            dt, t_log = now - t_log, now  # reset before writing: log I/O counts toward the next interval
             rec = {"step": step, "loss": loss_acc / n_acc, "lr": lr_at(step, tc), "grad_norm": float(gnorm),
                    "img_per_s": n_acc * tc["batch_size"] / dt, "hours": (time.time() - t_start) / 3600}
             with open(out / "metrics.jsonl", "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec) + "\n")
             log(f"step {step} loss {rec['loss']:.4f} gnorm {rec['grad_norm']:.2f} {rec['img_per_s']:.0f} img/s")
-            t_log, loss_acc, n_acc = time.time(), 0.0, 0
+            loss_acc, n_acc = 0.0, 0
         if step % tc["val_every"] == 0 or step == end:
             ema = ema_for(emas, step)
             vl = {"raw": val_loss(model.eval(), val_x, val_ids, val_mask, tc["t"], device),

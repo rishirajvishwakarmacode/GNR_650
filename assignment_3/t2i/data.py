@@ -132,3 +132,37 @@ class PackedDataset(torch.utils.data.Dataset):
         if self.hflip and rng.random() < 0.5:
             x = x.flip(-1)
         return x, pick_caption(self.meta[i]["captions"], self.type_probs, rng)
+
+
+class DeviceBatches:
+    """Endless training batches drawn from a copy of the whole packed split held
+    on `device` (70k x 128 x 128 x 3 uint8 = 3.5 GB on the GPU).
+
+    Replaces a DataLoader: no worker processes, and no reads from the network
+    filesystem during training (memory-mapped random reads from /janaki left the
+    GPU idle most of the time in the smoke run). Indices are drawn with
+    replacement by `weights` (rare-action oversampling); flips and scaling to
+    [-1, 1] happen on the device; captions are picked on the CPU."""
+
+    def __init__(self, packed_dir, split, type_probs, weights, batch_size, device, hflip=True, seed=0):
+        self.meta = read_meta(Path(packed_dir) / f"{split}_meta.jsonl")
+        images = np.load(Path(packed_dir) / f"{split}_images.npy")  # one sequential read into RAM
+        if images.shape[0] != len(self.meta):
+            raise ValueError(f"{split}: {images.shape[0]} images but {len(self.meta)} meta rows")
+        self.images = torch.from_numpy(images).to(device)  # (N, H, W, 3) uint8
+        self.weights = torch.as_tensor(weights, dtype=torch.float32, device=device)
+        self.type_probs, self.batch_size, self.device, self.hflip = type_probs, batch_size, device, hflip
+        self.gen = torch.Generator(device=device).manual_seed(seed)
+        self.rng = random.Random(seed)
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        idx = torch.multinomial(self.weights, self.batch_size, replacement=True, generator=self.gen)
+        x = self.images[idx].permute(0, 3, 1, 2).float().div_(127.5).sub_(1.0)
+        if self.hflip:
+            flip = torch.rand(self.batch_size, device=self.device, generator=self.gen) < 0.5
+            x = torch.where(flip[:, None, None, None], x.flip(-1), x)
+        caps = [pick_caption(self.meta[i]["captions"], self.type_probs, self.rng) for i in idx.tolist()]
+        return x, caps

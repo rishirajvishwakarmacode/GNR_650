@@ -106,6 +106,26 @@ def test_dataset_items_and_caption_sampling():
         assert max(per_bucket.values()) / min(per_bucket.values()) < 1.01, "alpha=1 balances buckets"
 
 
+def test_device_batches_sample_by_weight_and_flip():
+    from t2i.data import DeviceBatches, read_meta
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        cfg = _prepared(d)
+        meta = read_meta(Path(cfg["packed_dir"]) / "train_meta.jsonl")
+        w = np.zeros(len(meta))
+        w[3] = 1.0  # only image 3 may be drawn
+        b = DeviceBatches(cfg["packed_dir"], "train", {"short": 1.0}, w, 8, torch.device("cpu"), hflip=True, seed=0)
+        x, caps = next(b)
+        assert x.shape == (8, 3, 32, 32) and x.dtype == torch.float32 and -1.0 <= x.min() and x.max() <= 1.0
+        assert set(caps) <= set(meta[3]["captions"]["short"])
+        ref = torch.from_numpy(np.load(Path(cfg["packed_dir"]) / "train_images.npy")[3]).permute(2, 0, 1).float() / 127.5 - 1
+        flipped = [torch.allclose(xi, ref.flip(-1)) for xi in x]
+        same = [torch.allclose(xi, ref) for xi in x]
+        assert all(f or s for f, s in zip(flipped, same)), "each image is the original or its mirror"
+        xs = torch.cat([next(b)[0] for _ in range(20)])
+        n_flip = sum(torch.allclose(xi, ref.flip(-1)) for xi in xs)
+        assert 40 < n_flip < 120, n_flip  # ~half of 160
+
+
 def test_flow_schedule_and_sampler_shapes():
     t = torch.linspace(0, 1, 11)
     s = shift_t(t, 2.0)
