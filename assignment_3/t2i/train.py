@@ -111,6 +111,40 @@ def val_loss(model, val_x, val_ids, val_mask, t_cfg, device, seed=1234):
     return total / n
 
 
+def _try_step(model, bs, res, max_len, vocab, device):
+    x = torch.randn(bs, 3, res, res, device=device)
+    ids = torch.randint(1, vocab, (bs, max_len), device=device)
+    t = torch.rand(bs, device=device)
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        loss = model(x, t, ids, ids != 0).float().pow(2).mean()
+    loss.backward()
+    torch.cuda.synchronize()
+
+
+def fit_batch_size(model, bs, res, max_len, vocab, device, log, max_frac=0.85):
+    """Largest batch size, halving from `bs`, whose forward+backward fits on the
+    GPU with headroom (peak <= max_frac of memory) for optimizer state and the
+    data pipeline. Avoids an out-of-memory crash on the first real step."""
+    total = torch.cuda.get_device_properties(device).total_memory
+    while bs > 1:
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats(device)
+        try:
+            _try_step(model, bs, res, max_len, vocab, device)
+            peak = torch.cuda.max_memory_allocated(device)
+            ok = peak <= max_frac * total
+            log(f"batch {bs}: forward+backward peak {peak / 1e9:.1f} / {total / 1e9:.1f} GB{'' if ok else ' (too close to the limit)'}")
+        except torch.cuda.OutOfMemoryError:
+            ok = False
+            log(f"batch {bs}: out of memory")
+        model.zero_grad(set_to_none=True)
+        torch.cuda.empty_cache()
+        if ok:
+            return bs
+        bs //= 2
+    return 1
+
+
 def save_grid(images, path, cols=4):
     from PIL import Image
     n, h, w, _ = images.shape
@@ -142,7 +176,6 @@ def train(cfg, log=None, max_steps=None):
 
     ds = PackedDataset(cfg["packed_dir"], "train", cfg["data"]["caption_type_probs"], cfg["data"]["hflip"])
     weights = action_weights(ds.meta, cfg["data"]["action_alpha"])
-    batches = infinite_batches(ds, weights, tc["batch_size"], tc["workers"], tc["seed"])
     val = PackedDataset(cfg["packed_dir"], "val", {"short": 1.0}, hflip=False)
     n_val = min(tc.get("val_images", 512), len(val))
     val_x = torch.stack([val[i][0] for i in range(n_val)])
@@ -156,6 +189,13 @@ def train(cfg, log=None, max_steps=None):
     emas = {d: copy.deepcopy(model).eval().requires_grad_(False) for d in tc["ema_decays"]}
     opt = torch.optim.AdamW(model.parameters(), lr=tc["lr"], betas=tuple(tc["betas"]),
                             weight_decay=tc["weight_decay"], fused=device.type == "cuda")
+    if device.type == "cuda":
+        bs = fit_batch_size(model, tc["batch_size"], cfg["res"], cfg["text"]["max_len"], tok.vocab_size, device, log)
+        if bs != tc["batch_size"]:
+            log(f"batch size {tc['batch_size']} does not fit; using {bs}")
+            tc["batch_size"] = bs
+            (out / "config.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+    batches = infinite_batches(ds, weights, tc["batch_size"], tc["workers"], tc["seed"])
     step = 0
     ckpt_path = out / "ckpt_last.pt"
     if ckpt_path.exists():
@@ -165,7 +205,8 @@ def train(cfg, log=None, max_steps=None):
             e.load_state_dict(ck["ema"][str(d)])
         opt.load_state_dict(ck["opt"])
         step = ck["step"]
-        torch.set_rng_state(ck["rng_cpu"])
+        # map_location=device moved this to the GPU too; the CPU generator needs a CPU ByteTensor
+        torch.set_rng_state(ck["rng_cpu"].cpu())
         log(f"resumed from step {step}")
 
     fwd = model
