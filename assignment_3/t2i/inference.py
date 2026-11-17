@@ -2,7 +2,7 @@
 latency benchmark).
 
 Exported checkpoint directory:
-    config.json     model + sampling settings
+    config.json     model + sampling settings (sample.family: "flow" = ODE + CFG, "shortcut" = iSM few-step)
     tokenizer.json  our BPE tokenizer
     model.pt        EMA weights (bf16 state dict)
 """
@@ -16,6 +16,7 @@ import torch
 
 from .flow import sample, to_uint8
 from .model import build_model, param_breakdown
+from .shortcut import sample_shortcut
 from .tokenizer import TextTokenizer
 
 
@@ -43,7 +44,12 @@ class Generator:
         noise = torch.stack([torch.randn(3, self.res, self.res, generator=torch.Generator().manual_seed(int(s)))
                              for s in seeds])
         ids, mask = self.tok(prompts)
-        x = sample(self.model, ids.to(self.device), mask.to(self.device), self.null_ids, self.null_mask,
-                   steps=sc["steps"], cfg=sc["cfg"], shift=sc["shift"], size=self.res, method=sc["method"],
-                   noise=noise)
+        ids, mask = ids.to(self.device), mask.to(self.device)
+        if sc.get("family", "flow") == "shortcut":
+            x = sample_shortcut(self.model, ids, mask, steps=sc["steps"], omega=sc["omega"],
+                                levels=self.cfg["unet"].get("step_levels", 7), shift=sc["shift"], size=self.res,
+                                noise=noise)
+        else:
+            x = sample(self.model, ids, mask, self.null_ids, self.null_mask, steps=sc["steps"], cfg=sc["cfg"],
+                       shift=sc["shift"], size=self.res, method=sc["method"], noise=noise)
         return list(to_uint8(x))

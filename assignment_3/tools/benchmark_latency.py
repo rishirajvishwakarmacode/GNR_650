@@ -40,6 +40,8 @@ def random_checkpoint(config_path, tmp):
     model = build_model(cfg, vocab)
     torch.save({k: v.to(torch.bfloat16) for k, v in model.state_dict().items()}, tmp / "model.pt")
     (tmp / "config.json").write_text(json.dumps({k: cfg[k] for k in ("res", "text", "unet", "sample")}), encoding="utf-8")
+    from t2i.model import param_breakdown
+    print(f"[random weights] params {param_breakdown(model)['total'] / 1e6:.2f}M")
     return tmp
 
 
@@ -52,6 +54,7 @@ def main(argv=None):
     ap.add_argument("--warmup", type=int, default=5)
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--cfg", type=float, default=None)
+    ap.add_argument("--omega", type=float, default=None)
     args = ap.parse_args(argv)
 
     import torch
@@ -62,7 +65,7 @@ def main(argv=None):
         tmp = tempfile.TemporaryDirectory()
         ckpt = random_checkpoint(args.config, Path(tmp.name))
     gen = Generator(ckpt)
-    ov = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg)) if v is not None}
+    ov = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg), ("omega", args.omega)) if v is not None}
     sc = {**gen.cfg["sample"], **ov}
     prompts = ["a dog sitting on a bench", "a dog trying to catch a ball while in air", "a dog running down the street"]
     sync = torch.cuda.synchronize if gen.device.type == "cuda" else (lambda: None)

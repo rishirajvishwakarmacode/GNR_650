@@ -54,7 +54,8 @@ def main(argv=None):
     ap.add_argument("--checkpoint-dir", default=str(REPO / "checkpoints" / "final"))
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--steps", type=int, default=None, help="override sampler steps")
-    ap.add_argument("--cfg", type=float, default=None, help="override guidance scale")
+    ap.add_argument("--cfg", type=float, default=None, help="override guidance scale (flow models)")
+    ap.add_argument("--omega", type=float, default=None, help="override guidance scale (shortcut models)")
     args = ap.parse_args(argv)
 
     import torch
@@ -73,7 +74,7 @@ def main(argv=None):
 
     t0 = time.time()
     gen = Generator(ckpt)
-    overrides = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg)) if v is not None}
+    overrides = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg), ("omega", args.omega)) if v is not None}
     print(f"device {gen.device} | params {gen.params()['total'] / 1e6:.2f}M | {len(prompts)} prompts | "
           f"model load {time.time() - t0:.1f}s", flush=True)
 

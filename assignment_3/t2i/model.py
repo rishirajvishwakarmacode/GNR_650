@@ -107,14 +107,32 @@ class AttnBlock(nn.Module):
         return x + self.proj2(a.transpose(-1, -2).reshape(b, c, hh, ww))
 
 
+def _per_sample(v, b, device):
+    """None / python number / 0-d / (B,) tensor -> float32 (B,) on device (None -> zeros)."""
+    if v is None:
+        return torch.zeros(b, device=device)
+    v = torch.as_tensor(v, dtype=torch.float32, device=device)
+    return v.expand(b) if v.ndim == 0 else v.float()
+
+
 class UNet(nn.Module):
+    """step_cond / guidance_cond add the shortcut-model inputs (see t2i/shortcut.py): the step size d
+    (0 = plain flow velocity; steps are powers of two down to 2**-step_levels, and the finest one is
+    coded like d=0) and the intrinsic guidance scale w in [0, guidance_max]. Each gets its own MLP whose
+    output is added to the time embedding; the last layer is zero-initialised, so a checkpoint without
+    these inputs loads unchanged and behaves exactly as before at d=0, w=0 (warm start)."""
+
     def __init__(self, in_ch=3, ch=96, mults=(1, 2, 3, 4), num_res=2, attn_levels=(2, 3), text_dim=256,
-                 dropout=0.0, head_dim=64):
+                 dropout=0.0, head_dim=64, step_cond=False, guidance_cond=False, step_levels=7, guidance_max=3.5):
         super().__init__()
         emb_dim = ch * 4
         self.ch = ch
         self.time_mlp = nn.Sequential(nn.Linear(ch, emb_dim), nn.SiLU(), nn.Linear(emb_dim, emb_dim))
         self.text_pool = nn.Linear(text_dim, emb_dim)
+        self.step_levels, self.guidance_max = int(step_levels), float(guidance_max)
+        cond_mlp = lambda: nn.Sequential(nn.Linear(ch, emb_dim), nn.SiLU(), _zero(nn.Linear(emb_dim, emb_dim)))  # noqa: E731
+        self.d_mlp = cond_mlp() if step_cond else None
+        self.w_mlp = cond_mlp() if guidance_cond else None
         self.inp = nn.Conv2d(in_ch, ch, 3, padding=1)
         self.down, chans, c = nn.ModuleList(), [ch], ch
         for lvl, m in enumerate(mults):
@@ -153,8 +171,19 @@ class UNet(nn.Module):
                 h = layer(h)
         return h
 
-    def forward(self, x, t, text, text_mask, pooled):
+    def step_code(self, d):
+        """Step size -> [0, 1]: log2(1/d) / step_levels, so d=1 -> 0 and d <= 2**-step_levels (incl. d=0) -> 1."""
+        k = self.step_levels
+        lev = torch.where(d > 0, -torch.log2(d.clamp_min(2.0 ** -k)), torch.full_like(d, float(k)))
+        return lev.clamp(0, k) / k
+
+    def forward(self, x, t, text, text_mask, pooled, d=None, w=None):
         emb = self.time_mlp(timestep_embedding(t, self.ch)) + self.text_pool(pooled)
+        if self.d_mlp is not None:
+            emb = emb + self.d_mlp(timestep_embedding(self.step_code(_per_sample(d, x.shape[0], x.device)), self.ch))
+        if self.w_mlp is not None:
+            w = _per_sample(w, x.shape[0], x.device) / self.guidance_max
+            emb = emb + self.w_mlp(timestep_embedding(w, self.ch))
         h = self.inp(x)
         skips = [h]
         for blk in self.down:
@@ -177,13 +206,14 @@ class TextToImage(nn.Module):
     def encode_text(self, ids, mask):
         return self.text(ids, mask)
 
-    def forward(self, x, t, ids=None, mask=None, text=None):
-        """Predict velocity. Pass ids/mask, or a precomputed text=(tokens, pooled, mask)."""
+    def forward(self, x, t, ids=None, mask=None, text=None, d=None, w=None):
+        """Predict velocity (shortcut models: average velocity over step d at guidance w).
+        Pass ids/mask, or a precomputed text=(tokens, pooled, mask)."""
         if text is None:
             tokens, pooled = self.text(ids, mask)
         else:
             tokens, pooled, mask = text
-        return self.unet(x, t, tokens, mask, pooled)
+        return self.unet(x, t, tokens, mask, pooled, d=d, w=w)
 
 
 def param_breakdown(model):

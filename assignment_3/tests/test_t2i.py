@@ -186,6 +186,163 @@ def test_train_resume_export_and_test_py():
         assert Image.open(out / "image_1.png").size == (32, 32)
 
 
+# --------------------------------------------------
+# improved shortcut models (t2i/shortcut.py)
+# --------------------------------------------------
+def tiny_ism_config(root):
+    cfg = tiny_config(root)
+    cfg["method"] = "ism"
+    cfg["unet"].update(step_cond=True, guidance_cond=True, step_levels=7, guidance_max=3.5)
+    cfg["ism"] = {"sc_frac": 0.25, "w_max": 3.5, "w_step": 0.25, "t_interval": 0.3, "target_ema": 0.95,
+                  "wavelet": {"levels": 5, "hf_weight": 1.0}, "ot_pool": 2}
+    cfg["train"]["ema_decays"] = [0.95, 0.999, 0.9999]
+    cfg["sample"] = {"family": "shortcut", "steps": 4, "omega": 3.0, "shift": 2.0, "grid_steps": [1, 4]}
+    return cfg
+
+
+def test_real_ism_configs_under_50M():
+    for name in ("t2i_ism128_warm.json", "t2i_ism128_scratch.json"):
+        cfg = json.loads((REPO_ROOT / "configs" / name).read_text(encoding="utf-8"))
+        pb = param_breakdown(build_model(cfg, cfg["tokenizer"]["vocab_size"]))
+        assert pb["total"] < 50_000_000, (name, pb)
+        assert cfg["ism"]["target_ema"] in cfg["train"]["ema_decays"]
+
+
+def test_ism_zero_init_reproduces_base_model():
+    base_cfg, ism_cfg = tiny_config("/tmp"), tiny_ism_config("/tmp")
+    base = build_model(base_cfg, 50).eval()
+    ism = build_model(ism_cfg, 50).eval()
+    missing, unexpected = ism.load_state_dict(base.state_dict(), strict=False)
+    assert not unexpected and all(k.startswith(("unet.d_mlp.", "unet.w_mlp.")) for k in missing) and missing
+    x, t = torch.randn(3, 3, 32, 32), torch.rand(3)
+    ids = torch.randint(1, 50, (3, 16))
+    mask = ids != 0
+    with torch.no_grad():
+        ref = base(x, t, ids, mask)
+        for d, w in ((None, None), (0.0, 0.0), (0.5, 3.0), (torch.tensor([1.0, 0.25, 0.0]), torch.tensor([0.0, 1.0, 3.5]))):
+            assert torch.allclose(ism(x, t, ids, mask, d=d, w=w), ref), (d, w)
+
+
+def test_step_code_levels():
+    m = build_model(tiny_ism_config("/tmp"), 50).unet
+    d = torch.tensor([1.0, 0.5, 2 ** -6, 2 ** -7, 0.0])
+    assert torch.allclose(m.step_code(d), torch.tensor([0.0, 1 / 7, 6 / 7, 1.0, 1.0])), "finest step coded as flow"
+
+
+def test_wavelet_loss_equals_mse_with_equal_weights():
+    from t2i.shortcut import haar_dwt, wavelet_mse
+    a, b = torch.randn(2, 3, 32, 32), torch.randn(2, 3, 32, 32)
+    mse = (a - b).square().flatten(1).mean(1)
+    assert torch.allclose(wavelet_mse(a, b, 5, 1.0), mse, atol=1e-6), "orthonormal Haar preserves energy"
+    assert torch.allclose(haar_dwt(a).square().sum(), a.square().sum(), rtol=1e-5)
+    smooth = torch.ones(1, 3, 32, 32)
+    noisy = torch.randn(1, 3, 32, 32)
+    # high-frequency error is up-weighted relative to a constant (pure low-pass) error of equal energy
+    lo = wavelet_mse(smooth * noisy.square().mean().sqrt(), torch.zeros_like(smooth), 3, 4.0)
+    hi = wavelet_mse(noisy, torch.zeros_like(noisy), 3, 4.0)
+    assert hi > lo
+
+
+def test_auction_assignment_is_optimal():
+    import itertools
+    from t2i.shortcut import auction_assignment
+    g = torch.Generator().manual_seed(0)
+    for _ in range(10):
+        c = torch.rand(6, 6, generator=g)
+        col = auction_assignment(c)
+        assert sorted(col.tolist()) == list(range(6))
+        best = min(sum(c[i, p[i]].item() for i in range(6)) for p in itertools.permutations(range(6)))
+        assert c[torch.arange(6), col].sum().item() <= best + 1e-5
+    assert auction_assignment(torch.rand(1, 1)).tolist() == [0]
+
+
+def test_ot_batches_pair_noise_and_keep_captions():
+    from t2i.shortcut import OTBatches
+
+    class Src:
+        def __init__(self):
+            self.k = 0
+
+        def __next__(self):
+            self.k += 1
+            return torch.full((4, 3, 8, 8), float(self.k)) / 10, [f"cap{self.k}_{i}" for i in range(4)]
+
+    torch.manual_seed(0)
+    ot = OTBatches(Src(), pool=3)
+    first = [next(ot) for _ in range(3)]
+    assert [b[1][0] for b in first] == ["cap1_0", "cap2_0", "cap3_0"], "captions stay with their images"
+    x = torch.cat([b[0] for b in first]).flatten(1)
+    e = torch.cat([b[2] for b in first]).flatten(1)
+    paired = (x - e).square().sum(1).mean()
+    torch.manual_seed(0)
+    rand = (x - torch.randn_like(e)).square().sum(1).mean()
+    assert paired <= rand + 1e-3
+
+
+def test_ism_loss_and_shortcut_sampler():
+    from t2i.shortcut import ism_loss, sample_shortcut
+    cfg = tiny_ism_config("/tmp")
+    m = build_model(cfg, 50)
+    with torch.no_grad():  # zero-initialised output layers would block every gradient to the d / w MLPs
+        for p in m.parameters():
+            p.add_(torch.randn_like(p) * 0.02)
+    tgt = build_model(cfg, 50).eval()
+    x0, eps = torch.rand(8, 3, 32, 32) * 2 - 1, torch.randn(8, 3, 32, 32)
+    ids = torch.randint(3, 50, (8, 16))
+    ids[:, 0], ids[:, 6:] = 1, 0
+    ids[:, 5] = 2
+    ids[1, 2:], ids[1, 1] = 0, 2  # one null caption
+    mask = ids != 0
+    null_ids, null_mask = ids[1:2], mask[1:2]
+    has_text = mask.sum(1) > 2
+    loss, logs = ism_loss(m, tgt, x0, eps, ids, mask, null_ids, null_mask, has_text, cfg["ism"], cfg["train"]["t"], 7)
+    loss.backward()
+    assert torch.isfinite(loss) and set(logs) == {"fm", "guid", "sc"}
+    assert m.unet.w_mlp[2].weight.grad.abs().sum() > 0 and m.unet.d_mlp[2].weight.grad.abs().sum() > 0
+    m.eval()
+    for steps in (1, 2, 4, 128, 3):  # 3 -> flow fallback on the shifted schedule
+        x = sample_shortcut(m, ids[:2], mask[:2], steps=steps, omega=2.0, size=32)
+        assert x.shape == (2, 3, 32, 32) and torch.isfinite(x).all()
+
+
+def test_ism_warm_start_train_export_and_test_py():
+    from t2i.export import export
+    from t2i.inference import Generator
+    from t2i.train import train
+    import test as submission
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        base = _prepared(d)
+        assert train(base, log=lambda m: None) == 6
+        cfg = tiny_ism_config(d)
+        cfg["out_dir"] = str(Path(d) / "ism_run")
+        cfg["init_from"] = {"path": str(Path(base["out_dir"]) / "ckpt_last.pt"), "ema": "0.9999"}
+        logs = []
+        assert train(cfg, log=logs.append) == 6
+        assert any("initialised from" in l for l in logs) and any("iSM:" in l for l in logs)
+        run = Path(cfg["out_dir"])
+        assert (run / "samples" / "step_0000006_n1.png").exists() and (run / "samples" / "step_0000006_n4.png").exists()
+        metrics = [json.loads(l) for l in (run / "metrics.jsonl").read_text().splitlines()]
+        assert any("loss_sc" in m for m in metrics)
+        cfg["train"]["total_steps"] = 8  # resume must not re-run init_from
+        logs = []
+        assert train(cfg, log=logs.append) == 8
+        assert any("resumed from step 6" in l for l in logs) and not any("initialised from" in l for l in logs)
+
+        ck = Path(d) / "final"
+        info = export(run, ck, sample_overrides={"steps": 2})
+        assert info["method"] == "ism" and info["sample"]["family"] == "shortcut" and "grid_steps" not in info["sample"]
+        gen = Generator(ck, device="cpu")
+        a = gen(["a dog sitting on a bench", "a dog running"], [5, 7])
+        b = gen(["a dog running"], [7])
+        assert a[0].shape == (32, 32, 3) and np.array_equal(a[1], b[0])
+        csv_path = Path(d) / "p.csv"
+        csv_path.write_text("id,prompt\n0,a dog sitting on a bench\n5,a dog running\n", encoding="utf-8")
+        out = Path(d) / "out"
+        assert submission.main(["--test-prompts", str(csv_path), "--output-dir", str(out),
+                                "--checkpoint-dir", str(ck)]) == 0
+        assert sorted(p.name for p in out.glob("*.png")) == ["image_0.png", "image_5.png"]
+
+
 def test_read_prompts_without_header():
     import test as submission
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:

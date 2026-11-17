@@ -33,7 +33,8 @@ def export(run_dir, out, ema=None, ckpt_name="ckpt_last.pt", sample_overrides=No
     model.load_state_dict(state)  # validates shapes before anything is written
     out.mkdir(parents=True, exist_ok=True)
     keep = {k: cfg[k] for k in ("res", "text", "unet", "sample")}
-    keep["sample"] = {**keep["sample"], **(sample_overrides or {})}
+    keep["method"] = cfg.get("method", "flow")
+    keep["sample"] = {k: v for k, v in {**keep["sample"], **(sample_overrides or {})}.items() if k != "grid_steps"}
     keep["source"] = {"run_dir": str(run_dir), "checkpoint": ckpt_name, "step": ck["step"], "ema": decay,
                       "params": param_breakdown(model)}
     torch.save({k: v.to(torch.bfloat16) for k, v in state.items()}, out / "model.pt")
@@ -50,8 +51,9 @@ def main(argv=None):
     ap.add_argument("--from", dest="ckpt", default="ckpt_last.pt", help="checkpoint file in run-dir")
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--cfg", type=float, default=None)
+    ap.add_argument("--omega", type=float, default=None, help="shortcut models: intrinsic guidance scale")
     args = ap.parse_args(argv)
-    ov = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg)) if v is not None}
+    ov = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg), ("omega", args.omega)) if v is not None}
     print(json.dumps(export(args.run_dir, args.out, args.ema, args.ckpt, ov)["source"], indent=1))
 
 
