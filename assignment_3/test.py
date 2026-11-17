@@ -55,6 +55,9 @@ def main(argv=None):
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--steps", type=int, default=None, help="override sampler steps")
     ap.add_argument("--cfg", type=float, default=None, help="override guidance scale")
+    ap.add_argument("--method", choices=("euler", "midpoint", "heun", "rk4"), default=None,
+                    help="override ODE solver")
+    ap.add_argument("--time-schedule", choices=("linear", "edm"), default=None)
     args = ap.parse_args(argv)
 
     import torch
@@ -73,7 +76,9 @@ def main(argv=None):
 
     t0 = time.time()
     gen = Generator(ckpt)
-    overrides = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg)) if v is not None}
+    overrides = {k: v for k, v in
+                 (("steps", args.steps), ("cfg", args.cfg), ("method", args.method),
+                  ("time_schedule", args.time_schedule)) if v is not None}
     print(f"device {gen.device} | params {gen.params()['total'] / 1e6:.2f}M | {len(prompts)} prompts | "
           f"model load {time.time() - t0:.1f}s", flush=True)
 

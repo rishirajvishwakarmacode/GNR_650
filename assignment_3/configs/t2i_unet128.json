@@ -1,8 +1,8 @@
 {
-  "name": "unet128_v1",
+  "name": "unet128_minsnr_v1",
   "dataset_dir": "/janaki/common/rishiraj/gnr650_assignment3/data/dataset/dogs_v1",
   "packed_dir": "/janaki/common/rishiraj/gnr650_assignment3/data/packed/dogs_v1_128",
-  "out_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/unet128_v1",
+  "out_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/unet128_minsnr_v1",
   "prompts_file": "prompts/ta_style_prompts.txt",
   "res": 128,
 
@@ -26,7 +26,20 @@
     "total_steps": 200000,
     "p_uncond": 0.1,
     "ema_decays": [0.999, 0.9999],
-    "t": {"mean": 0.0, "std": 1.0, "shift": 2.0},
+    "t": {
+      "distribution": "logit_normal",
+      "mean": 0.0,
+      "std": 1.0,
+      "shift": 2.0,
+      "path": "linear",
+      "weighting": "min_snr",
+      "min_snr_gamma": 5.0,
+      "sigmoid_k": 2.0,
+      "edm_p_mean": -1.2,
+      "edm_p_std": 1.2,
+      "edm_sigma_data": 0.5,
+      "normalize_weights": false
+    },
     "workers": 8,
     "compile": true,
     "log_every": 50,
@@ -39,5 +52,30 @@
     "seed": 0
   },
 
-  "sample": {"steps": 28, "cfg": 4.0, "shift": 2.0, "method": "euler"}
+  "distill": {
+    "teacher_steps": 16,
+    "student_steps": 8,
+    "total_steps": 30000,
+    "batch_size": 8,
+    "lr": 2e-5,
+    "warmup_steps": 500,
+    "ema_decay": 0.9999,
+    "t": {"weighting": "none"},
+    "log_every": 50,
+    "ckpt_every": 2000,
+    "max_hours": 23.4,
+    "seed": 1
+  },
+
+  "sample": {
+    "steps": 28,
+    "cfg": 4.0,
+    "shift": 2.0,
+    "method": "euler",
+    "path": "linear",
+    "time_schedule": "linear",
+    "edm_rho": 7.0,
+    "edm_sigma_min": 0.002,
+    "edm_sigma_max": 80.0
+  }
 }

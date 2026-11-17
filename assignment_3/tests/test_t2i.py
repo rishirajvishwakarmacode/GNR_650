@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from curation_helpers import REPO_ROOT, rand_image, run_all  # noqa: E402
 
 from t2i.data import PackedDataset, action_weights, pick_caption  # noqa: E402
-from t2i.flow import sample, schedule, shift_t  # noqa: E402
+from t2i.flow import loss_weights, make_noisy, sample, schedule, shift_t  # noqa: E402
 from t2i.model import build_model, param_breakdown  # noqa: E402
 
 ACTIONS = ["sitting", "standing", "running", "lying", "catching a ball"]
@@ -132,6 +132,9 @@ def test_flow_schedule_and_sampler_shapes():
     assert torch.all(s[1:] >= s[:-1]) and s[0] == 0 and s[-1] == 1 and s[5] > 0.5
     ts = schedule(5, 2.0, torch.device("cpu"))
     assert ts[0] == 1 and ts[-1] == 0
+    edm_ts = schedule(5, 1.0, torch.device("cpu"), kind="edm", path="linear")
+    assert len(edm_ts) == 6 and edm_ts[0] == 1 and edm_ts[-1] == 0
+    assert torch.all(edm_ts[1:] <= edm_ts[:-1])
     cfg = tiny_config("/tmp")
     m = build_model(cfg, 50).eval()
     ids = torch.randint(1, 50, (2, 16))
@@ -139,7 +142,19 @@ def test_flow_schedule_and_sampler_shapes():
     mask[:, :5] = True
     null_ids, null_mask = torch.zeros(1, 16, dtype=torch.long), torch.zeros(1, 16, dtype=torch.bool)
     null_ids[0, :2], null_mask[0, :2] = 1, True
-    for kw in ({"cfg": 1.0}, {"cfg": 3.0, "method": "heun"}):
+    x0, eps = torch.randn(4, 3, 8, 8), torch.randn(4, 3, 8, 8)
+    times = torch.tensor([0.05, 0.25, 0.5, 0.95])
+    for path in ("linear", "cosine"):
+        xt, target = make_noisy(x0, eps, times, path)
+        assert xt.shape == target.shape == x0.shape
+        for weighting in ("none", "min_snr", "sigmoid", "elbo"):
+            weights = loss_weights(times, path=path, weighting=weighting, normalize=True)
+            assert weights.shape == times.shape and torch.isfinite(weights).all() and torch.all(weights > 0)
+            assert torch.allclose(weights.mean(), torch.tensor(1.0), atol=1e-5)
+
+    for kw in ({"cfg": 1.0}, {"cfg": 3.0, "method": "midpoint"},
+               {"cfg": 3.0, "method": "heun", "time_schedule": "edm"},
+               {"cfg": 1.0, "method": "rk4", "path": "cosine"}):
         x = sample(m, ids, mask, null_ids, null_mask, steps=3, size=32, **kw)
         assert x.shape == (2, 3, 32, 32) and torch.isfinite(x).all()
 
@@ -163,6 +178,18 @@ def test_train_resume_export_and_test_py():
         cfg["train"]["total_steps"] = 8  # resume continues from the saved step
         assert train(cfg, log=logs.append) == 8
         assert any("resumed from step 6" in l for l in logs)
+
+        from t2i.distill import distill
+        distilled = Path(d) / "distilled"
+        assert distill(run, distilled, {
+            "teacher_steps": 4, "student_steps": 2, "total_steps": 1,
+            "batch_size": 2, "lr": 1e-4, "warmup_steps": 1,
+            "log_every": 1, "ckpt_every": 1, "max_hours": 1.0,
+            "t": {"weighting": "none"},
+        }, log=logs.append) == 1
+        distilled_cfg = json.loads((distilled / "config.json").read_text())
+        assert distilled_cfg["sample"]["steps"] == 2
+        assert (distilled / "ckpt_last.pt").exists()
 
         ck = Path(d) / "final"
         info = export(run, ck)

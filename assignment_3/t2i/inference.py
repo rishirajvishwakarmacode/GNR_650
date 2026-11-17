@@ -45,5 +45,8 @@ class Generator:
         ids, mask = self.tok(prompts)
         x = sample(self.model, ids.to(self.device), mask.to(self.device), self.null_ids, self.null_mask,
                    steps=sc["steps"], cfg=sc["cfg"], shift=sc["shift"], size=self.res, method=sc["method"],
-                   noise=noise)
+                   noise=noise, path=sc.get("path", "linear"),
+                   time_schedule=sc.get("time_schedule", "linear"),
+                   edm_rho=sc.get("edm_rho", 7.0), edm_sigma_min=sc.get("edm_sigma_min", 0.002),
+                   edm_sigma_max=sc.get("edm_sigma_max", 80.0))
         return list(to_uint8(x))

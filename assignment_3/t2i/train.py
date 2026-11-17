@@ -31,7 +31,7 @@ if __package__ in (None, ""):
     __package__ = "t2i"
 
 from .data import DeviceBatches, PackedDataset, action_weights, read_meta
-from .flow import flow_loss, sample, to_uint8
+from .flow import flow_loss, loss_weights, make_noisy, sample, sample_t, to_uint8
 from .model import build_model, param_breakdown
 from .tokenizer import TextTokenizer
 
@@ -79,22 +79,35 @@ def ema_update(ema_params, params, decay):
 
 
 @torch.no_grad()
-def val_loss(model, val_x, val_ids, val_mask, t_cfg, device, seed=1234):
+def val_loss(model, val_x, val_ids, val_mask, t_cfg, device, seed=1234, return_unweighted=False):
     """Fixed images, noise and timesteps, so values are comparable across steps."""
     g = torch.Generator(device="cpu").manual_seed(seed)
-    total, n = 0.0, 0
+    total, unweighted_total, n = 0.0, 0.0, 0
     for s in range(0, len(val_x), 64):
         x0 = val_x[s:s + 64].to(device)
-        t = torch.sigmoid(torch.randn(len(x0), generator=g) * t_cfg["std"] + t_cfg["mean"])
-        k = t_cfg["shift"]
-        t = (k * t / (1 + (k - 1) * t)).clamp(1e-5, 1 - 1e-5).to(device)
+        t = sample_t(
+            len(x0), torch.device("cpu"), mean=t_cfg.get("mean", 0.0), std=t_cfg.get("std", 1.0),
+            shift=t_cfg.get("shift", 1.0), distribution=t_cfg.get("distribution", "logit_normal"),
+            generator=g, path=t_cfg.get("path", "linear"),
+            edm_p_mean=t_cfg.get("edm_p_mean", -1.2), edm_p_std=t_cfg.get("edm_p_std", 1.2),
+        ).to(device)
         eps = torch.randn(x0.shape, generator=g).to(device)
-        tt = t[:, None, None, None]
+        xt, target = make_noisy(x0, eps, t, t_cfg.get("path", "linear"))
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
-            v = model((1 - tt) * x0 + tt * eps, t, val_ids[s:s + 64].to(device), val_mask[s:s + 64].to(device))
-        total += torch.sum((v.float() - (eps - x0)) ** 2).item() / x0[0].numel()
+            v = model(xt, t, val_ids[s:s + 64].to(device), val_mask[s:s + 64].to(device))
+        per_example = (v.float() - target).square().flatten(1).mean(1)
+        weights = loss_weights(
+            t, path=t_cfg.get("path", "linear"), weighting=t_cfg.get("weighting", "none"),
+            min_snr_gamma=t_cfg.get("min_snr_gamma", 5.0), sigmoid_k=t_cfg.get("sigmoid_k", 2.0),
+            edm_sigma_data=t_cfg.get("edm_sigma_data", 0.5),
+            normalize=t_cfg.get("normalize_weights", False),
+        )
+        total += torch.sum(weights * per_example).item()
+        unweighted_total += torch.sum(per_example).item()
         n += len(x0)
-    return total / n
+    objective = total / n
+    unweighted = unweighted_total / n
+    return (objective, unweighted) if return_unweighted else objective
 
 
 def _try_step(model, bs, res, max_len, vocab, device):
@@ -259,12 +272,23 @@ def train(cfg, log=None, max_steps=None):
             loss_acc, n_acc = 0.0, 0
         if step % tc["val_every"] == 0 or step == end:
             ema = ema_for(emas, step)
-            vl = {"raw": val_loss(model.eval(), val_x, val_ids, val_mask, tc["t"], device),
-                  "ema": val_loss(ema, val_x, val_ids, val_mask, tc["t"], device)}
+            raw, raw_unweighted = val_loss(
+                model.eval(), val_x, val_ids, val_mask, tc["t"], device, return_unweighted=True
+            )
+            ema_objective, ema_unweighted = val_loss(
+                ema, val_x, val_ids, val_mask, tc["t"], device, return_unweighted=True
+            )
+            vl = {
+                "raw": raw, "ema": ema_objective,
+                "raw_unweighted": raw_unweighted, "ema_unweighted": ema_unweighted,
+            }
             model.train()
             with open(out / "metrics.jsonl", "a", encoding="utf-8") as f:
                 f.write(json.dumps({"step": step, "val_loss": vl}) + "\n")
-            log(f"step {step} val loss raw {vl['raw']:.4f} ema {vl['ema']:.4f}")
+            log(
+                f"step {step} val objective raw {vl['raw']:.4f} ema {vl['ema']:.4f} | "
+                f"common unweighted raw {vl['raw_unweighted']:.4f} ema {vl['ema_unweighted']:.4f}"
+            )
         if step % tc["sample_every"] == 0 or step == end:
             ema = ema_for(emas, step)
             ids_p, mask_p = tok(grid_prompts)
@@ -272,7 +296,11 @@ def train(cfg, log=None, max_steps=None):
             sc = cfg["sample"]
             imgs = sample(ema, ids_p.to(device), mask_p.to(device), null_ids.to(device), null_mask.to(device),
                           steps=sc["steps"], cfg=sc["cfg"], shift=sc["shift"], size=cfg["res"],
-                          method=sc["method"], generator=g)
+                          method=sc["method"], generator=g,
+                          path=sc.get("path", tc["t"].get("path", "linear")),
+                          time_schedule=sc.get("time_schedule", "linear"),
+                          edm_rho=sc.get("edm_rho", 7.0), edm_sigma_min=sc.get("edm_sigma_min", 0.002),
+                          edm_sigma_max=sc.get("edm_sigma_max", 80.0))
             save_grid(to_uint8(imgs), out / "samples" / f"step_{step:07d}.png")
         if step % tc["ckpt_every"] == 0 or step == end:
             checkpoint()
@@ -292,8 +320,41 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
     ap.add_argument("--smoke", action="store_true", help="300 steps, small batch, out_dir suffixed _smoke")
+    ap.add_argument("--weighting", choices=("none", "min_snr", "sigmoid", "elbo", "edm"), default=None,
+                    help="override train.t.weighting for an objective ablation")
+    ap.add_argument("--min-snr-gamma", type=float, default=None)
+    ap.add_argument("--sigmoid-k", type=float, default=None)
+    ap.add_argument("--t-distribution", choices=("uniform", "logit_normal", "edm_lognormal"), default=None)
+    ap.add_argument("--t-shift", type=float, default=None)
+    ap.add_argument("--edm-p-mean", type=float, default=None)
+    ap.add_argument("--edm-p-std", type=float, default=None)
+    ap.add_argument("--edm-sigma-data", type=float, default=None)
+    ap.add_argument("--path", choices=("linear", "cosine"), default=None,
+                    help="override the training and sampling probability path")
+    ap.add_argument("--out-dir", default=None, help="override out_dir (recommended for ablations)")
     args = ap.parse_args(argv)
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    if args.weighting is not None:
+        cfg["train"]["t"]["weighting"] = args.weighting
+    if args.min_snr_gamma is not None:
+        cfg["train"]["t"]["min_snr_gamma"] = args.min_snr_gamma
+    if args.sigmoid_k is not None:
+        cfg["train"]["t"]["sigmoid_k"] = args.sigmoid_k
+    if args.t_distribution is not None:
+        cfg["train"]["t"]["distribution"] = args.t_distribution
+    if args.t_shift is not None:
+        cfg["train"]["t"]["shift"] = args.t_shift
+    if args.edm_p_mean is not None:
+        cfg["train"]["t"]["edm_p_mean"] = args.edm_p_mean
+    if args.edm_p_std is not None:
+        cfg["train"]["t"]["edm_p_std"] = args.edm_p_std
+    if args.edm_sigma_data is not None:
+        cfg["train"]["t"]["edm_sigma_data"] = args.edm_sigma_data
+    if args.path is not None:
+        cfg["train"]["t"]["path"] = args.path
+        cfg["sample"]["path"] = args.path
+    if args.out_dir is not None:
+        cfg["out_dir"] = args.out_dir
     if args.smoke:
         cfg = smoke_overrides(cfg)
     train(cfg)
