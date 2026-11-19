@@ -3,7 +3,7 @@
  "method": "ism",
  "dataset_dir": "/janaki/common/rishiraj/gnr650_assignment3/data/dataset/dogs_v1",
  "packed_dir": "/janaki/common/rishiraj/gnr650_assignment3/data/packed/dogs_v1_128",
- "out_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch",
+ "out_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2",
  "prompts_file": "prompts/ta_style_prompts.txt",
  "res": 128,
  "tokenizer": {
@@ -49,7 +49,7 @@
   "hflip": true
  },
  "ism": {
-  "sc_frac": 0.25,
+  "sc_frac": 0.5,
   "w_max": 3.5,
   "w_step": 0.25,
   "t_interval": 0.3,
@@ -58,7 +58,10 @@
    "levels": 5,
    "hf_weight": 1.0
   },
-  "ot_pool": 32
+  "ot_pool": 32,
+  "guided_frac": 0.5,
+  "guid_ema": 0.9999,
+  "guidance_start": 30000
  },
  "train": {
   "batch_size": 64,

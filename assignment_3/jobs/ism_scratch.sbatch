@@ -17,10 +17,12 @@
 # Watch: <out_dir>/train.log, metrics.jsonl, samples/step_*_n{1,2,4,8,128}.png
 # Run from the repo root once: mkdir -p assignment_3/logs/t2i   (SLURM will not create it)
 
+export MAMBA_ROOT_PREFIX=/users/student/pg/pg25/yashs/micromamba
+eval "$(/users/student/pg/pg25/yashs/.local/bin/micromamba shell hook --shell bash)"
+micromamba activate gnr_assignment_env
 export PYTHONNOUSERSITE=1
 cd /users/student/pg/pg25/yashs/gnr/GNR_650/assignment_3
 
 echo "host $(hostname) | gpus ${CUDA_VISIBLE_DEVICES} | cpus $(nproc) | $(date)"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
-/users/student/pg/pg25/yashs/.local/bin/micromamba run --no-capture-output -n gnr_assignment_env \
-    python -u -m t2i.train --config configs/t2i_ism128_scratch.json
+python -u -m t2i.train --config configs/t2i_ism128_scratch.json

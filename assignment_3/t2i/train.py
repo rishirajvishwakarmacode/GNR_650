@@ -206,20 +206,28 @@ def train(cfg, log=None, max_steps=None):
     null_ids, null_mask = tok([""])
     ic = cfg.get("ism", {})
     levels = cfg["unet"].get("step_levels", 7)
+    guidance_start = int(ic.get("guidance_start", 0))
     if method == "ism":
         target_decay = float(ic["target_ema"])
         if target_decay not in emas:
             raise SystemExit(f"ism.target_ema {target_decay} must be one of train.ema_decays {tc['ema_decays']}")
-        log(f"iSM: sc_frac {ic['sc_frac']} | w in [0, {ic['w_max']}] step {ic['w_step']} | t_interval {ic['t_interval']} | "
-            f"target EMA {target_decay} | wavelet {ic.get('wavelet')} | OT pool {ic.get('ot_pool', 0)} | levels {levels}")
+        guid_decay = float(ic.get("guid_ema", 0.9999))
+        if guid_decay not in emas:
+            raise SystemExit(f"ism.guid_ema {guid_decay} must be one of train.ema_decays {tc['ema_decays']}")
+        guid_model = emas[guid_decay]
+        log(f"iSM: sc_frac {ic['sc_frac']} | w in [0, {ic['w_max']}] step {ic['w_step']} guided_frac "
+            f"{ic.get('guided_frac', 0.5)} | guidance from step {guidance_start} (gap from EMA {guid_decay}) | "
+            f"t_interval {ic['t_interval']} | target EMA {target_decay} | wavelet {ic.get('wavelet')} | "
+            f"OT pool {ic.get('ot_pool', 0)} | levels {levels}")
 
-    def compute_loss(f, f_target, x0, ids, mask, eps=None, has_text=None):
+    def compute_loss(f, f_target, x0, ids, mask, eps=None, has_text=None, guidance_on=True):
         if method == "flow":
             return flow_loss(f, x0, ids, mask, tc["t"]), {}
         eps = torch.randn_like(x0) if eps is None else eps
         has_text = mask.sum(1) > 2 if has_text is None else has_text  # more than [BOS][EOS]
         return ism_loss(f, f_target, x0, eps, ids, mask, null_ids.to(device), null_mask.to(device), has_text,
-                        ic, tc["t"], levels)
+                        ic, tc["t"], levels, guid_model=guid_model if method == "ism" else None,
+                        guidance_on=guidance_on)
 
     if device.type == "cuda":
         probe = None
@@ -283,13 +291,13 @@ def train(cfg, log=None, max_steps=None):
             g["lr"] = lr_at(step, tc)
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
             try:
-                loss, parts = compute_loss(fwd, fwd_target, x0, ids, mask, eps, has_text)
+                loss, parts = compute_loss(fwd, fwd_target, x0, ids, mask, eps, has_text, guidance_on=step >= guidance_start)
             except Exception as e:  # noqa: BLE001 - torch.compile errors surface on the first call
                 if fwd is model:
                     raise
                 log(f"compiled model failed ({type(e).__name__}: {str(e)[:200]}); continuing eager")
                 fwd, fwd_target = model, target
-                loss, parts = compute_loss(fwd, fwd_target, x0, ids, mask, eps, has_text)
+                loss, parts = compute_loss(fwd, fwd_target, x0, ids, mask, eps, has_text, guidance_on=step >= guidance_start)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         gnorm = torch.nn.utils.clip_grad_norm_(params, tc["grad_clip"])

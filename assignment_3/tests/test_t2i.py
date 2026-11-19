@@ -295,7 +295,8 @@ def test_ism_loss_and_shortcut_sampler():
     mask = ids != 0
     null_ids, null_mask = ids[1:2], mask[1:2]
     has_text = mask.sum(1) > 2
-    loss, logs = ism_loss(m, tgt, x0, eps, ids, mask, null_ids, null_mask, has_text, cfg["ism"], cfg["train"]["t"], 7)
+    loss, logs = ism_loss(m, tgt, x0, eps, ids, mask, null_ids, null_mask, has_text, cfg["ism"], cfg["train"]["t"], 7,
+                          guid_model=tgt)
     loss.backward()
     assert torch.isfinite(loss) and set(logs) == {"fm", "guid", "sc"}
     assert m.unet.w_mlp[2].weight.grad.abs().sum() > 0 and m.unet.d_mlp[2].weight.grad.abs().sum() > 0
@@ -341,6 +342,58 @@ def test_ism_warm_start_train_export_and_test_py():
         assert submission.main(["--test-prompts", str(csv_path), "--output-dir", str(out),
                                 "--checkpoint-dir", str(ck)]) == 0
         assert sorted(p.name for p in out.glob("*.png")) == ["image_0.png", "image_5.png"]
+
+
+def test_guidance_draw_keeps_plain_share_and_null_captions_plain():
+    from t2i.shortcut import _draw_guidance
+    cfg = tiny_ism_config("/tmp")["ism"]
+    g = torch.Generator().manual_seed(0)
+    has_text = torch.ones(4000, dtype=torch.bool)
+    w = _draw_guidance(has_text, cfg, torch.device("cpu"), generator=g)
+    frac = (w > 0).float().mean().item()
+    assert abs(frac - cfg.get("guided_frac", 0.5)) < 0.03, frac  # half the captioned samples are guided
+    assert set(w.unique().tolist()) <= {0.0} | {round(i * cfg["w_step"], 6) for i in range(1, 15)}
+    w_null = _draw_guidance(torch.zeros(100, dtype=torch.bool), cfg, torch.device("cpu"), generator=g)
+    assert (w_null == 0).all(), "null captions never get guidance"
+
+
+def test_ism_guidance_uses_slow_ema_and_can_be_switched_off():
+    from t2i.shortcut import ism_loss
+    cfg = tiny_ism_config("/tmp")
+    m = build_model(cfg, 50)
+    slow = build_model(cfg, 50).eval()
+    x0, eps = torch.rand(8, 3, 32, 32) * 2 - 1, torch.randn(8, 3, 32, 32)
+    ids = torch.randint(3, 50, (8, 16)); ids[:, 0], ids[:, 6:] = 1, 0; ids[:, 5] = 2
+    mask = ids != 0
+    null_ids = torch.zeros(1, 16, dtype=torch.long); null_ids[0, :2] = 1  # [BOS][EOS] = empty caption
+    null_mask = null_ids != 0
+    has_text = mask.sum(1) > 2
+
+    calls = []
+    class Spy(torch.nn.Module):
+        def __init__(self, inner):
+            super().__init__(); self.inner = inner
+        def forward(self, *a, **k):
+            calls.append(1); return self.inner(*a, **k)
+
+    spy = Spy(slow)
+    torch.manual_seed(0)
+    loss, logs = ism_loss(m, m, x0, eps, ids, mask, null_ids, null_mask, has_text, cfg["ism"], cfg["train"]["t"], 7,
+                          guid_model=spy)
+    assert calls, "guidance gap must be computed with the slow model"
+    assert torch.isfinite(loss)
+
+    try:
+        ism_loss(m, m, x0, eps, ids, mask, null_ids, null_mask, has_text, cfg["ism"], cfg["train"]["t"], 7)
+        raise AssertionError("missing guid_model should raise while guidance is on")
+    except ValueError:
+        pass
+
+    calls.clear()
+    torch.manual_seed(0)
+    loss_off, logs_off = ism_loss(m, m, x0, eps, ids, mask, null_ids, null_mask, has_text, cfg["ism"],
+                                  cfg["train"]["t"], 7, guid_model=None, guidance_on=False)
+    assert torch.isfinite(loss_off) and not calls and logs_off["guid"] != logs_off["guid"], "NaN guid when off"
 
 
 def test_read_prompts_without_header():

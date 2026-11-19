@@ -67,21 +67,34 @@ def wavelet_mse(pred, target, levels=0, hf_weight=1.0):
     return torch.stack(terms).mean(0)
 
 
-def _guidance_grid(n, ic, device, generator=None):
+def _draw_guidance(has_text, ic, device, generator=None):
+    """Per-sample guidance scale w, (B,) float. Null captions always get 0. A captioned sample is
+    guided with probability guided_frac (default 0.5); a guided sample takes a nonzero grid value
+    in {w_step, ..., w_max}. The rest (and every null caption) train the plain velocity, so the
+    plain share of the batch no longer depends on the size of the grid."""
+    n = has_text.shape[0]
+    zeros = torch.zeros(n, device=device)
     k = int(round(ic["w_max"] / ic["w_step"]))
-    return torch.randint(0, k + 1, (n,), device=device, generator=generator).float() * ic["w_step"]
+    if k == 0:
+        return zeros
+    idx = torch.randint(1, k + 1, (n,), device=device, generator=generator).float()
+    guided = torch.rand(n, device=device, generator=generator) < float(ic.get("guided_frac", 0.5))
+    return torch.where(has_text & guided, idx * float(ic["w_step"]), zeros)
 
 
 def ism_loss(model, target_model, x0, eps, ids, mask, null_ids, null_mask, has_text, ic, t_cfg, levels,
-             generator=None):
+             generator=None, guid_model=None, guidance_on=True):
     """iSM objective for one batch. model / target_model are callables with the TextToImage.forward
     signature (online weights / fast target EMA). null_ids/null_mask: (1, L) tokenised empty caption.
     has_text: (B,) bool, False for dropped (null) captions; those always get w = 0.
+    guid_model: the slow EMA used for the guidance gap s_c - s_u (required when guidance is on). Using
+    the training model here lets the target drift with the weights it trains (the feedback loop).
+    guidance_on: False before ism.guidance_start, so the plain model learns conditioning first.
     -> (loss, {"fm", "guid", "sc"}: per-part mean losses as floats, NaN when a part is empty)"""
     b, dev = x0.shape[0], x0.device
     n_sc = int(round(b * ic["sc_frac"])) if b > 1 else 0
     n_fm = b - n_sc
-    w = torch.where(has_text, _guidance_grid(b, ic, dev, generator), torch.zeros(b, device=dev))
+    w = _draw_guidance(has_text, ic, dev, generator) if guidance_on else torch.zeros(b, device=dev)
 
     # ---- flow matching + intrinsic guidance targets (d = 0)
     t_fm = sample_t(n_fm, dev, t_cfg["mean"], t_cfg["std"], t_cfg["shift"])
@@ -90,9 +103,11 @@ def ism_loss(model, target_model, x0, eps, ids, mask, null_ids, null_mask, has_t
     xt_fm = (1 - tt) * x_fm + tt * e_fm
     w_eff = w[:n_fm] * (t_fm <= 1.0 - ic["t_interval"]).float()
     target_fm = e_fm - x_fm
-    if ic["w_max"] > 0:
+    if ic["w_max"] > 0 and guidance_on:
+        if guid_model is None:
+            raise ValueError("ism_loss: guid_model (slow EMA) is required when guidance is on")
         with torch.no_grad():
-            s = model(torch.cat([xt_fm, xt_fm]), torch.cat([t_fm, t_fm]),
+            s = guid_model(torch.cat([xt_fm, xt_fm]), torch.cat([t_fm, t_fm]),
                       torch.cat([ids[:n_fm], null_ids.expand(n_fm, -1)]),
                       torch.cat([mask[:n_fm], null_mask.expand(n_fm, -1)]), d=0.0, w=0.0).float()
             s_c, s_u = s.chunk(2)
