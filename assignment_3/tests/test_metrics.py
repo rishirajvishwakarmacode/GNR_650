@@ -169,6 +169,10 @@ def test_settings_and_nfe():
     assert nfe_per_image({"steps": 28, "cfg": 4.0, "method": "euler"}) == 56
     assert nfe_per_image({"steps": 4, "cfg": 1.0, "method": "euler"}) == 4
     assert nfe_per_image({"steps": 3, "cfg": 4.0, "method": "heun"}) == 10
+    assert nfe_per_image({"steps": 3, "cfg": 1.0, "method": "midpoint"}) == 6
+    assert nfe_per_image({"steps": 3, "cfg": 4.0, "method": "midpoint"}) == 12
+    assert nfe_per_image({"steps": 3, "cfg": 1.0, "method": "rk4"}) == 9
+    assert nfe_per_image({"steps": 3, "cfg": 4.0, "method": "rk4"}) == 18
     assert nfe_per_image({"family": "shortcut", "steps": 4, "omega": 3.0}) == 4
     check_setting({"steps": 2}, {"steps": 28, "cfg": 4.0})
     for bad in ("steps", "step=4"):

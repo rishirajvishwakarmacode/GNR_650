@@ -52,12 +52,15 @@ def check_setting(setting, sample_cfg):
 
 def nfe_per_image(sc):
     """Network evaluations per image for a full sample config (text encoder excluded).
-    flow: steps (Euler) or 2*steps-1 (Heun, last step Euler), doubled when CFG != 1.
+    flow (t2i.flow.sample / ode_step): Euler steps, midpoint 2*steps, Heun 2*steps-1, RK4 4*steps-3
+    (Heun and RK4 take a plain Euler last step), doubled when CFG != 1.
     shortcut: one evaluation per step, guidance is inside the model."""
     steps = int(sc["steps"])
     if sc.get("family", "flow") == "shortcut":
         return steps
-    evals = 2 * steps - 1 if sc.get("method", "euler") == "heun" else steps
+    per_step, saved_on_last = {"euler": (1, 0), "midpoint": (2, 0), "heun": (2, 1), "rk4": (4, 3)}[
+        sc.get("method", "euler")]
+    evals = per_step * steps - (saved_on_last if steps > 0 else 0)
     return evals * (2 if float(sc.get("cfg", 1.0)) != 1.0 else 1)
 
 
