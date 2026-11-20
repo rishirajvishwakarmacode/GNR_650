@@ -4,3 +4,4 @@ torch
 numpy
 pillow
 tokenizers
+huggingface_hub

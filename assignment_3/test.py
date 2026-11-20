@@ -4,14 +4,16 @@
 
 The CSV has a header `id,prompt`; the image for id K is saved as
 <output-dir>/image_K.png. Prompts may contain commas (quoted or not).
-Model: from-scratch text encoder + pixel U-Net (see t2i/), checkpoint in
-checkpoints/final/ (fetched by setup.bash if not in the repo).
+Model: from-scratch text encoder + pixel U-Net (see t2i/). On the first run every
+file of the Hugging Face repo HF_REPO_ID (model.pt, config.json, tokenizer.json,
+metrics.json, ...) is downloaded into checkpoints/; later runs reuse it.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import os
 import sys
 import time
 import zlib
@@ -19,6 +21,70 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO))
+
+HF_REPO_ID = "RishirajVishwakarma/GNR_650_assignment3"   # <-- set this to your Hugging Face model repo
+HF_REVISION = "main"
+REQUIRED_FILES = ("model.pt", "config.json", "tokenizer.json")   # what Generator needs
+
+
+def _auth(token):
+    return {"Authorization": f"Bearer {token}"} if token else {}
+
+
+def _repo_files(repo_id, revision, token):
+    """List every file in the HF model repo (public Hub API, no huggingface_hub needed)."""
+    import json
+    import urllib.request
+    url = f"https://huggingface.co/api/models/{repo_id}/revision/{revision}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=_auth(token)), timeout=60) as r:
+        info = json.load(r)
+    return [s["rfilename"] for s in info.get("siblings", [])]
+
+
+def _download_file(repo_id, filename, revision, dest_dir, token):
+    """Plain HTTPS download of one repo file to dest_dir/filename (sub-folders kept)."""
+    import urllib.request
+    dest = dest_dir / filename
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    url = f"https://huggingface.co/{repo_id}/resolve/{revision}/{filename}"
+    tmp = dest.with_name(dest.name + ".part")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=_auth(token)), timeout=60) as r, \
+            open(tmp, "wb") as f:
+        while chunk := r.read(1 << 20):
+            f.write(chunk)
+    tmp.replace(dest)  # never leaves a half-written file behind
+
+
+def ensure_checkpoint(ckpt_dir, repo_id, revision, force=False):
+    """Download every file of the HF repo into ckpt_dir (created if needed). Skipped when the
+    required files are already there, unless force=True. Uses huggingface_hub.snapshot_download
+    when installed, else the Hub's HTTP API. 5 attempts with back-off."""
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    if not force and all((ckpt_dir / f).exists() for f in REQUIRED_FILES):
+        print(f"checkpoint found in {ckpt_dir}; skipping download (--force-download to refresh)", flush=True)
+        return
+    if "<" in repo_id:
+        sys.exit("set HF_REPO_ID in test.py (or pass --hf-repo) to the Hugging Face repo with the checkpoint")
+    token = os.environ.get("HF_TOKEN")  # only needed for a private repo
+    print(f"downloading all files of huggingface.co/{repo_id} ({revision}) -> {ckpt_dir}", flush=True)
+    for attempt in range(1, 6):
+        try:
+            try:
+                from huggingface_hub import snapshot_download
+                snapshot_download(repo_id=repo_id, revision=revision, local_dir=str(ckpt_dir),
+                                  token=token, force_download=force)
+            except ImportError:
+                for name in _repo_files(repo_id, revision, token):
+                    if force or not (ckpt_dir / name).exists():
+                        print(f"  {name}", flush=True)
+                        _download_file(repo_id, name, revision, ckpt_dir, token)
+            break
+        except Exception as e:  # network hiccup, rate limit, ...
+            print(f"  attempt {attempt} failed: {e}", flush=True)
+            time.sleep(5 * attempt)
+    else:
+        sys.exit(f"could not download the checkpoint from {repo_id}")
+    print("checkpoint files: " + ", ".join(sorted(p.name for p in ckpt_dir.iterdir() if p.is_file())), flush=True)
 
 
 def read_prompts(path):
@@ -51,7 +117,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--test-prompts", required=True, help="absolute path to the prompts CSV")
     ap.add_argument("--output-dir", required=True, help="directory for image_<id>.png")
-    ap.add_argument("--checkpoint-dir", default=str(REPO / "checkpoints" / "final"))
+    ap.add_argument("--checkpoint-dir", default=str(REPO / "checkpoints"))
+    ap.add_argument("--hf-repo", default=HF_REPO_ID, help="Hugging Face repo with the checkpoint files")
+    ap.add_argument("--hf-revision", default=HF_REVISION, help="branch, tag or commit of the HF repo")
+    ap.add_argument("--no-download", action="store_true", help="use checkpoint-dir as is (offline)")
+    ap.add_argument("--force-download", action="store_true", help="re-download even if the files exist")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--steps", type=int, default=None, help="override sampler steps")
     ap.add_argument("--cfg", type=float, default=None, help="override guidance scale")
@@ -60,13 +130,17 @@ def main(argv=None):
     ap.add_argument("--time-schedule", choices=("linear", "edm"), default=None)
     args = ap.parse_args(argv)
 
+    ckpt = Path(args.checkpoint_dir)
+    if not args.no_download:
+        ensure_checkpoint(ckpt, args.hf_repo, args.hf_revision, force=args.force_download)
+    for name in REQUIRED_FILES:
+        if not (ckpt / name).exists():
+            sys.exit(f"checkpoint file missing: {ckpt / name}")
+
     import torch
     from PIL import Image
     from t2i.inference import Generator
 
-    ckpt = Path(args.checkpoint_dir)
-    if not (ckpt / "model.pt").exists():
-        sys.exit(f"checkpoint not found at {ckpt}/model.pt; run `bash setup.bash` first")
     prompts = read_prompts(args.test_prompts)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
