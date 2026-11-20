@@ -80,7 +80,7 @@ def main(argv=None):
                  (("steps", args.steps), ("cfg", args.cfg), ("method", args.method),
                   ("time_schedule", args.time_schedule)) if v is not None}
     print(f"device {gen.device} | params {gen.params()['total'] / 1e6:.2f}M | {len(prompts)} prompts | "
-          f"model load {time.time() - t0:.1f}s", flush=True)
+          f"model load {time.time() - t0:.1f}s | {gen.weights_info}", flush=True)
 
     t_gen = time.time()
     for s in range(0, len(prompts), args.batch_size):

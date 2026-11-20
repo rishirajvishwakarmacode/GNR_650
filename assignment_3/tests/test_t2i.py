@@ -213,6 +213,18 @@ def test_train_resume_export_and_test_py():
         assert Image.open(out / "image_1.png").size == (32, 32)
 
 
+def test_model_weights_accepts_export_and_training_files():
+    from t2i.inference import model_weights
+    w1, w2 = {"a": torch.zeros(1)}, {"a": torch.ones(1)}
+    assert model_weights(w1)[0] is w1, "exported state dict is used as is"
+    milestone = {"step": 360000, "ema": {"0.999": w1, "0.9999": w2}, "vocab_size": 4096}
+    assert model_weights(milestone)[0] is w2, "default: slowest EMA"
+    assert model_weights(milestone, "0.999")[0] is w1
+    assert model_weights(milestone, 0.999)[0] is w1, "decay given as a number"
+    assert model_weights(milestone, "0.5")[0] is w2, "unknown decay falls back to the slowest"
+    assert model_weights({"step": 5, "model": w1, "opt": {}})[0] is w1
+
+
 def test_read_prompts_without_header():
     import test as submission
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
