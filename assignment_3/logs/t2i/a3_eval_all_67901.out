@@ -1,0 +1,139 @@
+host mangala | gpus 0 | Fri Nov 20 08:17:31 PM IST 2026 | ad3b277
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 595.58.03
+WARNING: ism128_scratch_v2 has not finished training; evaluating its current ckpt_last.pt
+ism128_scratch_v2 latest checkpoint: step 264000
+===== latency =====
+[latency] unet128_v1 | NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition | params 45.28M | load 8.6s
+{"name": "unet128_v1", "setting": "steps28_cfg4", "sampler": {"steps": 28, "cfg": 4.0, "shift": 2.0, "method": "euler"}, "nfe": 56, "batch1_s": {"median": 0.2547, "p90": 0.2567, "max": 0.2582, "n": 30}, "batch16_s_per_image": 0.1549, "peak_vram_GB": 2.004, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.48, "total": 45.28}, "load_s": 8.6, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/unet128_v1", "checkpoint": "ckpt_last.pt", "step": 200000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39476883, "total": 45280915}}}
+{"name": "unet128_v1", "setting": "steps4_cfg1", "sampler": {"steps": 4, "cfg": 1.0, "shift": 2.0, "method": "euler"}, "nfe": 4, "batch1_s": {"median": 0.0398, "p90": 0.04, "max": 0.0407, "n": 30}, "batch16_s_per_image": 0.0107, "peak_vram_GB": 1.098, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.48, "total": 45.28}, "load_s": 8.6, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/unet128_v1", "checkpoint": "ckpt_last.pt", "step": 200000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39476883, "total": 45280915}}}
+
+model                 setting                 NFE  b1 median s  b1 p90 s  b16 s/img  VRAM GB
+unet128_v1            steps28_cfg4             56       0.2547    0.2567     0.1549    2.004
+unet128_v1            steps4_cfg1               4       0.0398    0.0400     0.0107    1.098
+[latency] prajna_minsnr_360000 | NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition | params 45.28M | load 3.9s
+{"name": "prajna_minsnr_360000", "setting": "steps28_cfg4", "sampler": {"steps": 28, "cfg": 4.0, "shift": 2.0, "method": "euler"}, "nfe": 56, "batch1_s": {"median": 0.2529, "p90": 0.2533, "max": 0.2539, "n": 30}, "batch16_s_per_image": 0.155, "peak_vram_GB": 2.004, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.48, "total": 45.28}, "load_s": 3.85, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/eval/wrapped/prajna_minsnr", "checkpoint": "ema_0360000.pt", "step": 360000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39476883, "total": 45280915}}}
+{"name": "prajna_minsnr_360000", "setting": "steps4_cfg1", "sampler": {"steps": 4, "cfg": 1.0, "shift": 2.0, "method": "euler"}, "nfe": 4, "batch1_s": {"median": 0.0399, "p90": 0.0399, "max": 0.0427, "n": 30}, "batch16_s_per_image": 0.0107, "peak_vram_GB": 1.098, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.48, "total": 45.28}, "load_s": 3.85, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/eval/wrapped/prajna_minsnr", "checkpoint": "ema_0360000.pt", "step": 360000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39476883, "total": 45280915}}}
+
+model                 setting                 NFE  b1 median s  b1 p90 s  b16 s/img  VRAM GB
+prajna_minsnr_360000  steps28_cfg4             56       0.2529    0.2533     0.1550    2.004
+prajna_minsnr_360000  steps4_cfg1               4       0.0399    0.0399     0.0107    1.098
+[latency] ism128_scratch_v2_264000 | NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition | params 45.54M | load 1.0s
+{"name": "ism128_scratch_v2_264000", "setting": "steps1_omega3.5", "sampler": {"family": "shortcut", "steps": 1, "omega": 3.5, "shift": 2.0}, "nfe": 1, "batch1_s": {"median": 0.0122, "p90": 0.0123, "max": 0.0143, "n": 30}, "batch16_s_per_image": 0.0035, "peak_vram_GB": 1.094, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.73, "total": 45.54}, "load_s": 0.98, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2", "checkpoint": "ckpt_last.pt", "step": 264000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39734163, "total": 45538195}}}
+{"name": "ism128_scratch_v2_264000", "setting": "steps2_omega3.5", "sampler": {"family": "shortcut", "steps": 2, "omega": 3.5, "shift": 2.0}, "nfe": 2, "batch1_s": {"median": 0.0216, "p90": 0.0217, "max": 0.0217, "n": 30}, "batch16_s_per_image": 0.0052, "peak_vram_GB": 1.098, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.73, "total": 45.54}, "load_s": 0.98, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2", "checkpoint": "ckpt_last.pt", "step": 264000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39734163, "total": 45538195}}}
+{"name": "ism128_scratch_v2_264000", "setting": "steps4_omega3.5", "sampler": {"family": "shortcut", "steps": 4, "omega": 3.5, "shift": 2.0}, "nfe": 4, "batch1_s": {"median": 0.0403, "p90": 0.0404, "max": 0.042, "n": 30}, "batch16_s_per_image": 0.0102, "peak_vram_GB": 1.098, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.73, "total": 45.54}, "load_s": 0.98, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2", "checkpoint": "ckpt_last.pt", "step": 264000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39734163, "total": 45538195}}}
+{"name": "ism128_scratch_v2_264000", "setting": "steps8_omega3.5", "sampler": {"family": "shortcut", "steps": 8, "omega": 3.5, "shift": 2.0}, "nfe": 8, "batch1_s": {"median": 0.0775, "p90": 0.0778, "max": 0.0784, "n": 30}, "batch16_s_per_image": 0.0205, "peak_vram_GB": 1.098, "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "torch": "2.8.0+cu128", "params_M": {"text_encoder": 5.8, "unet": 39.73, "total": 45.54}, "load_s": 0.98, "source": {"run_dir": "/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2", "checkpoint": "ckpt_last.pt", "step": 264000, "ema": "0.9999", "params": {"text_encoder": 5804032, "unet": 39734163, "total": 45538195}}}
+
+model                 setting                 NFE  b1 median s  b1 p90 s  b16 s/img  VRAM GB
+ism128_scratch_v2_264000steps1_omega3.5           1       0.0122    0.0123     0.0035    1.094
+ism128_scratch_v2_264000steps2_omega3.5           2       0.0216    0.0217     0.0052    1.098
+ism128_scratch_v2_264000steps4_omega3.5           4       0.0403    0.0404     0.0102    1.098
+ism128_scratch_v2_264000steps8_omega3.5           8       0.0775    0.0778     0.0205    1.098
+===== quality =====
+[eval] reference statistics of 5000 val images in 13s -> /janaki/common/rishiraj/gnr650_assignment3/eval/metrics_final/ref_val_n5000_seed0_short.npz
+[eval] floor: FID(train 5000 vs val 5000) = 7.76
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67664337158203
+[eval] model unet128_v1: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/runs/unet128_v1', 'checkpoint': 'ckpt_last.pt', 'step': 200000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39476883, 'total': 45280915}} | params 45.28M | device cuda
+[eval] unet128_v1 [steps28_cfg4] sampler {'steps': 28, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 56 | 5000 images
+[eval] unet128_v1 [steps28_cfg4] FID 21.40 | IS 12.75 ± 0.63 | CLIP 24.9216 | 868.9s
+[eval] unet128_v1 [steps4_cfg4] sampler {'steps': 4, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] unet128_v1 [steps4_cfg4] FID 34.67 | IS 11.27 ± 0.47 | CLIP 24.3127 | 135.3s
+[eval] unet128_v1 [steps8_cfg1] sampler {'steps': 8, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] unet128_v1 [steps8_cfg1] FID 36.87 | IS 8.40 ± 0.22 | CLIP 21.9911 | 139.3s
+[eval] unet128_v1 [steps2_cfg4] sampler {'steps': 2, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] unet128_v1 [steps2_cfg4] FID 83.99 | IS 10.29 ± 0.33 | CLIP 22.745 | 81.1s
+[eval] unet128_v1 [steps4_cfg1] sampler {'steps': 4, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] unet128_v1 [steps4_cfg1] FID 47.31 | IS 8.47 ± 0.21 | CLIP 21.8066 | 100.5s
+
+model                 setting                 NFE      FID      IS    CLIP
+unet128_v1            steps28_cfg4             56    21.40   12.75   24.92
+unet128_v1            steps4_cfg4               8    34.67   11.27   24.31
+unet128_v1            steps8_cfg1               8    36.87    8.40   21.99
+unet128_v1            steps2_cfg4               4    83.99   10.29   22.75
+unet128_v1            steps4_cfg1               4    47.31    8.47   21.81
+[eval] reference statistics from cache /janaki/common/rishiraj/gnr650_assignment3/eval/metrics_final/ref_val_n5000_seed0_short.npz
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67664337158203
+[eval] model prajna_minsnr_200000: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/eval/wrapped/prajna_minsnr', 'checkpoint': 'ema_0200000.pt', 'step': 200000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39476883, 'total': 45280915}} | params 45.28M | device cuda
+[eval] prajna_minsnr_200000 [steps28_cfg4] sampler {'steps': 28, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 56 | 5000 images
+[eval] prajna_minsnr_200000 [steps28_cfg4] FID 18.99 | IS 14.54 ± 0.42 | CLIP 25.2612 | 869.6s
+[eval] prajna_minsnr_200000 [steps4_cfg4] sampler {'steps': 4, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] prajna_minsnr_200000 [steps4_cfg4] FID 35.31 | IS 12.34 ± 0.50 | CLIP 24.4996 | 138.3s
+[eval] prajna_minsnr_200000 [steps8_cfg1] sampler {'steps': 8, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] prajna_minsnr_200000 [steps8_cfg1] FID 35.01 | IS 9.45 ± 0.29 | CLIP 22.4177 | 136.9s
+[eval] prajna_minsnr_200000 [steps2_cfg4] sampler {'steps': 2, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] prajna_minsnr_200000 [steps2_cfg4] FID 83.60 | IS 10.60 ± 0.62 | CLIP 22.7445 | 102.2s
+[eval] prajna_minsnr_200000 [steps4_cfg1] sampler {'steps': 4, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] prajna_minsnr_200000 [steps4_cfg1] FID 45.47 | IS 9.12 ± 0.28 | CLIP 22.0374 | 72.2s
+
+model                 setting                 NFE      FID      IS    CLIP
+prajna_minsnr_200000  steps28_cfg4             56    18.99   14.54   25.26
+prajna_minsnr_200000  steps4_cfg4               8    35.31   12.34   24.50
+prajna_minsnr_200000  steps8_cfg1               8    35.01    9.45   22.42
+prajna_minsnr_200000  steps2_cfg4               4    83.60   10.60   22.74
+prajna_minsnr_200000  steps4_cfg1               4    45.47    9.12   22.04
+[eval] reference statistics from cache /janaki/common/rishiraj/gnr650_assignment3/eval/metrics_final/ref_val_n5000_seed0_short.npz
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67664337158203
+[eval] model prajna_minsnr_360000: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/eval/wrapped/prajna_minsnr', 'checkpoint': 'ema_0360000.pt', 'step': 360000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39476883, 'total': 45280915}} | params 45.28M | device cuda
+[eval] prajna_minsnr_360000 [steps28_cfg4] sampler {'steps': 28, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 56 | 5000 images
+[eval] prajna_minsnr_360000 [steps28_cfg4] FID 18.89 | IS 15.19 ± 0.34 | CLIP 25.3187 | 870.8s
+[eval] prajna_minsnr_360000 [steps4_cfg4] sampler {'steps': 4, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] prajna_minsnr_360000 [steps4_cfg4] FID 33.35 | IS 12.80 ± 0.50 | CLIP 24.6736 | 169.5s
+[eval] prajna_minsnr_360000 [steps8_cfg1] sampler {'steps': 8, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] prajna_minsnr_360000 [steps8_cfg1] FID 34.84 | IS 9.79 ± 0.48 | CLIP 22.5667 | 195.0s
+[eval] prajna_minsnr_360000 [steps2_cfg4] sampler {'steps': 2, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] prajna_minsnr_360000 [steps2_cfg4] FID 85.02 | IS 10.61 ± 0.49 | CLIP 22.7936 | 139.8s
+[eval] prajna_minsnr_360000 [steps4_cfg1] sampler {'steps': 4, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] prajna_minsnr_360000 [steps4_cfg1] FID 45.88 | IS 9.54 ± 0.39 | CLIP 22.2659 | 140.7s
+
+model                 setting                 NFE      FID      IS    CLIP
+prajna_minsnr_360000  steps28_cfg4             56    18.89   15.19   25.32
+prajna_minsnr_360000  steps4_cfg4               8    33.35   12.80   24.67
+prajna_minsnr_360000  steps8_cfg1               8    34.84    9.79   22.57
+prajna_minsnr_360000  steps2_cfg4               4    85.02   10.61   22.79
+prajna_minsnr_360000  steps4_cfg1               4    45.88    9.54   22.27
+[eval] reference statistics from cache /janaki/common/rishiraj/gnr650_assignment3/eval/metrics_final/ref_val_n5000_seed0_short.npz
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67664337158203
+[eval] model ism128_scratch_v2_200000: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2', 'checkpoint': 'ema_0200000.pt', 'step': 200000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39734163, 'total': 45538195}} | params 45.54M | device cuda
+[eval] ism128_scratch_v2_200000 [steps1_omega3.5] sampler {'family': 'shortcut', 'steps': 1, 'omega': 3.5, 'shift': 2.0} | NFE/image 1 | 5000 images
+[eval] ism128_scratch_v2_200000 [steps1_omega3.5] FID 79.75 | IS 10.01 ± 0.56 | CLIP 22.0231 | 37.8s
+[eval] ism128_scratch_v2_200000 [steps2_omega3.5] sampler {'family': 'shortcut', 'steps': 2, 'omega': 3.5, 'shift': 2.0} | NFE/image 2 | 5000 images
+[eval] ism128_scratch_v2_200000 [steps2_omega3.5] FID 40.45 | IS 11.10 ± 0.55 | CLIP 23.5304 | 95.8s
+[eval] ism128_scratch_v2_200000 [steps4_omega3.5] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.5, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2_200000 [steps4_omega3.5] FID 30.65 | IS 11.22 ± 0.62 | CLIP 23.945 | 128.5s
+[eval] ism128_scratch_v2_200000 [steps8_omega3.5] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.5, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2_200000 [steps8_omega3.5] FID 27.88 | IS 11.21 ± 0.54 | CLIP 24.0884 | 131.4s
+[eval] ism128_scratch_v2_200000 [steps4_omega3] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2_200000 [steps4_omega3] FID 31.61 | IS 11.10 ± 0.62 | CLIP 23.8219 | 75.2s
+[eval] ism128_scratch_v2_200000 [steps8_omega3] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2_200000 [steps8_omega3] FID 28.33 | IS 11.10 ± 0.49 | CLIP 23.9841 | 181.3s
+
+model                 setting                 NFE      FID      IS    CLIP
+ism128_scratch_v2_200000steps1_omega3.5           1    79.75   10.01   22.02
+ism128_scratch_v2_200000steps2_omega3.5           2    40.45   11.10   23.53
+ism128_scratch_v2_200000steps4_omega3.5           4    30.65   11.22   23.95
+ism128_scratch_v2_200000steps8_omega3.5           8    27.88   11.21   24.09
+ism128_scratch_v2_200000steps4_omega3             4    31.61   11.10   23.82
+ism128_scratch_v2_200000steps8_omega3             8    28.33   11.10   23.98
+[eval] reference statistics from cache /janaki/common/rishiraj/gnr650_assignment3/eval/metrics_final/ref_val_n5000_seed0_short.npz
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67664337158203
+[eval] model ism128_scratch_v2_264000: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2', 'checkpoint': 'ckpt_last.pt', 'step': 272000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39734163, 'total': 45538195}} | params 45.54M | device cuda
+[eval] ism128_scratch_v2_264000 [steps1_omega3.5] sampler {'family': 'shortcut', 'steps': 1, 'omega': 3.5, 'shift': 2.0} | NFE/image 1 | 5000 images
+[eval] ism128_scratch_v2_264000 [steps1_omega3.5] FID 71.76 | IS 10.81 ± 0.46 | CLIP 22.3849 | 34.5s
+[eval] ism128_scratch_v2_264000 [steps2_omega3.5] sampler {'family': 'shortcut', 'steps': 2, 'omega': 3.5, 'shift': 2.0} | NFE/image 2 | 5000 images
+[eval] ism128_scratch_v2_264000 [steps2_omega3.5] FID 34.94 | IS 11.93 ± 0.50 | CLIP 24.0296 | 69.5s
+[eval] ism128_scratch_v2_264000 [steps4_omega3.5] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.5, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2_264000 [steps4_omega3.5] FID 25.39 | IS 12.25 ± 0.54 | CLIP 24.4764 | 75.5s
+[eval] ism128_scratch_v2_264000 [steps8_omega3.5] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.5, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2_264000 [steps8_omega3.5] FID 23.22 | IS 12.26 ± 0.54 | CLIP 24.6261 | 197.2s
+[eval] ism128_scratch_v2_264000 [steps4_omega3] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2_264000 [steps4_omega3] FID 26.01 | IS 12.05 ± 0.53 | CLIP 24.3736 | 104.7s
+[eval] ism128_scratch_v2_264000 [steps8_omega3] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2_264000 [steps8_omega3] FID 23.53 | IS 12.12 ± 0.63 | CLIP 24.5391 | 152.8s
+
+model                 setting                 NFE      FID      IS    CLIP
+ism128_scratch_v2_264000steps1_omega3.5           1    71.76   10.81   22.38
+ism128_scratch_v2_264000steps2_omega3.5           2    34.94   11.93   24.03
+ism128_scratch_v2_264000steps4_omega3.5           4    25.39   12.25   24.48
+ism128_scratch_v2_264000steps8_omega3.5           8    23.22   12.26   24.63
+ism128_scratch_v2_264000steps4_omega3             4    26.01   12.05   24.37
+ism128_scratch_v2_264000steps8_omega3             8    23.53   12.12   24.54
+done Fri Nov 20 09:50:24 PM IST 2026 | /janaki/common/rishiraj/gnr650_assignment3/eval/metrics_final/results.jsonl | /janaki/common/rishiraj/gnr650_assignment3/eval/latency_final.jsonl
