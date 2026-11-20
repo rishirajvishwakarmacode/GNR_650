@@ -1,0 +1,10 @@
+PASS  test_real_config_is_under_50M
+PASS  test_prepare_packs_and_trains_tokenizer
+PASS  test_dataset_items_and_caption_sampling
+PASS  test_device_batches_sample_by_weight_and_flip
+PASS  test_flow_schedule_and_sampler_shapes
+device cpu | params 0.23M | 4 prompts | model load 0.0s
+generated 4 images in 0.1s (0.017 s/image) -> /tmp/tmplafpp7bj/out/nested
+PASS  test_train_resume_export_and_test_py
+PASS  test_read_prompts_without_header
+7/7 passed

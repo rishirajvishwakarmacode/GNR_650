@@ -50,8 +50,13 @@ def main(argv=None):
     ap.add_argument("--from", dest="ckpt", default="ckpt_last.pt", help="checkpoint file in run-dir")
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--cfg", type=float, default=None)
+    ap.add_argument("--method", choices=("euler", "midpoint", "heun", "rk4"), default=None)
+    ap.add_argument("--time-schedule", choices=("linear", "edm"), default=None)
     args = ap.parse_args(argv)
-    ov = {k: v for k, v in (("steps", args.steps), ("cfg", args.cfg)) if v is not None}
+    ov = {k: v for k, v in (
+        ("steps", args.steps), ("cfg", args.cfg), ("method", args.method),
+        ("time_schedule", args.time_schedule),
+    ) if v is not None}
     print(json.dumps(export(args.run_dir, args.out, args.ema, args.ckpt, ov)["source"], indent=1))
 
 

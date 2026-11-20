@@ -18,3 +18,6 @@ assignment_2/checkpoints
 assignment_3/agents
 *.zip
 !assignment_3/jobs/*
+assignment_3/checkpoints
+pyproject.toml
+*.csv

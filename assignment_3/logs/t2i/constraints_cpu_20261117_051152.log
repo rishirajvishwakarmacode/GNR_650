@@ -1,0 +1,3 @@
+PASS  test_strict_parameter_limit_and_local_architecture
+PASS  test_training_features_and_edm_objective_are_configured
+2/2 passed
