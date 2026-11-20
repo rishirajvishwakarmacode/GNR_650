@@ -181,6 +181,11 @@ def main(argv=None):
 
     reference = {"n": n, "seed": args.seed, "caption_type": args.caption_type, "packed_dir": str(packed),
                  "real_val_is": [ref["is_mean"], ref["is_std"]], "real_val_clip_score": ref["clip_score"]}
+    ref_file = out / "reference.json"
+    if ref_file.exists():  # keep e.g. the --floor result of an earlier invocation with the same protocol
+        old = json.loads(ref_file.read_text(encoding="utf-8"))
+        if all(old.get(k) == reference[k] for k in ("n", "seed", "caption_type", "packed_dir")):
+            reference = {**old, **reference}
     if args.floor:
         train_images = np.load(packed / "train_images.npy", mmap_mode="r")
         tidx = np.random.default_rng(args.seed + 1).permutation(len(train_images))[:n]
@@ -191,7 +196,7 @@ def main(argv=None):
         reference["fid_train_vs_val"] = frechet_distance(tr["mu"], tr["sigma"], ref["mu"], ref["sigma"])
         reference["real_train_is"] = [tr["is_mean"], tr["is_std"]]
         log(f"[eval] floor: FID(train {n} vs val {n}) = {reference['fid_train_vs_val']:.2f}")
-    (out / "reference.json").write_text(json.dumps(reference, indent=1), encoding="utf-8")
+    ref_file.write_text(json.dumps(reference, indent=1), encoding="utf-8")
     log(f"[eval] real val: IS {ref['is_mean']:.2f} ± {ref['is_std']:.2f} | CLIP {ref['clip_score']}")
 
     rows = []

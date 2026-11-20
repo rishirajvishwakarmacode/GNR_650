@@ -1,8 +1,8 @@
 #!/bin/bash
 #SBATCH --job-name=a3_ism_scratch
-#SBATCH --account=cminds_anandi
-#SBATCH --partition=cn3_anandi
-#SBATCH --qos=anandi
+#SBATCH --account=itl_proj1
+#SBATCH --partition=cn4_mangala
+#SBATCH --qos=mangala
 #SBATCH --gres=gpu:1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8

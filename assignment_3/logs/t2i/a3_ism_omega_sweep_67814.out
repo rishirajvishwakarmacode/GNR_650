@@ -1,0 +1,50 @@
+host mangala | gpus 0 | Fri Nov 20 07:48:00 AM IST 2026 | ad3b277 | runs ism128_scratch_v2
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 595.58.03
+[eval] reference statistics from cache /janaki/common/rishiraj/gnr650_assignment3/eval/metrics/ref_val_n5000_seed0_short.npz
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67671012878418
+[eval] model ism128_scratch_v2: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2', 'checkpoint': 'ckpt_last.pt', 'step': 192000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39734163, 'total': 45538195}} | params 45.54M | device cuda
+[eval] ism128_scratch_v2 [steps4_omega0] sampler {'family': 'shortcut', 'steps': 4, 'omega': 0.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4_omega0] FID 48.89 | IS 8.73 ± 0.27 | CLIP 22.1187 | 104.0s
+[eval] ism128_scratch_v2 [steps4_omega1] sampler {'family': 'shortcut', 'steps': 4, 'omega': 1.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4_omega1] FID 38.94 | IS 10.07 ± 0.47 | CLIP 22.9833 | 120.8s
+[eval] ism128_scratch_v2 [steps4_omega1.5] sampler {'family': 'shortcut', 'steps': 4, 'omega': 1.5, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4_omega1.5] FID 36.16 | IS 10.47 ± 0.51 | CLIP 23.2469 | 120.3s
+[eval] ism128_scratch_v2 [steps4_omega2] sampler {'family': 'shortcut', 'steps': 4, 'omega': 2.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4_omega2] FID 33.76 | IS 10.78 ± 0.47 | CLIP 23.4758 | 71.0s
+[eval] ism128_scratch_v2 [steps4_omega2.5] sampler {'family': 'shortcut', 'steps': 4, 'omega': 2.5, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4_omega2.5] FID 32.27 | IS 10.93 ± 0.52 | CLIP 23.6488 | 70.6s
+[eval] ism128_scratch_v2 [steps4_omega3] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4_omega3] FID 31.28 | IS 11.06 ± 0.50 | CLIP 23.7891 | 71.8s
+[eval] ism128_scratch_v2 [steps4_omega3.5] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.5, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4_omega3.5] FID 30.43 | IS 11.13 ± 0.49 | CLIP 23.8933 | 72.5s
+[eval] ism128_scratch_v2 [steps8_omega0] sampler {'family': 'shortcut', 'steps': 8, 'omega': 0.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8_omega0] FID 42.22 | IS 8.88 ± 0.24 | CLIP 22.3325 | 130.4s
+[eval] ism128_scratch_v2 [steps8_omega1] sampler {'family': 'shortcut', 'steps': 8, 'omega': 1.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8_omega1] FID 33.87 | IS 10.13 ± 0.37 | CLIP 23.1748 | 131.4s
+[eval] ism128_scratch_v2 [steps8_omega1.5] sampler {'family': 'shortcut', 'steps': 8, 'omega': 1.5, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8_omega1.5] FID 31.73 | IS 10.50 ± 0.45 | CLIP 23.4338 | 130.8s
+[eval] ism128_scratch_v2 [steps8_omega2] sampler {'family': 'shortcut', 'steps': 8, 'omega': 2.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8_omega2] FID 29.85 | IS 10.79 ± 0.46 | CLIP 23.6581 | 132.4s
+[eval] ism128_scratch_v2 [steps8_omega2.5] sampler {'family': 'shortcut', 'steps': 8, 'omega': 2.5, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8_omega2.5] FID 28.88 | IS 10.94 ± 0.51 | CLIP 23.8134 | 135.4s
+[eval] ism128_scratch_v2 [steps8_omega3] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8_omega3] FID 28.20 | IS 11.08 ± 0.52 | CLIP 23.9336 | 135.9s
+[eval] ism128_scratch_v2 [steps8_omega3.5] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.5, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8_omega3.5] FID 27.73 | IS 11.21 ± 0.58 | CLIP 24.0254 | 132.0s
+
+model                 setting                 NFE      FID      IS    CLIP
+ism128_scratch_v2     steps4_omega0             4    48.89    8.73   22.12
+ism128_scratch_v2     steps4_omega1             4    38.94   10.07   22.98
+ism128_scratch_v2     steps4_omega1.5           4    36.16   10.47   23.25
+ism128_scratch_v2     steps4_omega2             4    33.76   10.78   23.48
+ism128_scratch_v2     steps4_omega2.5           4    32.27   10.93   23.65
+ism128_scratch_v2     steps4_omega3             4    31.28   11.06   23.79
+ism128_scratch_v2     steps4_omega3.5           4    30.43   11.13   23.89
+ism128_scratch_v2     steps8_omega0             8    42.22    8.88   22.33
+ism128_scratch_v2     steps8_omega1             8    33.87   10.13   23.17
+ism128_scratch_v2     steps8_omega1.5           8    31.73   10.50   23.43
+ism128_scratch_v2     steps8_omega2             8    29.85   10.79   23.66
+ism128_scratch_v2     steps8_omega2.5           8    28.88   10.94   23.81
+ism128_scratch_v2     steps8_omega3             8    28.20   11.08   23.93
+ism128_scratch_v2     steps8_omega3.5           8    27.73   11.21   24.03
+results appended to /janaki/common/rishiraj/gnr650_assignment3/eval/metrics/results.jsonl | Fri Nov 20 08:14:34 AM IST 2026

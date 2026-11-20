@@ -1,0 +1,58 @@
+host anandi | gpus 0 | cpus 8 | Fri Nov 20 05:28:04 AM IST 2026 | ad3b277
+NVIDIA L40S, 46068 MiB, 595.58.03
+[eval] reference statistics of 5000 val images in 26s -> /janaki/common/rishiraj/gnr650_assignment3/eval/metrics/ref_val_n5000_seed0_short.npz
+[eval] floor: FID(train 5000 vs val 5000) = 7.76
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67671012878418
+[eval] model unet128_v1: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/runs/unet128_v1', 'checkpoint': 'ckpt_last.pt', 'step': 200000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39476883, 'total': 45280915}} | params 45.28M | device cuda
+[eval] unet128_v1 [steps28_cfg4] sampler {'steps': 28, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 56 | 5000 images
+[eval] unet128_v1 [steps28_cfg4] FID 21.39 | IS 12.75 ± 0.62 | CLIP 24.9175 | 1380.9s
+[eval] unet128_v1 [steps4_cfg1] sampler {'steps': 4, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] unet128_v1 [steps4_cfg1] FID 47.32 | IS 8.48 ± 0.21 | CLIP 21.8036 | 109.5s
+[eval] unet128_v1 [steps2_cfg4] sampler {'steps': 2, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 4 | 5000 images
+[eval] unet128_v1 [steps2_cfg4] FID 84.22 | IS 10.26 ± 0.35 | CLIP 22.7659 | 114.0s
+[eval] unet128_v1 [steps8_cfg1] sampler {'steps': 8, 'cfg': 1.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] unet128_v1 [steps8_cfg1] FID 36.87 | IS 8.41 ± 0.23 | CLIP 21.9915 | 204.4s
+[eval] unet128_v1 [steps4_cfg4] sampler {'steps': 4, 'cfg': 4.0, 'shift': 2.0, 'method': 'euler'} | NFE/image 8 | 5000 images
+[eval] unet128_v1 [steps4_cfg4] FID 34.67 | IS 11.29 ± 0.50 | CLIP 24.3088 | 212.5s
+
+model                 setting                 NFE      FID      IS    CLIP
+unet128_v1            steps28_cfg4             56    21.39   12.75   24.92
+unet128_v1            steps4_cfg1               4    47.32    8.48   21.80
+unet128_v1            steps2_cfg4               4    84.22   10.26   22.77
+unet128_v1            steps8_cfg1               8    36.87    8.41   21.99
+unet128_v1            steps4_cfg4               8    34.67   11.29   24.31
+[eval] reference statistics from cache /janaki/common/rishiraj/gnr650_assignment3/eval/metrics/ref_val_n5000_seed0_short.npz
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67671012878418
+[eval] model ism128_warm_v2: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_warm_v2', 'checkpoint': 'ckpt_last.pt', 'step': 100000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39734163, 'total': 45538195}} | params 45.54M | device cuda
+[eval] ism128_warm_v2 [steps1] sampler {'family': 'shortcut', 'steps': 1, 'omega': 3.0, 'shift': 2.0} | NFE/image 1 | 5000 images
+[eval] ism128_warm_v2 [steps1] FID 91.28 | IS 9.59 ± 0.36 | CLIP 21.7693 | 42.4s
+[eval] ism128_warm_v2 [steps2] sampler {'family': 'shortcut', 'steps': 2, 'omega': 3.0, 'shift': 2.0} | NFE/image 2 | 5000 images
+[eval] ism128_warm_v2 [steps2] FID 40.14 | IS 11.34 ± 0.48 | CLIP 23.8558 | 62.6s
+[eval] ism128_warm_v2 [steps4] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_warm_v2 [steps4] FID 26.30 | IS 11.98 ± 0.38 | CLIP 24.4636 | 109.1s
+[eval] ism128_warm_v2 [steps8] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_warm_v2 [steps8] FID 22.80 | IS 12.16 ± 0.45 | CLIP 24.6548 | 202.2s
+
+model                 setting                 NFE      FID      IS    CLIP
+ism128_warm_v2        steps1                    1    91.28    9.59   21.77
+ism128_warm_v2        steps2                    2    40.14   11.34   23.86
+ism128_warm_v2        steps4                    4    26.30   11.98   24.46
+ism128_warm_v2        steps8                    8    22.80   12.16   24.65
+[eval] reference statistics from cache /janaki/common/rishiraj/gnr650_assignment3/eval/metrics/ref_val_n5000_seed0_short.npz
+[eval] real val: IS 20.49 ± 0.75 | CLIP 24.67671012878418
+[eval] model ism128_scratch_v2: {'run_dir': '/janaki/common/rishiraj/gnr650_assignment3/runs/ism128_scratch_v2', 'checkpoint': 'ckpt_last.pt', 'step': 184000, 'ema': '0.9999', 'params': {'text_encoder': 5804032, 'unet': 39734163, 'total': 45538195}} | params 45.54M | device cuda
+[eval] ism128_scratch_v2 [steps1] sampler {'family': 'shortcut', 'steps': 1, 'omega': 3.0, 'shift': 2.0} | NFE/image 1 | 5000 images
+[eval] ism128_scratch_v2 [steps1] FID 85.23 | IS 9.51 ± 0.48 | CLIP 21.8108 | 41.0s
+[eval] ism128_scratch_v2 [steps2] sampler {'family': 'shortcut', 'steps': 2, 'omega': 3.0, 'shift': 2.0} | NFE/image 2 | 5000 images
+[eval] ism128_scratch_v2 [steps2] FID 43.50 | IS 10.55 ± 0.59 | CLIP 23.2826 | 63.6s
+[eval] ism128_scratch_v2 [steps4] sampler {'family': 'shortcut', 'steps': 4, 'omega': 3.0, 'shift': 2.0} | NFE/image 4 | 5000 images
+[eval] ism128_scratch_v2 [steps4] FID 32.17 | IS 10.77 ± 0.36 | CLIP 23.749 | 109.3s
+[eval] ism128_scratch_v2 [steps8] sampler {'family': 'shortcut', 'steps': 8, 'omega': 3.0, 'shift': 2.0} | NFE/image 8 | 5000 images
+[eval] ism128_scratch_v2 [steps8] FID 29.08 | IS 10.73 ± 0.46 | CLIP 23.913 | 203.7s
+
+model                 setting                 NFE      FID      IS    CLIP
+ism128_scratch_v2     steps1                    1    85.23    9.51   21.81
+ism128_scratch_v2     steps2                    2    43.50   10.55   23.28
+ism128_scratch_v2     steps4                    4    32.17   10.77   23.75
+ism128_scratch_v2     steps8                    8    29.08   10.73   23.91
+results: /janaki/common/rishiraj/gnr650_assignment3/eval/metrics/results.jsonl | grids: /janaki/common/rishiraj/gnr650_assignment3/eval/metrics/grid_*.png | Fri Nov 20 06:18:22 AM IST 2026
